@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { ConsentedAnalytics } from "./components/consent/ConsentedAnalytics";
 import { AuthProvider } from "./auth/AuthStore";
 import { LanguageProvider } from "./language/LanguageStore";
 import { RegionProvider } from "./region/RegionStore";
@@ -16,6 +17,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                       <LanguageProvider>
               <RegionProvider>
                 <App />
+                <ConsentedAnalytics />
               </RegionProvider>
             </LanguageProvider>
         </AuthProvider>
