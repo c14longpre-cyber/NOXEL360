@@ -1,12 +1,13 @@
-import { jsx as _jsx } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { ConsentedAnalytics } from "./components/consent/ConsentedAnalytics";
 import { AuthProvider } from "./auth/AuthStore";
 import { LanguageProvider } from "./language/LanguageStore";
 import { RegionProvider } from "./region/RegionStore";
 import "./index.css";
 import "./styles/noxel-standard.css";
 import "./noxel-shell.css";
-ReactDOM.createRoot(document.getElementById("root")).render(_jsx(React.StrictMode, { children: _jsx(BrowserRouter, { children: _jsx(AuthProvider, { children: _jsx(LanguageProvider, { children: _jsx(RegionProvider, { children: _jsx(App, {}) }) }) }) }) }));
+ReactDOM.createRoot(document.getElementById("root")).render(_jsx(React.StrictMode, { children: _jsx(BrowserRouter, { children: _jsx(AuthProvider, { children: _jsx(LanguageProvider, { children: _jsxs(RegionProvider, { children: [_jsx(App, {}), _jsx(ConsentedAnalytics, {})] }) }) }) }) }));
