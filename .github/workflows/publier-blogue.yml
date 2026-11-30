@@ -1,0 +1,39 @@
+# Publication automatique du blogue NOXEL360
+# Chaque samedi à 7 h (heure de l'Est, hiver), fusionne la branche blog-preview dans main.
+# Vercel redéploie ensuite le site tout seul, comme pour un push normal.
+# On peut aussi le lancer à la main : onglet Actions > "Publication du blogue" > Run workflow.
+
+name: Publication du blogue
+
+on:
+  schedule:
+    - cron: "0 12 * * 6"   # 12 h UTC = 7 h à Toronto (EST). En été (EDT), ce sera 8 h.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fusionner blog-preview dans main
+        run: |
+          git config user.name "noxel-blog-bot"
+          git config user.email "noreply@noxel360.com"
+          if ! git ls-remote --exit-code --heads origin blog-preview > /dev/null; then
+            echo "Pas de branche blog-preview : rien à publier."
+            exit 0
+          fi
+          git fetch origin blog-preview
+          if git merge-base --is-ancestor origin/blog-preview HEAD; then
+            echo "Rien de nouveau dans blog-preview."
+            exit 0
+          fi
+          git merge --no-ff origin/blog-preview -m "Publication du blogue du samedi"
+          git push origin main
