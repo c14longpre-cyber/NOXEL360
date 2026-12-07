@@ -196,6 +196,7 @@ export const so = {
     "landing.nav.learn": "Learn",
     "landing.nav.pricing": "Pricing",
     "landing.nav.team": "Team",
+    "landing.nav.blog": "Blog",
     "landing.nav.openDashboard": "Open Dashboard",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "One hub.",

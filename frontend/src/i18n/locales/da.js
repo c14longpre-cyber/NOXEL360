@@ -196,6 +196,7 @@ export const da = {
     "landing.nav.learn": "Lær",
     "landing.nav.pricing": "Priser",
     "landing.nav.team": "Team",
+    "landing.nav.blog": "Blog",
     "landing.nav.openDashboard": "Åbn dashboard",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "Ét samlet udgangspunkt.",

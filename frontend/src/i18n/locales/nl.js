@@ -196,6 +196,7 @@ export const nl = {
     "landing.nav.learn": "Leren",
     "landing.nav.pricing": "Prijzen",
     "landing.nav.team": "Team",
+    "landing.nav.blog": "Blog",
     "landing.nav.openDashboard": "Dashboard openen",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "Eén centraal startpunt.",
