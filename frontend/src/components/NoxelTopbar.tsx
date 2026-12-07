@@ -13,7 +13,7 @@ export default function NoxelTopbar() {
   const { t, language } = useI18n();
   const { pathname } = useLocation();
   const go = useNavigate();
-  // Pages de l'app ouvertes sans recharger ; /learn, /pricing et /team sont des pages statiques
+  // Pages de l'app ouvertes sans recharger ; /learn, /blog, /pricing et /team sont des pages statiques
   const openInApp = (url: string) => {
     if (!/^\/(dashboard|nexus|privacy|terms|app)(\/|$|\?)/.test(url)) return false;
     go(url);
@@ -45,6 +45,7 @@ export default function NoxelTopbar() {
         <Link to="/dashboard" className="nx-nav" aria-current={current("/dashboard")} onClick={() => setNavOpen(false)}>{t("dashboard.title")}</Link>
         <Link to="/nexus" className="nx-nav" aria-current={current("/nexus")} onClick={() => setNavOpen(false)}>NOXEL NEXUS</Link>
         <a href="/learn/" className="nx-nav">{t("landing.nav.learn")}</a>
+        <a href="/blog/" className="nx-nav">{t("landing.nav.blog")}</a>
         <a href="/pricing/" className="nx-nav">{t("landing.nav.pricing")}</a>
         <a href="/team/" className="nx-nav">{t("landing.nav.team")}</a>
       </nav>

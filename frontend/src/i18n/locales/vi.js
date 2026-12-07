@@ -196,6 +196,7 @@ export const vi = {
     "landing.nav.learn": "Tìm hiểu",
     "landing.nav.pricing": "Bảng giá",
     "landing.nav.team": "Đội ngũ",
+    "landing.nav.blog": "Blog",
     "landing.nav.openDashboard": "Mở bảng điều khiển",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "Một điểm khởi đầu.",

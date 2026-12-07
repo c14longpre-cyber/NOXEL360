@@ -198,6 +198,7 @@ export const de: TranslationDictionary = {
   "landing.nav.learn": "Lernen",
   "landing.nav.pricing": "Preise",
   "landing.nav.team": "Team",
+  "landing.nav.blog": "Blog",
   "landing.nav.openDashboard": "Dashboard öffnen",
   "landing.hero.eyebrow": "Built Beyond.",
   "landing.hero.line1": "Ein zentraler Einstieg.",

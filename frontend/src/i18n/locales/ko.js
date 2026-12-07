@@ -196,6 +196,7 @@ export const ko = {
     "landing.nav.learn": "학습",
     "landing.nav.pricing": "요금",
     "landing.nav.team": "팀",
+    "landing.nav.blog": "블로그",
     "landing.nav.openDashboard": "대시보드 열기",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "하나의 허브.",

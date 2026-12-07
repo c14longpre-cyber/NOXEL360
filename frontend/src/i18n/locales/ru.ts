@@ -198,6 +198,7 @@ export const ru: TranslationDictionary = {
   "landing.nav.learn": "Обучение",
   "landing.nav.pricing": "Цены",
   "landing.nav.team": "Команда",
+  "landing.nav.blog": "Блог",
   "landing.nav.openDashboard": "Открыть панель",
   "landing.hero.eyebrow": "Built Beyond.",
   "landing.hero.line1": "Единая точка входа.",

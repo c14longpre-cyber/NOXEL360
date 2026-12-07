@@ -198,6 +198,7 @@ export const uk: TranslationDictionary = {
   "landing.nav.learn": "Навчання",
   "landing.nav.pricing": "Ціни",
   "landing.nav.team": "Команда",
+  "landing.nav.blog": "Блог",
   "landing.nav.openDashboard": "Відкрити панель",
   "landing.hero.eyebrow": "Built Beyond.",
   "landing.hero.line1": "Єдина точка входу.",

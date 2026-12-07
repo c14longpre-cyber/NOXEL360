@@ -196,6 +196,7 @@ export const id = {
     "landing.nav.learn": "Belajar",
     "landing.nav.pricing": "Harga",
     "landing.nav.team": "Tim",
+    "landing.nav.blog": "Blog",
     "landing.nav.openDashboard": "Buka dasbor",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "Satu pusat.",

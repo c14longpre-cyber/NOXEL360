@@ -29,6 +29,7 @@ export default function LandingPage() {
                         { label: "NOXEL SPECTRA", href: "https://noxelspectra.com", external: true },
                         { label: t("landing.nav.pricing"), href: "/pricing/" },
                         { label: t("landing.nav.learn"), href: "/learn/" },
+                        { label: t("landing.nav.blog"), href: "/blog/" },
                         { label: t("landing.footer.privacy"), href: "/privacy" },
                         { label: t("landing.footer.terms"), href: "/terms" },
                     ] }) })] }));

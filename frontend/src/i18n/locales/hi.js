@@ -196,6 +196,7 @@ export const hi = {
     "landing.nav.learn": "सीखें",
     "landing.nav.pricing": "कीमतें",
     "landing.nav.team": "टीम",
+    "landing.nav.blog": "ब्लॉग",
     "landing.nav.openDashboard": "डैशबोर्ड खोलें",
     "landing.hero.eyebrow": "Built Beyond.",
     "landing.hero.line1": "एक ही केंद्र।",
