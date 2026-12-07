@@ -1,5 +1,19 @@
 [
   {
+    "slug": "accessibilite-web-pme",
+    "url": "https://noxel360.com/blog/accessibilite-web-pme.html",
+    "title": "Accessibilité web : votre site est-il utilisable par tout le monde?",
+    "description": "Contraste, textes alternatifs, formulaires, clavier : les 6 erreurs d'accessibilité les plus fréquentes sur le web, ce que disent les lois en 2026 et un test de 15 minutes pour votre site.",
+    "date": "2026-12-12",
+    "lang": "fr",
+    "category": "Accessibilité",
+    "tags": [
+      "adapt",
+      "seo"
+    ],
+    "reading": 6
+  },
+  {
     "slug": "conformite-web-2026",
     "url": "https://noxel360.com/blog/conformite-web-2026.html",
     "title": "Conformité web en 2026 : les lois qui encadrent votre site",
