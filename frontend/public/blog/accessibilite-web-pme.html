@@ -91,11 +91,11 @@
     <p class="tag">Accessibilité</p>
     <h1 id="top">Accessibilité web : votre site est-il utilisable par tout le monde?</h1>
     <div class="meta-row">
-      <span>🕐 6 min de lecture</span>
+      <span>🕐 7 min de lecture</span>
       <span>📅 Publié le <time datetime="2026-12-12">12 décembre 2026</time></span>
       <span>✍️ L'équipe NOXEL360</span>
     </div>
-    <nav class="toc" aria-label="Sur cette page"><div class="label">Sur cette page</div><ul><li><a href="#c-est-quoi">C'est quoi, au juste?</a></li><li><a href="#chiffres">Le web n'est pas prêt</a></li><li><a href="#six-erreurs">Les 6 erreurs les plus fréquentes</a></li><li><a href="#lois">Ce que disent les lois</a></li><li><a href="#test-15-minutes">Le test de 15 minutes</a></li><li><a href="#resume">En résumé</a></li></ul></nav>
+    <nav class="toc" aria-label="Sur cette page"><div class="label">Sur cette page</div><ul><li><a href="#c-est-quoi">C'est quoi, au juste?</a></li><li><a href="#chiffres">Le web n'est pas prêt</a></li><li><a href="#six-erreurs">Les 6 erreurs les plus fréquentes</a></li><li><a href="#lois">Ce que disent les lois</a></li><li><a href="#polices-anti-ia">Les polices anti-IA</a></li><li><a href="#test-15-minutes">Le test de 15 minutes</a></li><li><a href="#resume">En résumé</a></li></ul></nav>
 
     <div class="one-sentence"><strong>En une phrase :</strong> un site accessible, c'est un site que tout le monde peut lire et utiliser, même avec une mauvaise vue, sans souris ou avec un lecteur d'écran, et la plupart des problèmes se règlent avec des corrections simples.</div>
 
@@ -148,6 +148,17 @@
     <h3>Aux États-Unis</h3>
     <p>Pour les entreprises privées, il n'y a pas de règlement technique précis, mais des poursuites fondées sur l'ADA visent régulièrement des sites web. Du côté public, le département de la Justice exige WCAG 2.1 AA pour les sites des États et des gouvernements locaux; en avril 2026, il a <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" rel="noopener">repoussé d'un an</a> les dates de conformité, à 2027 ou 2028 selon la taille de la population desservie.</p>
 
+    <h2 id="polices-anti-ia">Les polices « anti-IA » : une fausse bonne idée</h2>
+    <p>Depuis quelque temps, des polices promettent de protéger vos textes contre l'intelligence artificielle. La plus récente, Sans AI, a été lancée en décembre 2026 par l'université RMIT, en Australie. Le principe : le texte est brouillé dans le code de la page, et la police le redessine pour qu'il paraisse normal à l'écran. Un robot qui lit le code ne récupère que du charabia.</p>
+    <p>L'intention est compréhensible, surtout pour des auteurs qui ne veulent pas que leurs textes servent à entraîner des IA. Mais pour le site d'une entreprise, le prix est élevé :</p>
+    <ul>
+      <li><strong>Les lecteurs d'écran lisent le charabia.</strong> Une personne aveugle entend le texte brouillé, pas vos mots. Votre page devient illisible pour elle.</li>
+      <li><strong>Les outils de tous les jours ne marchent plus.</strong> Copier-coller, rechercher dans la page, traduction automatique, commande vocale : tout se base sur le texte du code.</li>
+      <li><strong>Google lit aussi le charabia.</strong> Votre page risque de disparaître des résultats de recherche.</li>
+      <li><strong>L'IA, elle, n'est pas vraiment bloquée.</strong> RMIT le reconnaît : un outil qui lit l'écran comme une image, ou une simple capture d'écran, peut quand même lire le texte. Et ce qui a déjà été récolté le reste.</li>
+    </ul>
+    <p>Bref, ces polices bloquent surtout les personnes qui ont besoin d'outils d'aide, pas les machines qu'elles visent. Si vous voulez limiter l'usage de votre contenu par les IA, le fichier <code>robots.txt</code> permet de refuser certains robots d'IA sans toucher au texte que lisent vos visiteurs.</p>
+
     <h2 id="test-15-minutes">Le test de 15 minutes à faire sur votre site</h2>
     <p>Pas besoin d'être développeur. Prenez votre page d'accueil et votre page contact, et faites ces cinq vérifications :</p>
     <ol>
@@ -166,6 +177,7 @@
         <li>La norme à viser est WCAG 2.2, niveau AA.</li>
         <li>Près de 96 % des grands sites ont des erreurs détectables; le manque de contraste est la plus fréquente.</li>
         <li>Les obligations légales dépendent de votre taille et de vos marchés : Ontario, Europe et États-Unis sont les plus exigeants.</li>
+        <li>Évitez les polices « anti-IA » : elles bloquent les lecteurs d'écran et Google bien plus que l'IA.</li>
         <li>Commencez par le test de 15 minutes et corrigez une chose à la fois.</li>
       </ul>
     </div>
@@ -178,6 +190,7 @@
       <li><a href="https://www.w3.org/TR/WCAG22/" rel="noopener">W3C – Web Content Accessibility Guidelines (WCAG) 2.2</a></li>
       <li><a href="https://www.w3.org/WAI/WCAG3" rel="noopener">W3C – Introduction à WCAG 3 (brouillon)</a></li>
       <li><a href="https://webaim.org/projects/million/" rel="noopener">WebAIM – The WebAIM Million, rapport 2026</a></li>
+      <li><a href="https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai" rel="noopener">RMIT University – Sans AI (en anglais)</a></li>
       <li><a href="https://www.ontario.ca/fr/page/comment-rendre-les-sites-web-accessibles" rel="noopener">Gouvernement de l'Ontario – Comment rendre les sites Web accessibles</a></li>
       <li><a href="https://laws-lois.justice.gc.ca/fra/lois/a-0.6/" rel="noopener">Loi canadienne sur l'accessibilité (L.C. 2019, ch. 10)</a></li>
       <li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32019L0882" rel="noopener">Acte européen sur l'accessibilité – Directive (UE) 2019/882</a></li>
