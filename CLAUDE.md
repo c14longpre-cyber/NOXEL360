@@ -107,3 +107,7 @@ npm --prefix backend run build   # tsc backend
 - **Chargement** : `sites.js` puis `noxel-consent.js` sont en `defer` dans `index.html` et les pages statiques (pricing, team) : ordre conservé, aucun script bloquant dans `<head>`. Le grand sélecteur de langue (`LanguageModal`, carte du monde, 85 ko) est chargé à l'ouverture (`lazy` dans HeaderLanguage .tsx et .js).
 - **Textes bilingues** (1.5.0) : dans `sites.js`, `siteName`, `privacyUrl` et le `name` / `purpose` de chaque outil acceptent une chaîne ou `{ fr, en }` ; la fenêtre affiche la langue du visiteur. Tout nouvel outil déclaré reçoit ses deux textes.
 - Le kit (README, tests `core`, `relay`, `consent`) et le plan d'exécution sont la référence ; le kit ne gère que fr/en.
+
+## Fenêtre de connexion commune
+
+- **NOXEL Login 1.0** : `frontend/src/noxel-login.css` est copié à l'identique dans noxelseo, noxelforge, noxel360 et noxelspectra (modèle : la fenêtre de NOXEL FORGE). Ici, `auth/NoxelAccessModal.tsx` (et son .js) l'utilise : titre « Access NOXEL360 », tuiles Google, Microsoft, LinkedIn et GitHub avec leurs vrais logos (seulement les fournisseurs qui fonctionnent, jamais de « bientôt »), Échap ferme la fenêtre. Toute modification du fichier CSS se fait partout, version incrémentée dans son en-tête.
