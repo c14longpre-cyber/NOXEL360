@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "episode": 1,
+    "youtube": "https://youtu.be/ojtkLznyVkM",
+    "date": "2026-12-08",
+    "title": "Web compliance in 5 minutes: Law 25, CASL, GDPR and accessibility",
+    "description": "Contact form, newsletter, analytics: Alfred and IRIS walk through the rules that affect your website in Québec, Canada, Europe and the United States, with a checklist based on what your site does.",
+    "article": "/blog/en/web-compliance-2026.html"
+  }
+]
