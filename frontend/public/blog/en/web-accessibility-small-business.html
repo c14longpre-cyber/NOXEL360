@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web accessibility: can everyone use your website? — NOXEL360 Blog</title>
+<meta name="description" content="Contrast, alt text, forms, keyboard: the 6 most common web accessibility errors, what the laws say in 2026 and a 15-minute test for your site.">
+<link rel="canonical" href="https://noxel360.com/blog/en/web-accessibility-small-business.html" />
+<link rel="alternate" hreflang="fr-CA" href="https://noxel360.com/blog/accessibilite-web-pme.html" />
+<link rel="alternate" hreflang="en" href="https://noxel360.com/blog/en/web-accessibility-small-business.html" />
+<link rel="alternate" hreflang="x-default" href="https://noxel360.com/blog/accessibilite-web-pme.html" />
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/json" href="/blog/en/articles.json">
+<meta property="og:title" content="Web accessibility: can everyone use your website?" />
+<meta property="og:description" content="Contrast, alt text, forms, keyboard: the 6 most common web accessibility errors, what the laws say in 2026 and a 15-minute test for your site." />
+<meta property="og:url" content="https://noxel360.com/blog/en/web-accessibility-small-business.html" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:locale:alternate" content="fr_CA" />
+<meta property="article:published_time" content="2026-12-12" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Web accessibility: can everyone use your website?", "description": "Contrast, alt text, forms, keyboard: the 6 most common web accessibility errors, what the laws say in 2026 and a 15-minute test for your site.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "NOXEL360", "url": "https://noxel360.com"}, "publisher": {"@type": "Organization", "name": "NOXEL360", "url": "https://noxel360.com"}, "mainEntityOfPage": "https://noxel360.com/blog/en/web-accessibility-small-business.html", "keywords": "web accessibility, WCAG 2.2, AODA, European Accessibility Act, ADA, small business"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog", "item": "https://noxel360.com/blog/en/"}, {"@type": "ListItem", "position": 2, "name": "Web accessibility: can everyone use your website?", "item": "https://noxel360.com/blog/en/web-accessibility-small-business.html"}]}</script>
+<style>
+  :root{--bg:#07090f;--surface:#0d1017;--border:rgba(255,255,255,0.07);--text:#e8eaf0;--muted:rgba(255,255,255,0.6);--g:#3ddc84;--p:#702aa5}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--g);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--g);color:#07090f;padding:10px 14px;border-radius:8px;font-weight:800;z-index:300}
+  .skip:focus{left:12px}
+  nav.site{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 40px;background:rgba(7,9,15,0.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav.site .links{display:flex;gap:28px;align-items:center;font-size:14px}
+  nav.site .links a{color:var(--muted)}
+  nav.site .links a[aria-current]{color:var(--text);font-weight:700}
+  nav.site .links a.dash{background:var(--g);color:#07090f;padding:9px 20px;border-radius:8px;font-weight:800}
+  footer{text-align:center;padding:40px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;margin-top:44px}
+  footer a{color:var(--muted);margin:0 12px;display:inline-block}
+  @media(max-width:600px){nav.site{padding:12px 16px}nav.site .links{gap:14px}nav.site .links a.dash{padding:8px 12px}nav.site .brand-name{display:none}.container{padding:40px 18px!important}}
+
+  .container{max-width:820px;margin:0 auto;padding:70px 40px}
+  h1{font-size:clamp(28px,4.5vw,44px);font-weight:900;line-height:1.15;margin-bottom:14px}
+  h2{font-size:22px;font-weight:800;margin:40px 0 14px;color:#fff;scroll-margin-top:90px}
+  h3{font-size:18px;font-weight:800;margin:24px 0 10px;color:#fff}
+  p{color:rgba(255,255,255,0.78);font-size:17px;line-height:1.8;margin-bottom:16px}
+  ul,ol{color:rgba(255,255,255,0.78);font-size:17px;line-height:1.8;margin:0 0 20px 22px}
+  li{margin-bottom:8px}
+  .table-wrap{overflow-x:auto;margin:8px 0 24px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+  th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);color:rgba(255,255,255,0.8);vertical-align:top}
+  th{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.3px}
+  td.num{font-weight:800;color:var(--g);white-space:nowrap}
+  .tag{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--g);text-transform:uppercase;margin-bottom:12px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+  .toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin:20px 0 28px}
+  .toc .label,.sources .label{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .toc ul{list-style:none;margin:0;columns:2;gap:8px}
+  .toc li{margin-bottom:6px;break-inside:avoid}
+  .toc a{color:rgba(255,255,255,0.8);font-size:15px}
+  .one-sentence{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--g);border-radius:12px;padding:20px;margin:20px 0;color:rgba(255,255,255,0.85);font-size:16px;line-height:1.7}
+  .didyouknow{background:rgba(61,220,132,0.07);border:1px solid rgba(61,220,132,0.25);border-radius:12px;padding:18px 20px;margin:28px 0}
+  .didyouknow .label{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--g);text-transform:uppercase;margin-bottom:6px}
+  .action-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid #a855f7;border-radius:12px;padding:20px;margin:28px 0}
+  .action-box .label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#c9a5f7;text-transform:uppercase;margin-bottom:6px}
+  .takeaways{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin:32px 0}
+  .takeaways ul{margin:0;list-style:none}
+  .takeaways li{padding-left:26px;position:relative;margin-bottom:10px}
+  .takeaways li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:900}
+  .sources{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin:24px 0}
+  .sources ul{margin:0;list-style:none}
+  .sources li{margin-bottom:8px;font-size:15px}
+  .disclaimer{font-size:15px;color:var(--muted)}
+  .byline{font-size:14px;color:var(--muted);margin-top:32px}
+  #progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--g);width:0%;z-index:200}
+  @media(max-width:600px){.toc ul{columns:1}}
+</style>
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <a class="skip" href="#contenu">Skip to content</a>
+  <nav class="site" aria-label="Main navigation">
+    <a href="/" style="display:flex;align-items:center;gap:10px;color:var(--text)">
+      <img src="/favicon-192x192.avif" alt="NOXEL360" width="36" height="36" style="border-radius:8px">
+      <span class="brand-name" style="font-weight:800">NOXEL360</span>
+    </a>
+    <div class="links">
+      <a href="/blog/en/" aria-current="page">Blog</a>
+      <a href="/vlog/en/">Vlog</a>
+      <a href="/learn">Learn</a>
+      <a href="/blog/accessibilite-web-pme.html" hreflang="fr-CA" lang="fr-CA">Français</a>
+      <a class="dash" href="/dashboard">Dashboard</a>
+    </div>
+  </nav>
+  <main id="contenu" class="container">
+    <article>
+    <p class="tag">Accessibility</p>
+    <h1 id="top">Web accessibility: can everyone use your website?</h1>
+    <div class="meta-row">
+      <span>🕐 7 min read</span>
+      <span>📅 Published <time datetime="2026-12-12">December 12, 2026</time></span>
+      <span>✍️ The NOXEL360 team</span>
+      <span>🇫🇷 <a href="/blog/accessibilite-web-pme.html" hreflang="fr-CA" lang="fr-CA">Lire en français</a></span>
+    </div>
+    <nav class="toc" aria-label="On this page"><div class="label">On this page</div><ul><li><a href="#what-is-it">What is it, exactly?</a></li><li><a href="#numbers">The web isn&#x27;t ready</a></li><li><a href="#six-errors">The 6 most common errors</a></li><li><a href="#laws">What the laws say</a></li><li><a href="#anti-ai-fonts">Anti-AI fonts</a></li><li><a href="#15-minute-test">The 15-minute test</a></li><li><a href="#summary">In short</a></li></ul></nav>
+    <div class="one-sentence"><strong>In one sentence:</strong> an accessible website is one that everyone can read and use, even with poor eyesight, without a mouse or with a screen reader, and most problems can be fixed with simple changes.</div>
+    <p>Picture a customer who lands on your site, wants to write to you, and can't. The light grey text is unreadable on their phone in bright sunlight. The "Send" button doesn't respond to the keyboard. They close the tab and go to a competitor.</p>
+    <p>That's an accessibility problem. And it doesn't only affect people with disabilities: it also affects your older customers, people with a slow connection, an old phone or an arm in a cast.</p>
+    <h2 id="what-is-it">What is web accessibility, exactly?</h2>
+    <p>It means a site can be used by everyone, whatever their abilities. In practice, a person must be able to:</p>
+    <ul>
+      <li><strong>see</strong> the content, or have it read aloud by a screen reader;</li>
+      <li><strong>navigate</strong> everywhere, even without a mouse;</li>
+      <li><strong>understand</strong> the text, the buttons and the error messages;</li>
+      <li><strong>use</strong> the site with different devices and assistive tools.</li>
+    </ul>
+    <p>The international reference is the W3C's <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">Web Content Accessibility Guidelines (WCAG)</a>. The current version is WCAG 2.2. It has three levels: A, AA and AAA. Level AA is the one most laws require. A version 3 is in the works, but it's still a draft that will change: for now, WCAG 2.2 is the target.</p>
+    <h2 id="numbers">The web isn't ready, and it's getting worse</h2>
+    <p>Every year, WebAIM analyzes the home pages of the million most visited websites. Its <a href="https://webaim.org/projects/million/" rel="noopener">2026 report</a> isn't encouraging: 95.9% of home pages had at least one detectable error, with an average of 56.1 errors per page. That's more than in 2025.</p>
+    <p>In other words, if your site has accessibility problems, you're in large company. But it's also an opportunity: a site that works well for everyone stands out.</p>
+    <div class="didyouknow"><div class="label">💡 Did you know?</div><p style="margin-bottom:0">Automated tools only find part of the problems. A page with no detected error isn't necessarily accessible: you also need to test it yourself, with the keyboard for example.</p></div>
+    <h2 id="six-errors">The 6 most common errors</h2>
+    <p>Good news: almost all the errors WebAIM found fall into six categories, and they can be fixed without rebuilding the site.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Error</th><th scope="col">Pages affected</th><th scope="col">How to fix it</th></tr></thead>
+      <tbody>
+        <tr><td>Low-contrast text</td><td class="num">83.9%</td><td>Darken the text or lighten the background. Aim for a ratio of at least 4.5:1 for normal text.</td></tr>
+        <tr><td>Images without alternative text</td><td class="num">53.1%</td><td>Describe each useful image in a few words (<code>alt</code> attribute). Use <code>alt=""</code> for decorative images.</td></tr>
+        <tr><td>Form fields without a label</td><td class="num">51%</td><td>Give each field a real label, not just grey text inside the box.</td></tr>
+        <tr><td>Empty links</td><td class="num">46.3%</td><td>Give every link a name, especially icons (Facebook, cart, etc.).</td></tr>
+        <tr><td>Empty buttons</td><td class="num">30.6%</td><td>Same for buttons: an icon button must say what it does.</td></tr>
+        <tr><td>Page language not declared</td><td class="num">13.5%</td><td>Declare the language in the code (<code>&lt;html lang="en-CA"&gt;</code>) so screen readers pronounce it correctly.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Contrast comes far ahead. It's also the easiest error to spot and fix: often, changing one or two colours in the theme is enough.</p>
+    <div class="action-box"><div class="label">🧩 With NOXEL</div><p style="margin-bottom:0">Not sure about your colours? Test the contrast of your text and background for free at <a href="https://noxeladapt.com/#labo">noxeladapt.com</a>. NOXEL Adapt, our colour accessibility module, is in the works: sign up on the page to hear when it launches.</p></div>
+    <h2 id="laws">What the laws say in 2026</h2>
+    <p>As with privacy, there's no single rule: it all depends on where you are and who you sell to.</p>
+    <h3>In Québec</h3>
+    <p>The Québec government sets web accessibility standards for its own departments and agencies. For private businesses, there is no general obligation covering their website yet. That's no reason to wait: your customers have the same needs.</p>
+    <h3>In Ontario</h3>
+    <p>The <a href="https://www.ontario.ca/page/how-make-websites-accessible" rel="noopener">Accessibility for Ontarians with Disabilities Act (AODA)</a> has required, since January 1, 2021, that the public websites of businesses and organizations with 50 or more employees meet WCAG 2.0, level AA (except live captions and pre-recorded audio descriptions). Smaller organizations are encouraged to do so.</p>
+    <h3>Federally</h3>
+    <p>The <a href="https://laws-lois.justice.gc.ca/eng/acts/a-0.6/" rel="noopener">Accessible Canada Act</a> mainly covers the federal government and federally regulated sectors, such as banks, telecommunications and transportation. Most small businesses aren't directly subject to it.</p>
+    <h3>In Europe</h3>
+    <p>The <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882" rel="noopener">European Accessibility Act</a> has applied since June 28, 2025. It covers e-commerce in particular: if you sell online to consumers in the European Union, your store must be accessible. Microenterprises providing services may be exempt; check the conditions in the official text.</p>
+    <h3>In the United States</h3>
+    <p>For private businesses, there's no specific technical regulation, but lawsuits based on the ADA regularly target websites. On the public side, the Department of Justice requires WCAG 2.1 AA for state and local government websites; in April 2026, it <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" rel="noopener">pushed back the compliance dates by one year</a>, to 2027 or 2028 depending on the size of the population served.</p>
+    <h2 id="anti-ai-fonts">"Anti-AI" fonts: a bad good idea</h2>
+    <p>Lately, some fonts promise to protect your text from artificial intelligence. The most recent, Sans AI, was launched in December 2026 by RMIT University in Australia. The idea: the text is scrambled in the page's code, and the font redraws it so it looks normal on screen. A bot reading the code only gets gibberish.</p>
+    <p>The intention is understandable, especially for authors who don't want their writing used to train AI. But for a business website, the cost is high:</p>
+    <ul>
+      <li><strong>Screen readers read the gibberish.</strong> A blind person hears the scrambled text, not your words. Your page becomes unreadable for them.</li>
+      <li><strong>Everyday tools stop working.</strong> Copy and paste, find in page, automatic translation, voice control: they all rely on the text in the code.</li>
+      <li><strong>Google reads the gibberish too.</strong> Your page may disappear from search results.</li>
+      <li><strong>AI isn't really blocked.</strong> RMIT admits it: a tool that reads the screen as an image, or a simple screenshot, can still read the text. And what has already been collected stays collected.</li>
+    </ul>
+    <p>In short, these fonts mostly block the people who need assistive tools, not the machines they're aimed at. If you want to limit AI use of your content, the <code>robots.txt</code> file lets you refuse certain AI bots without touching the text your visitors read.</p>
+    <h2 id="15-minute-test">The 15-minute test to run on your site</h2>
+    <p>No need to be a developer. Take your home page and your contact page, and run these five checks:</p>
+    <ol>
+      <li><strong>The keyboard test.</strong> Put the mouse away and press Tab. Can you reach every link, button and field? Can you always see where you are?</li>
+      <li><strong>The sunlight test.</strong> Open the site on your phone with the brightness at its lowest. Is everything readable? If not, check your colour contrast.</li>
+      <li><strong>The zoom test.</strong> Zoom the page to 200% (Ctrl and +). Is the text still readable, without scrolling left and right?</li>
+      <li><strong>The image test.</strong> For each important image, ask yourself: "If I couldn't see it, would I miss information?" If so, it needs alternative text.</li>
+      <li><strong>The form test.</strong> Leave a required field empty and submit. Does the error message say clearly what to fix, and not only with a red colour?</li>
+    </ol>
+    <p>If you fail a test, write it down and start with that one. One fix at a time is already a lot.</p>
+    <div class="takeaways">
+      <h2 style="margin-top:0" id="summary">In short</h2>
+      <ul>
+        <li>An accessible site is easier to use for all your customers, not only people with disabilities.</li>
+        <li>The standard to aim for is WCAG 2.2, level AA.</li>
+        <li>Nearly 96% of major websites have detectable errors; low contrast is the most common.</li>
+        <li>Legal obligations depend on your size and your markets: Ontario, Europe and the United States are the most demanding.</li>
+        <li>Avoid "anti-AI" fonts: they block screen readers and Google far more than AI.</li>
+        <li>Start with the 15-minute test and fix one thing at a time.</li>
+      </ul>
+    </div>
+    <p>Next week, we'll talk about newsletters: the Canadian anti-spam rules not to break before you send your next promotional email.</p>
+    <p class="disclaimer"><em>This article is provided for general information and is not legal advice. For your specific situation, consult a legal professional.</em></p>
+    <div class="sources"><div class="label">📚 Sources</div><ul>
+      <li><a href="https://www.w3.org/TR/WCAG22/" rel="noopener">W3C – Web Content Accessibility Guidelines (WCAG) 2.2</a></li>
+      <li><a href="https://www.w3.org/WAI/WCAG3" rel="noopener">W3C – Introduction to WCAG 3 (draft)</a></li>
+      <li><a href="https://webaim.org/projects/million/" rel="noopener">WebAIM – The WebAIM Million, 2026 report</a></li>
+      <li><a href="https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai" rel="noopener">RMIT University – Sans AI</a></li>
+      <li><a href="https://www.ontario.ca/page/how-make-websites-accessible" rel="noopener">Government of Ontario – How to make websites accessible</a></li>
+      <li><a href="https://laws-lois.justice.gc.ca/eng/acts/a-0.6/" rel="noopener">Accessible Canada Act (S.C. 2019, c. 10)</a></li>
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882" rel="noopener">European Accessibility Act – Directive (EU) 2019/882</a></li>
+      <li><a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" rel="noopener">Federal Register – Extension of compliance dates, ADA Title II (April 2026)</a></li>
+    </ul></div>
+
+    <p class="byline">Written by the NOXEL360 team · <a href="/blog/en/web-compliance-2026.html">Previous article: Web compliance in 2026</a> · <a href="/blog/en/">← All blog articles</a></p>
+    </article>
+  </main>
+  <footer>
+    <a href="/">Home</a>
+    <a href="/blog/en/">Blog</a>
+    <a href="/vlog/en/">Vlog</a>
+    <a href="/learn">Learn</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="https://noxelseo.com" rel="noopener">NOXEL SEO</a>
+    <a href="https://noxelforge.com" rel="noopener">NOXEL Forge</a>
+    <a href="https://noxelspectra.com" rel="noopener">NOXEL Spectra</a>
+    <a href="https://noxeladapt.com" rel="noopener">NOXEL Adapt</a>
+    <div style="margin-top:16px">© 2026 NOXEL360. All rights reserved.</div>
+  </footer>
+  <script>
+    window.addEventListener('scroll',function(){var el=document.documentElement;var s=el.scrollTop/(el.scrollHeight-el.clientHeight)*100;document.getElementById('progress-bar').style.width=Math.min(s,100)+'%';},{passive:true});
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "web-accessibility-small-business",
+    "url": "https://noxel360.com/blog/en/web-accessibility-small-business.html",
+    "title": "Web accessibility: can everyone use your website?",
+    "description": "Contrast, alt text, forms, keyboard: the 6 most common web accessibility errors, what the laws say in 2026 and a 15-minute test for your site.",
+    "date": "2026-12-12",
+    "lang": "en",
+    "category": "Accessibility",
+    "reading": 7,
+    "fr": "https://noxel360.com/blog/accessibilite-web-pme.html"
+  },
+  {
+    "slug": "web-compliance-2026",
+    "url": "https://noxel360.com/blog/en/web-compliance-2026.html",
+    "title": "Web compliance in 2026: the laws that govern your website",
+    "description": "Law 25, CASL, GDPR, accessibility, the United States: the main rules that affect your website in 2026, explained without jargon, with a checklist based on what your site does.",
+    "date": "2026-12-05",
+    "lang": "en",
+    "category": "Compliance",
+    "reading": 7,
+    "fr": "https://noxel360.com/blog/conformite-web-2026.html"
+  }
+]
