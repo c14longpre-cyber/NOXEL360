@@ -109,7 +109,8 @@
     function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
     function fmt(d){ try { return new Date(d+'T12:00:00').toLocaleDateString(L.locale,{year:'numeric',month:'long',day:'numeric'}); } catch(e){ return d; } }
     fetch('videos.json',{cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(videos){
-      videos = (videos||[]).filter(function(v){ return v && /^[A-Za-z0-9_-]{11}$/.test(v.youtube||''); })
+      function yid(x){ x=String(x||'').trim(); var m=x.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/); if(m) return m[1]; return /^[A-Za-z0-9_-]{11}$/.test(x)?x:''; }
+      videos = (videos||[]).map(function(v){ if(v) v.youtube=yid(v.youtube); return v; }).filter(function(v){ return v && v.youtube; })
                            .sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
       list.textContent='';
       if(!videos.length){ list.appendChild(el('p','empty',L.empty)); return; }
