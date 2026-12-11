@@ -264,28 +264,6 @@ if (provider.key === "linkedin") {
           ))}
         </div>
 
-        <div
-          style={{
-            marginTop: 18,
-            paddingTop: 16,
-            borderTop: "1px solid rgba(255,255,255,0.08)",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
-          <button
-            type="button"
-            className="nx-btn"
-            style={{
-              padding: "10px 18px",
-              opacity: 0.78,
-            }}
-            disabled
-            title={tr("Email login coming later", "Connexion par courriel à venir")}
-          >
-            {tr("Sign in with email", "Se connecter par courriel")}
-          </button>
-        </div>
       </div>
     </div>,
     overlayRoot
