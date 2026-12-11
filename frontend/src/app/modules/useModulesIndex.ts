@@ -7,6 +7,8 @@ export type ModuleIndexItem = {
   name: string;
   route: string;
   promise: string;
+  /** Same promise in French (shown when the interface is in French). */
+  promiseFr?: string;
   status: ModuleStatus;
   /** True if this module lives on its own domain (opens in a new tab, not an internal route). */
   external?: boolean;
@@ -30,6 +32,7 @@ const MODULE_ITEMS: ModuleIndexItem[] = [
     name: "NOXEL SEO",
     route: "https://noxelseo.com",
     promise: "Search visibility, audits, and optimization intelligence.",
+    promiseFr: "Visibilité dans la recherche, audits et pistes d'optimisation.",
     status: "ready",
     external: true,
   },
@@ -38,6 +41,7 @@ const MODULE_ITEMS: ModuleIndexItem[] = [
     name: "NOXEL FORGE",
     route: "https://noxelforge.com",
     promise: "Verified backlink exchange network for real, trusted sites.",
+    promiseFr: "Réseau d'échange de liens vérifiés entre vrais sites de confiance.",
     status: "ready",
     external: true,
   },
@@ -46,6 +50,7 @@ const MODULE_ITEMS: ModuleIndexItem[] = [
     name: "NOXEL NEXUS",
     route: "/nexus",
     promise: "Language, region, and cultural intelligence engine.",
+    promiseFr: "Moteur d'intelligence des langues, des régions et des cultures.",
     status: "core",
     external: false,
   },
@@ -54,6 +59,7 @@ const MODULE_ITEMS: ModuleIndexItem[] = [
     name: "NOXEL SPECTRA",
     route: "https://noxelspectra.com",
     promise: "Image conversion, compression, and vectorization toolkit.",
+    promiseFr: "Outils de conversion, de compression et de vectorisation d'images.",
     status: "ready",
     external: true,
   },
@@ -62,6 +68,7 @@ const MODULE_ITEMS: ModuleIndexItem[] = [
     name: "NOXEL MARKETING",
     route: "https://noxelmarketing.com",
     promise: "A practical 30-day marketing plan built from your real website.",
+    promiseFr: "Un plan marketing pratique de 30 jours, bâti à partir de votre vrai site.",
     status: "beta",
     external: true,
   },

@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useAuthStore } from "./AuthStore";
+// Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
+const tr = (en: string, f: string) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 
 type ProviderKey =
   | "google"
@@ -163,7 +165,7 @@ if (provider.key === "linkedin") {
                 fontWeight: 800,
               }}
             >
-              Choose your access method
+              {tr("Choose your access method", "Choisissez votre mode de connexion")}
             </h2>
 
             <p
@@ -173,7 +175,7 @@ if (provider.key === "linkedin") {
                 opacity: 0.74,
               }}
             >
-              Secure authentication across global platforms.
+              {tr("Secure authentication across global platforms.", "Connexion sécurisée sur toutes les plateformes.")}
             </p>
           </div>
 
@@ -185,7 +187,7 @@ if (provider.key === "linkedin") {
               minWidth: 44,
               padding: "10px 14px",
             }}
-            aria-label="Close access modal"
+            aria-label={tr("Close access modal", "Fermer la fenêtre de connexion")}
           >
             ✕
           </button>
@@ -279,9 +281,9 @@ if (provider.key === "linkedin") {
               opacity: 0.78,
             }}
             disabled
-            title="Email login coming later"
+            title={tr("Email login coming later", "Connexion par courriel à venir")}
           >
-            Sign in with email
+            {tr("Sign in with email", "Se connecter par courriel")}
           </button>
         </div>
       </div>

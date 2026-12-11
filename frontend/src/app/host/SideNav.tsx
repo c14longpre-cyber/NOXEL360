@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useModulesIndex } from "../modules/useModulesIndex";
 import { HudButton } from "@/components/hud/HudButton";
+import { useI18n } from "@/useI18n";
 
 /**
  * NOXEL360 — SideNav (Module Host)
@@ -9,6 +10,8 @@ import { HudButton } from "@/components/hud/HudButton";
  */
 export function SideNav() {
   const items = useModulesIndex();
+  const { t, language } = useI18n();
+  const fr = language === "fr";
 
   return (
     <nav style={{ minHeight: 0, display: "flex", flexDirection: "column" }}>
@@ -28,7 +31,7 @@ export function SideNav() {
               : "pill pill--pro";
 
           const pillLabel =
-            badge === "READY" ? "LIVE" : badge === "CORE" ? "CORE" : badge === "SOON" ? "SOON" : badge === "BETA" ? "BETA" : "PRO";
+            badge === "READY" ? (fr ? "EN LIGNE" : "LIVE") : badge === "CORE" ? "CORE" : badge === "SOON" ? "SOON" : badge === "BETA" ? "BETA" : "PRO";
 
           const content = (
             <>
@@ -36,7 +39,7 @@ export function SideNav() {
                 <div className="nav-title">{m.name}</div>
                 <span className={pillClass}>{pillLabel}</span>
               </div>
-              <div className="nav-sub">{m.promise}</div>
+              <div className="nav-sub">{fr && m.promiseFr ? m.promiseFr : m.promise}</div>
             </>
           );
 
@@ -46,7 +49,7 @@ export function SideNav() {
                 key={m.key}
                 href={m.route}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="nav-item"
                 style={{ display: "block", textDecoration: "none" }}
               >
@@ -71,10 +74,10 @@ export function SideNav() {
       <HudButton
         action="continue"
         compact
-        label="Upgrade"
+        label={t("dashboard.sidenav.upgrade")}
         style={{ marginTop: 12 }}
         onClick={() => {
-          window.location.href = "/pricing/index.html";
+          window.location.href = document.documentElement.lang === "fr" ? "/pricing/fr/" : "/pricing/index.html";
         }}
       />
     </nav>

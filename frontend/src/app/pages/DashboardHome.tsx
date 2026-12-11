@@ -13,7 +13,9 @@ export default function DashboardHome() {
   const tier: "bronze" | "silver" | "gold" | "platinum" | "diamond" = "diamond";
   const nav = useNavigate();
   const modules = useModulesIndex();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const fr = language === "fr";
+  const tr = (en: string, f: string) => (fr ? f : en);
 
   const [activeKey, setActiveKey] = useState<string>("nexus");
 
@@ -67,10 +69,10 @@ export default function DashboardHome() {
                       m.status === "ready" ? "live" : m.status
                     }`}
                   >
-                    {m.status === "ready" ? "LIVE" : m.status.toUpperCase()}
+                    {m.status === "ready" ? tr("LIVE", "EN LIGNE") : m.status.toUpperCase()}
                   </span>
                 </div>
-                <div className="nav-sub">{m.promise}</div>
+                <div className="nav-sub">{fr && m.promiseFr ? m.promiseFr : m.promise}</div>
               </button>
             ))}
           </div>
@@ -120,7 +122,7 @@ export default function DashboardHome() {
                   </div>
                  <img
                     src="/NX360-transparent.avif"
-                    alt="NX360, your NOXEL360 companion"
+                    alt={tr("NX360, your NOXEL360 companion", "NX360, votre compagnon NOXEL360")}
                     loading="lazy"
                     style={{
                       width: 380,
@@ -132,12 +134,12 @@ export default function DashboardHome() {
                     }}
                   />
                 </div>
-              <section aria-label="About NOXEL360" style={{ maxWidth: 760, margin: "0 auto 32px", color: "rgba(255,255,255,0.7)", fontSize: 15, lineHeight: 1.7 }}>
-                <p>NOXEL360 is a modular platform built around three functional products.</p>
-                <p><strong style={{ color: "#fff" }}>NOXEL SEO</strong> provides automated site audits, technical and content scoring, AI-powered fix suggestions, and search visibility tracking — including integration with Google Search Console for real impressions, clicks, and query data. It&apos;s built for solopreneurs and small teams who need enterprise-grade SEO tooling without the enterprise price tag.</p>
-                <p><strong style={{ color: "#fff" }}>NOXEL FORGE</strong> is a verified backlink exchange network. Members submit real sites in exchange for reviewed, quality backlinks — every submission is screened by an AI reviewer against spam, thin content, and off-niche criteria before approval, keeping the network free of low-quality link farms.</p>
-                <p><strong style={{ color: "#fff" }}>NOXEL NEXUS</strong> is the language and region intelligence engine underneath the ecosystem — detecting a visitor&apos;s language, region, and cultural context to adapt content and experience automatically across NOXEL360&apos;s products.</p>
-                <p>Together, these three products form a connected toolkit: search optimization, link building, and localization, each on its own site and linked from this dashboard.</p>
+              <section aria-label={tr("About NOXEL360", "À propos de NOXEL360")} style={{ maxWidth: 760, margin: "0 auto 32px", color: "rgba(255,255,255,0.7)", fontSize: 15, lineHeight: 1.7 }}>
+                <p>{tr("NOXEL360 is a modular platform built around three functional products.", "NOXEL360 est une plateforme modulaire bâtie autour de trois produits.")}</p>
+                <p><strong style={{ color: "#fff" }}>NOXEL SEO</strong> {tr("provides automated site audits, technical and content scoring, AI-powered fix suggestions, and search visibility tracking — including integration with Google Search Console for real impressions, clicks, and query data. It's built for solopreneurs and small teams who need enterprise-grade SEO tooling without the enterprise price tag.", "fait des audits de site automatiques, note la technique et le contenu, propose des corrections avec l'IA et suit votre visibilité dans la recherche, avec la Google Search Console pour les vraies impressions, les clics et les requêtes. Il est fait pour les travailleurs autonomes et les petites équipes qui veulent des outils SEO de haut niveau sans le prix des grandes entreprises.")}</p>
+                <p><strong style={{ color: "#fff" }}>NOXEL FORGE</strong> {tr("is a verified backlink exchange network. Members submit real sites in exchange for reviewed, quality backlinks — every submission is screened by an AI reviewer against spam, thin content, and off-niche criteria before approval, keeping the network free of low-quality link farms.", "est un réseau d'échange de liens vérifiés. Les membres inscrivent de vrais sites en échange de liens de qualité, révisés : chaque inscription est examinée par une IA (pourriel, contenu trop mince, sujet hors créneau) avant d'être acceptée, pour garder le réseau libre des fermes de liens.")}</p>
+                <p><strong style={{ color: "#fff" }}>NOXEL NEXUS</strong> {tr("is the language and region intelligence engine underneath the ecosystem — detecting a visitor's language, region, and cultural context to adapt content and experience automatically across NOXEL360's products.", "est le moteur d'intelligence des langues et des régions sous l'écosystème : il reconnaît la langue, la région et le contexte culturel d'un visiteur pour adapter le contenu et l'expérience dans les produits NOXEL360.")}</p>
+                <p>{tr("Together, these three products form a connected toolkit: search optimization, link building, and localization, each on its own site and linked from this dashboard.", "Ensemble, ces trois produits forment une boîte à outils reliée : optimisation pour la recherche, création de liens et adaptation aux langues, chacun sur son propre site et accessible depuis ce tableau de bord.")}</p>
               </section>
 
               </header>
@@ -173,12 +175,12 @@ export default function DashboardHome() {
                           m.status === "beta" ? "nx-badge--beta" : "",
                         ].join(" ")}
                       >
-                        {m.status === "ready" ? "LIVE" : m.status.toUpperCase()}
+                        {m.status === "ready" ? tr("LIVE", "EN LIGNE") : m.status.toUpperCase()}
                       </span>
                     </div>
 
                     <h3 className="nx-card__title">{m.name}</h3>
-                    <p className="nx-card__text">{m.promise}</p>
+                    <p className="nx-card__text">{fr && m.promiseFr ? m.promiseFr : m.promise}</p>
 
                     {m.external ? (
                       <HudLink
@@ -208,20 +210,19 @@ export default function DashboardHome() {
           </section>
                     <footer style={{ borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: 48, padding: "32px 0", textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.55)" }}>
             <p style={{ maxWidth: 720, margin: "0 auto 16px", lineHeight: 1.6 }}>
-              NOXEL360 connects NOXEL SEO, NOXEL FORGE, and Nexus in one dashboard for search
-              visibility, verified backlinks, and language intelligence.
+              {tr("NOXEL360 connects NOXEL SEO, NOXEL FORGE, and Nexus in one dashboard for search\n              visibility, verified backlinks, and language intelligence.", "NOXEL360 relie NOXEL SEO, NOXEL FORGE et NOXEL NEXUS dans un seul tableau de bord : visibilité dans la recherche, liens vérifiés et intelligence des langues.")}
             </p>
-            <nav aria-label="Site links" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, marginBottom: 14 }}>
+            <nav aria-label={tr("Site links", "Liens du site")} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, marginBottom: 14 }}>
               <a href="https://noxelseo.com" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL SEO</a>
               <a href="https://noxelforge.com" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL FORGE</a>
               <Link to="/nexus" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL NEXUS</Link>
-              <a href="/learn" style={{ color: "#3ddc84", textDecoration: "none" }}>Learn</a>
-              <Link to="/app/account" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>Account</Link>
-              <Link to="/privacy" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>Privacy</Link>
-              <Link to="/terms" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>Terms</Link>
+              <a href="/learn" style={{ color: "#3ddc84", textDecoration: "none" }}>{tr("Learn", "Apprendre")}</a>
+              <Link to="/app/account" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{tr("Account", "Compte")}</Link>
+              <Link to="/privacy" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{tr("Privacy", "Confidentialité")}</Link>
+              <Link to="/terms" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{tr("Terms", "Conditions")}</Link>
               <button type="button" data-noxel-consent-settings style={{ background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer", color: "rgba(255,255,255,0.55)" }}>{t("consent.settings")}</button>
             </nav>
-            <p style={{ margin: 0 }}>© 2026 NOXEL360. All rights reserved.</p>
+            <p style={{ margin: 0 }}>{tr("© 2026 NOXEL360. All rights reserved.", "© 2026 NOXEL360. Tous droits réservés.")}</p>
           </footer>
         </main>
       </div>

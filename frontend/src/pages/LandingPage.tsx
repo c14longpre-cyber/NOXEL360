@@ -13,7 +13,7 @@ const FAQ_COUNT = 8;
 const dtStyle = { fontWeight: 700, color: "var(--nl-text, #eef1f0)", marginBottom: 6 } as const;
 
 export default function LandingPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   useEffect(() => {
     document.body.style.overflow = "auto";
@@ -243,6 +243,7 @@ export default function LandingPage() {
 
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
         <Footer
+          locale={language}
           brand="NOXEL360"
           siteUrl="https://noxel360.com"
           contactEmail="founder@noxel360.com"
@@ -251,7 +252,7 @@ export default function LandingPage() {
             { label: "NOXEL FORGE", href: "https://noxelforge.com", external: true },
             { label: "NOXEL NEXUS", href: "/nexus" },
             { label: "NOXEL SPECTRA", href: "https://noxelspectra.com", external: true },
-            { label: t("landing.nav.pricing"), href: "/pricing/" },
+            { label: t("landing.nav.pricing"), href: language === "fr" ? "/pricing/fr/" : "/pricing/" },
             { label: t("landing.nav.learn"), href: "/learn/" },
             { label: t("landing.nav.blog"), href: "/blog/" },
             { label: t("landing.footer.privacy"), href: "/privacy" },

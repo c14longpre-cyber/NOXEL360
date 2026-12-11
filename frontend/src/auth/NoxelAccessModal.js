@@ -2,6 +2,8 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useAuthStore } from "./AuthStore";
+// Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
+const tr = (en, f) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 export default function NoxelAccessModal({ open, onClose }) {
     const { loginWithProvider } = useAuthStore();
     const providers = useMemo(() => [
@@ -105,14 +107,14 @@ export default function NoxelAccessModal({ open, onClose }) {
                                         fontSize: 32,
                                         lineHeight: 1.1,
                                         fontWeight: 800,
-                                    }, children: "Choose your access method" }), _jsx("p", { style: {
+                                    }, children: tr("Choose your access method", "Choisissez votre mode de connexion") }), _jsx("p", { style: {
                                         margin: "10px 0 0",
                                         fontSize: 15,
                                         opacity: 0.74,
-                                    }, children: "Secure authentication across global platforms." })] }), _jsx("button", { type: "button", onClick: onClose, className: "nx-btn", style: {
+                                    }, children: tr("Secure authentication across global platforms.", "Connexion sécurisée sur toutes les plateformes.") })] }), _jsx("button", { type: "button", onClick: onClose, className: "nx-btn", style: {
                                 minWidth: 44,
                                 padding: "10px 14px",
-                            }, "aria-label": "Close access modal", children: "\u2715" })] }), _jsx("div", { style: {
+                            }, "aria-label": tr("Close access modal", "Fermer la fenêtre de connexion"), children: "\u2715" })] }), _jsx("div", { style: {
                         display: "grid",
                         gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                         gap: 14,
@@ -158,5 +160,5 @@ export default function NoxelAccessModal({ open, onClose }) {
                     }, children: _jsx("button", { type: "button", className: "nx-btn", style: {
                             padding: "10px 18px",
                             opacity: 0.78,
-                        }, disabled: true, title: "Email login coming later", children: "Sign in with email" }) })] }) }), overlayRoot);
+                        }, disabled: true, title: tr("Email login coming later", "Connexion par courriel à venir"), children: tr("Sign in with email", "Se connecter par courriel") }) })] }) }), overlayRoot);
 }
