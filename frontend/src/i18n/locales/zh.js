@@ -248,7 +248,7 @@ export const zh = {
     "landing.spectra.vectorText": "将 PNG 或 WebP 图稿转换为清晰的 SVG。",
     "landing.marketing.title": "NOXEL MARKETING — 知道本周该做什么。",
     "landing.marketing.p1": "大多数小企业知道需要做营销，却不知道从哪里开始。MARKETING 会读取您的网站，提出六个问题，并根据您的时间和预算写出计划。",
-    "landing.marketing.p2": "现已在 noxelmarketing.com 推出测试版：在开始收费之前，现在可以免费试用。",
+    "landing.marketing.p2": "现已在 noxelmarketing.com 正式上线：使用 Bronze 方案免费开始，需要更多时再升级到付费方案。",
     "landing.marketing.cta": "打开 NOXEL MARKETING",
     "landing.marketing.customerTitle": "理想客户",
     "landing.marketing.customerText": "要接触谁、他们的问题，以及让他们犹豫的原因。",

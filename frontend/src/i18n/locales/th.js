@@ -248,7 +248,7 @@ export const th = {
     "landing.spectra.vectorText": "เปลี่ยนงานภาพ PNG หรือ WebP ให้เป็น SVG ที่คมชัด",
     "landing.marketing.title": "NOXEL MARKETING — รู้ว่าสัปดาห์นี้ต้องทำอะไร",
     "landing.marketing.p1": "ธุรกิจขนาดเล็กส่วนใหญ่รู้ว่าต้องทำการตลาด แต่ไม่รู้ว่าจะเริ่มจากตรงไหน MARKETING อ่านเว็บไซต์ของคุณ ถามคำถามหกข้อ และเขียนแผนที่เหมาะกับเวลาและงบประมาณของคุณ",
-    "landing.marketing.p2": "อยู่ในช่วงเบต้าที่ noxelmarketing.com: ทดลองใช้ฟรีตอนนี้ ก่อนจะเริ่มเก็บค่าบริการ",
+    "landing.marketing.p2": "เปิดให้ใช้งานแล้วที่ noxelmarketing.com: เริ่มใช้ฟรีด้วยแพ็กเกจ Bronze แล้วอัปเกรดเป็นแพ็กเกจแบบชำระเงินเมื่อต้องการมากขึ้น",
     "landing.marketing.cta": "เปิด NOXEL MARKETING",
     "landing.marketing.customerTitle": "ลูกค้าในอุดมคติ",
     "landing.marketing.customerText": "ควรเข้าถึงใคร ปัญหาของพวกเขา และอะไรทำให้พวกเขาลังเล",

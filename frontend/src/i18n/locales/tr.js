@@ -248,7 +248,7 @@ export const tr = {
     "landing.spectra.vectorText": "PNG veya WebP görsellerinizi net SVG'ye dönüştürün.",
     "landing.marketing.title": "NOXEL MARKETING — bu hafta ne yapacağınızı bilin.",
     "landing.marketing.p1": "Küçük işletmelerin çoğu pazarlamaya ihtiyaç duyduğunu bilir ama nereden başlayacağını bilmez. MARKETING sitenizi okur, altı soru sorar ve zamanınıza ve bütçenize uygun bir plan yazar.",
-    "landing.marketing.p2": "noxelmarketing.com adresinde beta aşamasında: ücretli olmadan önce şimdi ücretsiz deneyin.",
+    "landing.marketing.p2": "Artık noxelmarketing.com adresinde yayında: Bronze planıyla ücretsiz başlayın, daha fazlasına ihtiyaç duyduğunuzda ücretli bir plana geçin.",
     "landing.marketing.cta": "NOXEL MARKETING'i aç",
     "landing.marketing.customerTitle": "İdeal müşteri",
     "landing.marketing.customerText": "Kime ulaşacağınız, sorunu ve onu tereddüt ettiren şey.",
