@@ -53,7 +53,8 @@ const enContent = fs.readFileSync(enPath, "utf8");
 const enKeys = parseTranslationKeys(enContent, "en");
 
 const files = fs.readdirSync(localesDir)
-  .filter((f) => f.endsWith(".ts") && f !== "en.ts");
+  // index.ts et types.ts ne sont pas des dictionnaires : les ignorer.
+  .filter((f) => f.endsWith(".ts") && !["en.ts", "index.ts", "types.ts"].includes(f));
 
 let hasErrors = false;
 
@@ -95,6 +96,8 @@ for (const file of files) {
   }
 }
 
-if (!hasErrors) {
-  console.log("\\n🎉 Tous les fichiers locales ont exactement les mêmes clés que en.ts");
+if (hasErrors) {
+  process.exitCode = 1;
+} else {
+  console.log("\n🎉 Tous les fichiers locales ont exactement les mêmes clés que en.ts");
 }
