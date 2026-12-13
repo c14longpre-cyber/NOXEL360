@@ -46,6 +46,14 @@
       "destination": "/nexus.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
       "source": "/(dashboard|nexus|privacy|terms)",
       "destination": "/index.html"
     },
