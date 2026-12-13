@@ -1,7 +1,7 @@
 import { randomBytes, timingSafeEqual } from "crypto";
 import type { Request, Response } from "express";
 import type { AuthIntent, AuthProvider } from "./auth.types";
-import { getProviderAdapter } from "./providers/provider.registry";
+import { getProvider, getProviderAdapter } from "./providers/provider.registry";
 import {
   authenticateWithOAuthIdentity,
   listConnectedProviders,
@@ -160,7 +160,8 @@ export async function startOAuth(req: Request, res: Response) {
     const providerRaw = String(req.params.provider || "");
     const intentRaw = String(req.query.intent || "signin");
 
-    if (!isAuthProvider(providerRaw)) {
+    // Fournisseur inconnu, ou connu mais retiré du registre (facebook) : 400, pas 500.
+    if (!isAuthProvider(providerRaw) || !getProvider(providerRaw)) {
       return res.status(400).json({ ok: false, error: "Unsupported provider" });
     }
 
@@ -212,7 +213,8 @@ export async function handleOAuthCallback(req: Request, res: Response) {
     const code = String(req.query.code || "");
     const state = String(req.query.state || "");
 
-    if (!isAuthProvider(providerRaw)) {
+    // Fournisseur inconnu, ou connu mais retiré du registre (facebook) : 400, pas 500.
+    if (!isAuthProvider(providerRaw) || !getProvider(providerRaw)) {
       return res.status(400).json({ ok: false, error: "Unsupported provider" });
     }
 
