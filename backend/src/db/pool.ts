@@ -16,6 +16,13 @@ export const db: Pool | null = connectionString
   ? new Pool({ connectionString, ssl, max: 10 })
   : null;
 
+// Sans écouteur, une erreur d'un client inactif (base redémarrée, connexion
+// coupée par Railway) est une exception non rattrapée qui arrête le processus.
+// Le pool remplace le client fautif à la requête suivante.
+db?.on("error", (err) => {
+  console.error("[db] Erreur d'un client Postgres inactif :", err);
+});
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
   id               TEXT PRIMARY KEY,
