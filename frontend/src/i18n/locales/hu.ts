@@ -250,7 +250,7 @@ export const hu: TranslationDictionary = {
   "landing.spectra.vectorText": "Alakítsd a PNG- vagy WebP-grafikákat éles SVG-vé.",
   "landing.marketing.title": "NOXEL MARKETING — tudja, mit tegyen ezen a héten.",
   "landing.marketing.p1": "A legtöbb kisvállalkozás tudja, hogy marketingre van szüksége, de azt nem, hol kezdje. A MARKETING elolvassa a weboldalát, hat kérdést tesz fel, és az idejéhez és költségvetéséhez illő tervet ír.",
-  "landing.marketing.p2": "Bétában érhető el a noxelmarketing.com oldalon: próbálja ki most ingyen, mielőtt fizetőssé válik.",
+  "landing.marketing.p2": "Már elérhető a noxelmarketing.com oldalon: kezdje ingyen a Bronze csomaggal, és váltson fizetős csomagra, ha többre van szüksége.",
   "landing.marketing.cta": "NOXEL MARKETING megnyitása",
   "landing.marketing.customerTitle": "Ideális ügyfél",
   "landing.marketing.customerText": "Kit érdemes elérni, mi a problémája, és mitől habozik.",

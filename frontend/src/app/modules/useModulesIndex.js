@@ -54,7 +54,7 @@ const MODULE_ITEMS = [
         route: "https://noxelmarketing.com",
         promise: "A practical 30-day marketing plan built from your real website.",
         promiseFr: "Un plan marketing pratique de 30 jours, bâti à partir de votre vrai site.",
-        status: "beta",
+        status: "ready",
         external: true,
     },
 ];

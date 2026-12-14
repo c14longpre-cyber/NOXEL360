@@ -248,7 +248,7 @@ export const fi = {
     "landing.spectra.vectorText": "Muuta PNG- tai WebP-grafiikka teräväksi SVG:ksi.",
     "landing.marketing.title": "NOXEL MARKETING — tiedä, mitä tehdä tällä viikolla.",
     "landing.marketing.p1": "Useimmat pienyritykset tietävät tarvitsevansa markkinointia, mutta eivät tiedä, mistä aloittaa. MARKETING lukee verkkosivustosi, kysyy kuusi kysymystä ja kirjoittaa aikaasi ja budjettiisi sopivan suunnitelman.",
-    "landing.marketing.p2": "Se on betavaiheessa osoitteessa noxelmarketing.com: kokeile ilmaiseksi nyt, ennen kuin siitä tulee maksullinen.",
+    "landing.marketing.p2": "Se on nyt käytössä osoitteessa noxelmarketing.com: aloita ilmaiseksi Bronze-paketilla ja siirry maksulliseen pakettiin, kun tarvitset enemmän.",
     "landing.marketing.cta": "Avaa NOXEL MARKETING",
     "landing.marketing.customerTitle": "Ihanneasiakas",
     "landing.marketing.customerText": "Keneen kannattaa kohdistaa, hänen ongelmansa ja mikä saa hänet epäröimään.",

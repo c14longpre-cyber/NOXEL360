@@ -248,7 +248,7 @@ export const nl = {
     "landing.spectra.vectorText": "Zet PNG- of WebP-illustraties om in scherpe SVG.",
     "landing.marketing.title": "NOXEL MARKETING — weet wat je deze week moet doen.",
     "landing.marketing.p1": "De meeste kleine bedrijven weten dat ze marketing nodig hebben, maar niet waar ze moeten beginnen. MARKETING leest je website, stelt zes vragen en schrijft een plan dat past bij je tijd en budget.",
-    "landing.marketing.p2": "Het staat in bèta op noxelmarketing.com: nu gratis uit te proberen, voordat het betaald wordt.",
+    "landing.marketing.p2": "Het staat live op noxelmarketing.com: begin gratis met het Bronze-abonnement en stap over op een betaald abonnement als je meer nodig hebt.",
     "landing.marketing.cta": "NOXEL MARKETING openen",
     "landing.marketing.customerTitle": "Ideale klant",
     "landing.marketing.customerText": "Wie je wilt bereiken, hun probleem en waarom ze twijfelen.",
