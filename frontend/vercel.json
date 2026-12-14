@@ -64,10 +64,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/nexus/:path*",
-      "destination": "/index.html"
-    },
-    {
       "source": "/app",
       "destination": "/index.html"
     },
@@ -81,6 +77,11 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "app.noxel360.com" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
     {
       "source": "/(.*)",
       "headers": [
