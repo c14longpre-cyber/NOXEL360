@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.noxel360.com" }],
+      "destination": "https://noxel360.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/learn/technologies.html",
       "destination": "/learn/development.html",
       "permanent": true
