@@ -105,6 +105,15 @@
     .nx-team-more h2 { font-size: 20px; font-weight: 900; }
     .nx-team-more p { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.7; }
     .nx-team-more a { color: #3ddc84; }
+    /* Langue (fr/en) et compte dans la barre du haut, comme l'en-tête de l'app */
+    .nx-lang-static { position: relative; }
+    .nx-lang-static > summary { list-style: none; }
+    .nx-lang-static > summary::-webkit-details-marker { display: none; }
+    .nx-lang-static .nx-menu { min-width: 170px; }
+    .nx-menu__item[aria-current="true"] { color: #3ddc84; }
+    /* Assez de place pour le menu, la recherche, la langue et le compte */
+    @media (max-width: 1320px) { .nx-bar__mascot { display: none; } .nx-bar__mascot + .nx-bar__right { margin-left: auto; } }
+    @media (max-width: 1120px) { .nx-bar .nx-search { display: none; } }
     @media (max-width: 1100px) { .nx-team-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 700px) { .nx-team-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 460px) { .nx-team-grid { grid-template-columns: 1fr; } }
@@ -124,9 +133,28 @@
     <img src="/nx360-header.webp" alt="NX360, NOXEL360" class="nx-bar__mascot" width="166" height="300" />
     <div class="nx-bar__right">
       <div class="nx-search" data-nx-search data-lang="en"></div>
+      <details class="nx-lang-static">
+        <summary class="nx-pill header-lang-btn" aria-label="Open language selector" title="Open language selector"><span aria-hidden="true">🇬🇧</span><span class="nx-pill__code">EN</span><span class="nx-pill__muted">English</span><span class="nx-caret" aria-hidden="true">▼</span></summary>
+        <div class="nx-menu">
+          <a class="nx-menu__item" href="/team/fr/" hreflang="fr" lang="fr" data-nx-lang="fr">🇫🇷 Français</a>
+          <a class="nx-menu__item" href="/team/" hreflang="en" lang="en" data-nx-lang="en" aria-current="true">🇬🇧 English</a>
+        </div>
+      </details>
       <a href="/app/account" class="nx-pill" style="text-decoration:none">Account</a>
     </div>
   </header>
+  <script>
+    // Choix de langue de la page Équipe : gardé pour le reste de NOXEL360 (même clé que LanguageStore)
+    document.querySelectorAll("[data-nx-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("noxel.language", a.getAttribute("data-nx-lang")); } catch (e) {} });
+    });
+    document.addEventListener("click", function (e) {
+      document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { d.removeAttribute("open"); });
+    });
+  </script>
 
   <main class="nx-page">
     <div class="nx-page-header">
