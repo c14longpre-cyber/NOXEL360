@@ -14,7 +14,7 @@ const APP = [
   { t: "NOXEL NEXUS", d: { fr: "Langues, pays et régions", en: "Languages, countries and regions" }, u: "/nexus" },
   { t: "Learn", d: { fr: "Tous les guides NOXEL360", en: "All NOXEL360 guides" }, u: "/learn/" },
   { t: { fr: "Forfaits", en: "Pricing" }, d: { fr: "Les modules et leurs sites", en: "The modules and their sites" }, u: "/pricing/" },
-  { t: { fr: "L'équipe NOXEL", en: "The NOXEL team" }, d: { fr: "Alfred, Noxel, Jordan, NX360, Chroma et IRIS", en: "Alfred, Noxel, Jordan, NX360, Chroma and IRIS" }, u: "/team/" },
+  { t: { fr: "L'équipe NOXEL", en: "The NOXEL team" }, d: { fr: "Alfred, Noxel, Jordan, NX360, Chroma, IRIS, Echo et Nivo", en: "Alfred, Noxel, Jordan, NX360, Chroma, IRIS, Echo and Nivo" }, u: "/team/" },
   { t: { fr: "Compte", en: "Account" }, u: "/app/account" },
   { t: "NOXEL SEO", d: { fr: "Audit SEO, AEO et GEO", en: "SEO, AEO and GEO audit" }, u: "https://www.noxelseo.com/" },
   { t: "NOXEL FORGE", d: { fr: "Échanges de liens vérifiés", en: "Verified link exchanges" }, u: "https://noxelforge.com/forge" },
