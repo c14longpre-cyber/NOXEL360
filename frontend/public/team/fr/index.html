@@ -113,8 +113,11 @@
     .nx-lang-static .nx-menu { min-width: 170px; }
     .nx-menu__item[aria-current="true"] { color: #3ddc84; }
     /* Assez de place pour le menu, la recherche, la langue et le compte */
-    @media (max-width: 1320px) { .nx-bar__mascot { display: none; } .nx-bar__mascot + .nx-bar__right { margin-left: auto; } }
-    @media (max-width: 1120px) { .nx-bar .nx-search { display: none; } }
+    /* Barre du haut : si les liens touchent la droite, on cache NX360, puis la recherche, puis le nom de la langue (script plus bas) */
+    .nx-bar.nx-fit-1 .nx-bar__mascot { display: none; }
+    .nx-bar.nx-fit-1 .nx-bar__mascot + .nx-bar__right { margin-left: auto; }
+    .nx-bar.nx-fit-2 .nx-search { display: none; }
+    .nx-bar.nx-fit-3 .nx-pill__muted { display: none; }
     @media (max-width: 1100px) { .nx-team-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 700px) { .nx-team-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 460px) { .nx-team-grid { grid-template-columns: 1fr; } }
@@ -155,6 +158,28 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { d.removeAttribute("open"); });
     });
+    (function () {
+        var bar = document.querySelector(".nx-bar");
+        var nav = bar && bar.querySelector(".nx-bar__nav");
+        var right = bar && bar.querySelector(".nx-bar__right");
+        if (!nav || !right) return;
+        function touches() {
+          var last = nav.lastElementChild;
+          if (!last || nav.offsetParent === null) return false;
+          var limit = right.getBoundingClientRect().left;
+          var m = bar.querySelector(".nx-bar__mascot");
+          if (m && getComputedStyle(m).display !== "none") limit = Math.min(limit, m.getBoundingClientRect().left);
+          return last.getBoundingClientRect().right + 12 > limit;
+        }
+        function fit() {
+          bar.classList.remove("nx-fit-1", "nx-fit-2", "nx-fit-3");
+          for (var i = 1; i <= 3 && touches(); i++) bar.classList.add("nx-fit-" + i);
+        }
+        fit();
+        window.addEventListener("resize", fit);
+        window.addEventListener("load", fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      })();
   </script>
 
   <main class="nx-page">
