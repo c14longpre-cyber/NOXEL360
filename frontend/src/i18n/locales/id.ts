@@ -262,7 +262,7 @@ export const id: TranslationDictionary = {
   "landing.marketing.pdfText": "Salinan cetak dari seluruh rencana.",
   "landing.video.tag": "Lihat cara kerjanya",
   "landing.video.title": "Audit SEO gratis dalam 60 detik",
-  "landing.video.lead": "Nivo, Noxel, dan Jordan menunjukkan cara NOXEL SEO memeriksa situs Anda, memberinya skor, dan mendaftar perbaikan yang perlu dilakukan lebih dulu. Video ini berbahasa Prancis (41 detik).",
+  "landing.video.lead": "Nivo, Noxel, dan Jordan menunjukkan cara NOXEL SEO memeriksa situs Anda, memberinya skor, dan mendaftar perbaikan yang perlu dilakukan lebih dulu. Video ini berbahasa Inggris.",
   "landing.video.play": "Putar video: {title}",
   "landing.video.note": "Video dihosting di YouTube: pemutar baru dimuat saat Anda mengklik. Skor dari 42 ke 85 hanyalah contoh. Suara dibuat dengan AI.",
   "landing.video.cta": "Coba audit gratis",

@@ -260,7 +260,7 @@ export const zh = {
     "landing.marketing.pdfText": "整份计划的可打印副本。",
     "landing.video.tag": "实际演示",
     "landing.video.title": "60 秒免费 SEO 审核",
-    "landing.video.lead": "Nivo、Noxel 和 Jordan 演示 NOXEL SEO 如何检查您的网站、给出评分，并列出应优先处理的修复项。视频为法语（41 秒）。",
+    "landing.video.lead": "Nivo、Noxel 和 Jordan 演示 NOXEL SEO 如何检查您的网站、给出评分，并列出应优先处理的修复项。视频为英语。",
     "landing.video.play": "播放视频：{title}",
     "landing.video.note": "视频托管在 YouTube：只有点击后才会加载播放器。从 42 到 85 的分数只是示例。语音由 AI 生成。",
     "landing.video.cta": "免费试用审核",

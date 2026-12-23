@@ -260,7 +260,7 @@ export const cs = {
     "landing.marketing.pdfText": "Tisknutelná kopie celého plánu.",
     "landing.video.tag": "Podívejte se v akci",
     "landing.video.title": "Bezplatný SEO audit za 60 sekund",
-    "landing.video.lead": "Nivo, Noxel a Jordan ukazují, jak NOXEL SEO zkontroluje váš web, ohodnotí ho a sepíše opravy, které udělat jako první. Video je ve francouzštině (41 sekund).",
+    "landing.video.lead": "Nivo, Noxel a Jordan ukazují, jak NOXEL SEO zkontroluje váš web, ohodnotí ho a sepíše opravy, které udělat jako první. Video je v angličtině.",
     "landing.video.play": "Přehrát video: {title}",
     "landing.video.note": "Video je hostované na YouTube: přehrávač se načte až po kliknutí. Skóre ze 42 na 85 je příklad. Hlasy vytvořené umělou inteligencí.",
     "landing.video.cta": "Vyzkoušet bezplatný audit",

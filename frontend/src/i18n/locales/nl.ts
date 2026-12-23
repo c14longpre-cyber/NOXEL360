@@ -262,7 +262,7 @@ export const nl: TranslationDictionary = {
   "landing.marketing.pdfText": "Een afdrukbare kopie van het hele plan.",
   "landing.video.tag": "In actie",
   "landing.video.title": "Een gratis SEO-audit in 60 seconden",
-  "landing.video.lead": "Nivo, Noxel en Jordan laten zien hoe NOXEL SEO je site controleert, een score geeft en de verbeteringen opsomt die je eerst moet doen. De video is in het Frans (41 seconden).",
+  "landing.video.lead": "Nivo, Noxel en Jordan laten zien hoe NOXEL SEO je site controleert, een score geeft en de verbeteringen opsomt die je eerst moet doen. De video is in het Engels.",
   "landing.video.play": "Video afspelen: {title}",
   "landing.video.note": "Video gehost op YouTube: de speler laadt pas als je klikt. De score van 42 naar 85 is een voorbeeld. Stemmen gemaakt met AI.",
   "landing.video.cta": "Probeer de gratis audit",

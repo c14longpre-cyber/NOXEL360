@@ -260,7 +260,7 @@ export const ko = {
     "landing.marketing.pdfText": "전체 계획의 인쇄용 사본.",
     "landing.video.tag": "직접 보기",
     "landing.video.title": "60초 무료 SEO 감사",
-    "landing.video.lead": "Nivo, Noxel, Jordan이 NOXEL SEO가 사이트를 점검하고 점수를 매긴 뒤 먼저 할 수정 사항을 정리하는 과정을 보여 줍니다. 영상은 프랑스어입니다(41초).",
+    "landing.video.lead": "Nivo, Noxel, Jordan이 NOXEL SEO가 사이트를 점검하고 점수를 매긴 뒤 먼저 할 수정 사항을 정리하는 과정을 보여 줍니다. 영상은 영어입니다.",
     "landing.video.play": "동영상 재생: {title}",
     "landing.video.note": "동영상은 YouTube에 호스팅되며, 클릭할 때만 플레이어가 로드됩니다. 42점에서 85점은 예시입니다. AI로 생성한 음성입니다.",
     "landing.video.cta": "무료 감사 사용해 보기",

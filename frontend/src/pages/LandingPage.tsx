@@ -14,8 +14,11 @@ const FAQ_COUNT = 8;
 // Vidéo NOXEL SEO (YouTube). Le lecteur youtube-nocookie ne se charge qu'au clic :
 // avant, seule la vignette locale s'affiche, sans aucun appel à YouTube (Loi 25).
 // frame-src de vercel.json autorise déjà https://www.youtube-nocookie.com.
-const VIDEO_ID = "JamKetanfg4";
-const SHORT_URL = "https://youtube.com/shorts/_Zkc5ovyIDA";
+// Français : vidéo québécoise et son Short. Toutes les autres langues : version anglaise.
+const VIDEOS = {
+  fr: { id: "JamKetanfg4", thumb: "noxel-seo-audit-60s", short: "https://youtube.com/shorts/_Zkc5ovyIDA" },
+  en: { id: "4-cNEWNDu8o", thumb: "noxel-seo-audit-60s-en", short: null },
+} as const;
 const dtStyle = { fontWeight: 700, color: "var(--nl-text, #eef1f0)", marginBottom: 6 } as const;
 
 export default function LandingPage() {
@@ -23,10 +26,16 @@ export default function LandingPage() {
   const [videoOn, setVideoOn] = useState(false);
   const videoFrameRef = useRef<HTMLIFrameElement>(null);
   const videoTitle = t("landing.video.title");
+  const video = language === "fr" ? VIDEOS.fr : VIDEOS.en;
 
   useEffect(() => {
     if (videoOn) videoFrameRef.current?.focus();
   }, [videoOn]);
+
+  // Changement de langue : on revient à la vignette de la nouvelle vidéo.
+  useEffect(() => {
+    setVideoOn(false);
+  }, [language]);
 
   useEffect(() => {
     document.body.style.overflow = "auto";
@@ -136,7 +145,7 @@ export default function LandingPage() {
               {videoOn ? (
                 <iframe
                   ref={videoFrameRef}
-                  src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&hl=${language === "fr" ? "fr" : "en"}`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&hl=${language === "fr" ? "fr" : "en"}`}
                   title={videoTitle}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -150,8 +159,8 @@ export default function LandingPage() {
                   onClick={() => setVideoOn(true)}
                 >
                   <img
-                    src="/video/noxel-seo-audit-60s-1280.webp"
-                    srcSet="/video/noxel-seo-audit-60s-640.webp 640w, /video/noxel-seo-audit-60s-1280.webp 1280w"
+                    src={`/video/${video.thumb}-1280.webp`}
+                    srcSet={`/video/${video.thumb}-640.webp 640w, /video/${video.thumb}-1280.webp 1280w`}
                     sizes="(max-width: 900px) 100vw, 880px"
                     width={1280}
                     height={720}
@@ -166,8 +175,10 @@ export default function LandingPage() {
 
             <div className="video-actions">
               <HudLink href="https://noxelseo.com" action="open-project" compact className="module-hud" label={t("landing.video.cta")} />
-              <a href={`https://www.youtube.com/watch?v=${VIDEO_ID}`} target="_blank" rel="noopener noreferrer">{t("landing.video.youtube")}</a>
-              <a href={SHORT_URL} target="_blank" rel="noopener noreferrer">{t("landing.video.short")}</a>
+              <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">{t("landing.video.youtube")}</a>
+              {video.short && (
+                <a href={video.short} target="_blank" rel="noopener noreferrer">{t("landing.video.short")}</a>
+              )}
             </div>
             <p className="video-note">{t("landing.video.note")}</p>
           </div>

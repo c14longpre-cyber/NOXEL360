@@ -260,7 +260,7 @@ export const sv = {
     "landing.marketing.pdfText": "En utskrivbar kopia av hela planen.",
     "landing.video.tag": "Se det i praktiken",
     "landing.video.title": "En gratis SEO-granskning på 60 sekunder",
-    "landing.video.lead": "Nivo, Noxel och Jordan visar hur NOXEL SEO kontrollerar din webbplats, ger den ett betyg och listar de åtgärder du bör göra först. Videon är på franska (41 sekunder).",
+    "landing.video.lead": "Nivo, Noxel och Jordan visar hur NOXEL SEO kontrollerar din webbplats, ger den ett betyg och listar de åtgärder du bör göra först. Videon är på engelska.",
     "landing.video.play": "Spela upp videon: {title}",
     "landing.video.note": "Videon ligger på YouTube: spelaren laddas först när du klickar. Poängen från 42 till 85 är ett exempel. AI-genererade röster.",
     "landing.video.cta": "Prova den gratis granskningen",
