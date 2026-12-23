@@ -262,7 +262,7 @@ export const da: TranslationDictionary = {
   "landing.marketing.pdfText": "En printbar kopi af hele planen.",
   "landing.video.tag": "Se det i aktion",
   "landing.video.title": "En gratis SEO-gennemgang på 60 sekunder",
-  "landing.video.lead": "Nivo, Noxel og Jordan viser, hvordan NOXEL SEO tjekker dit website, giver det en score og oplister de rettelser, du bør lave først. Videoen er på fransk (41 sekunder).",
+  "landing.video.lead": "Nivo, Noxel og Jordan viser, hvordan NOXEL SEO tjekker dit website, giver det en score og oplister de rettelser, du bør lave først. Videoen er på engelsk.",
   "landing.video.play": "Afspil videoen: {title}",
   "landing.video.note": "Videoen ligger på YouTube: afspilleren indlæses først, når du klikker. Scoren fra 42 til 85 er et eksempel. AI-genererede stemmer.",
   "landing.video.cta": "Prøv den gratis gennemgang",

@@ -262,7 +262,7 @@ export const pt: TranslationDictionary = {
   "landing.marketing.pdfText": "Uma cópia imprimível do plano completo.",
   "landing.video.tag": "Em ação",
   "landing.video.title": "Uma auditoria SEO gratuita em 60 segundos",
-  "landing.video.lead": "Nivo, Noxel e Jordan mostram como o NOXEL SEO analisa o seu site, dá-lhe uma pontuação e lista as correções a fazer primeiro. O vídeo está em francês (41 segundos).",
+  "landing.video.lead": "Nivo, Noxel e Jordan mostram como o NOXEL SEO analisa o seu site, dá-lhe uma pontuação e lista as correções a fazer primeiro. O vídeo está em inglês.",
   "landing.video.play": "Reproduzir o vídeo: {title}",
   "landing.video.note": "Vídeo hospedado no YouTube: o player só carrega quando você clica. A pontuação de 42 para 85 é um exemplo. Vozes geradas por IA.",
   "landing.video.cta": "Experimentar a auditoria gratuita",

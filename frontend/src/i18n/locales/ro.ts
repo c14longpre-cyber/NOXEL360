@@ -262,7 +262,7 @@ export const ro: TranslationDictionary = {
   "landing.marketing.pdfText": "O copie imprimabilă a întregului plan.",
   "landing.video.tag": "Vezi-l în acțiune",
   "landing.video.title": "Un audit SEO gratuit în 60 de secunde",
-  "landing.video.lead": "Nivo, Noxel și Jordan arată cum NOXEL SEO verifică site-ul tău, îi dă un scor și enumeră corecturile de făcut mai întâi. Videoclipul este în franceză (41 de secunde).",
+  "landing.video.lead": "Nivo, Noxel și Jordan arată cum NOXEL SEO verifică site-ul tău, îi dă un scor și enumeră corecturile de făcut mai întâi. Videoclipul este în engleză.",
   "landing.video.play": "Redă videoclipul: {title}",
   "landing.video.note": "Videoclip găzduit pe YouTube: playerul se încarcă doar la clic. Scorul de la 42 la 85 este un exemplu. Voci generate de IA.",
   "landing.video.cta": "Încearcă auditul gratuit",

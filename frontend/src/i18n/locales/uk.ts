@@ -262,7 +262,7 @@ export const uk: TranslationDictionary = {
   "landing.marketing.pdfText": "Друкована копія всього плану.",
   "landing.video.tag": "У дії",
   "landing.video.title": "Безкоштовний SEO-аудит за 60 секунд",
-  "landing.video.lead": "Nivo, Noxel і Jordan показують, як NOXEL SEO перевіряє ваш сайт, ставить йому оцінку й складає список першочергових виправлень. Відео французькою мовою (41 секунда).",
+  "landing.video.lead": "Nivo, Noxel і Jordan показують, як NOXEL SEO перевіряє ваш сайт, ставить йому оцінку й складає список першочергових виправлень. Відео англійською мовою.",
   "landing.video.play": "Дивитися відео: {title}",
   "landing.video.note": "Відео розміщене на YouTube: плеєр завантажується лише після натискання. Оцінка від 42 до 85 є прикладом. Голоси створені ШІ.",
   "landing.video.cta": "Спробувати безкоштовний аудит",

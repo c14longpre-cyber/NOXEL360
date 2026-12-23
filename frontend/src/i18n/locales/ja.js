@@ -260,7 +260,7 @@ export const ja = {
     "landing.marketing.pdfText": "計画全体の印刷用コピー。",
     "landing.video.tag": "実際の動き",
     "landing.video.title": "60秒で無料SEO診断",
-    "landing.video.lead": "Nivo、Noxel、Jordan が、NOXEL SEO がサイトをチェックしてスコアを付け、最初に行うべき修正を一覧にする様子を紹介します。動画はフランス語です（41秒）。",
+    "landing.video.lead": "Nivo、Noxel、Jordan が、NOXEL SEO がサイトをチェックしてスコアを付け、最初に行うべき修正を一覧にする様子を紹介します。動画は英語です。",
     "landing.video.play": "動画を再生：{title}",
     "landing.video.note": "動画は YouTube でホストされています。プレーヤーはクリックしたときだけ読み込まれます。42 から 85 へのスコアは一例です。音声は AI で生成しています。",
     "landing.video.cta": "無料診断を試す",

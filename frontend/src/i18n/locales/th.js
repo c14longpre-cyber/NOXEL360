@@ -260,7 +260,7 @@ export const th = {
     "landing.marketing.pdfText": "สำเนาพิมพ์ได้ของแผนทั้งหมด",
     "landing.video.tag": "ดูการทำงานจริง",
     "landing.video.title": "ตรวจ SEO ฟรีใน 60 วินาที",
-    "landing.video.lead": "Nivo, Noxel และ Jordan แสดงให้เห็นว่า NOXEL SEO ตรวจเว็บไซต์ของคุณ ให้คะแนน และจัดรายการสิ่งที่ควรแก้ก่อนอย่างไร วิดีโอเป็นภาษาฝรั่งเศส (41 วินาที)",
+    "landing.video.lead": "Nivo, Noxel และ Jordan แสดงให้เห็นว่า NOXEL SEO ตรวจเว็บไซต์ของคุณ ให้คะแนน และจัดรายการสิ่งที่ควรแก้ก่อนอย่างไร วิดีโอเป็นภาษาอังกฤษ",
     "landing.video.play": "เล่นวิดีโอ: {title}",
     "landing.video.note": "วิดีโอโฮสต์บน YouTube: เครื่องเล่นจะโหลดเมื่อคุณคลิกเท่านั้น คะแนนจาก 42 เป็น 85 เป็นเพียงตัวอย่าง เสียงสร้างด้วย AI",
     "landing.video.cta": "ลองตรวจฟรี",

@@ -260,7 +260,7 @@ export const es = {
     "landing.marketing.pdfText": "Una copia imprimible del plan completo.",
     "landing.video.tag": "En acción",
     "landing.video.title": "Una auditoría SEO gratuita en 60 segundos",
-    "landing.video.lead": "Nivo, Noxel y Jordan muestran cómo NOXEL SEO analiza su sitio, le da una puntuación y enumera las correcciones que debe hacer primero. El vídeo está en francés (41 segundos).",
+    "landing.video.lead": "Nivo, Noxel y Jordan muestran cómo NOXEL SEO analiza su sitio, le da una puntuación y enumera las correcciones que debe hacer primero. El vídeo está en inglés.",
     "landing.video.play": "Reproducir el vídeo: {title}",
     "landing.video.note": "Vídeo alojado en YouTube: el reproductor solo se carga al hacer clic. La puntuación de 42 a 85 es un ejemplo. Voces generadas por IA.",
     "landing.video.cta": "Probar la auditoría gratuita",

@@ -260,7 +260,7 @@ export const vi = {
     "landing.marketing.pdfText": "Bản in của toàn bộ kế hoạch.",
     "landing.video.tag": "Xem thực tế",
     "landing.video.title": "Kiểm tra SEO miễn phí trong 60 giây",
-    "landing.video.lead": "Nivo, Noxel và Jordan cho thấy cách NOXEL SEO kiểm tra trang web của bạn, chấm điểm và liệt kê những việc cần sửa trước. Video bằng tiếng Pháp (41 giây).",
+    "landing.video.lead": "Nivo, Noxel và Jordan cho thấy cách NOXEL SEO kiểm tra trang web của bạn, chấm điểm và liệt kê những việc cần sửa trước. Video bằng tiếng Anh.",
     "landing.video.play": "Phát video: {title}",
     "landing.video.note": "Video được lưu trữ trên YouTube: trình phát chỉ tải khi bạn nhấp. Điểm từ 42 lên 85 chỉ là ví dụ. Giọng nói do AI tạo.",
     "landing.video.cta": "Dùng thử kiểm tra miễn phí",

@@ -260,7 +260,7 @@ export const ar = {
     "landing.marketing.pdfText": "نسخة قابلة للطباعة من الخطة كاملة.",
     "landing.video.tag": "شاهده أثناء العمل",
     "landing.video.title": "تدقيق SEO مجاني في 60 ثانية",
-    "landing.video.lead": "يعرض Nivo وNoxel وJordan كيف يفحص NOXEL SEO موقعك ويمنحه درجة ويسرد الإصلاحات التي يجب البدء بها. الفيديو باللغة الفرنسية (41 ثانية).",
+    "landing.video.lead": "يعرض Nivo وNoxel وJordan كيف يفحص NOXEL SEO موقعك ويمنحه درجة ويسرد الإصلاحات التي يجب البدء بها. الفيديو باللغة الإنجليزية.",
     "landing.video.play": "تشغيل الفيديو: {title}",
     "landing.video.note": "الفيديو مستضاف على YouTube: لا يُحمَّل المشغّل إلا عند النقر. الدرجة من 42 إلى 85 مجرد مثال. أصوات مولّدة بالذكاء الاصطناعي.",
     "landing.video.cta": "جرّب التدقيق المجاني",

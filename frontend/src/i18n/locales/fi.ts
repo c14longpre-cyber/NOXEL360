@@ -262,7 +262,7 @@ export const fi: TranslationDictionary = {
   "landing.marketing.pdfText": "Tulostettava kopio koko suunnitelmasta.",
   "landing.video.tag": "Katso käytössä",
   "landing.video.title": "Ilmainen SEO-tarkastus 60 sekunnissa",
-  "landing.video.lead": "Nivo, Noxel ja Jordan näyttävät, miten NOXEL SEO tarkistaa sivustosi, antaa sille pisteet ja listaa ensin tehtävät korjaukset. Video on ranskankielinen (41 sekuntia).",
+  "landing.video.lead": "Nivo, Noxel ja Jordan näyttävät, miten NOXEL SEO tarkistaa sivustosi, antaa sille pisteet ja listaa ensin tehtävät korjaukset. Video on englanninkielinen.",
   "landing.video.play": "Toista video: {title}",
   "landing.video.note": "Video on YouTubessa: soitin latautuu vasta, kun napsautat. Pisteet 42:sta 85:een ovat esimerkki. Äänet on luotu tekoälyllä.",
   "landing.video.cta": "Kokeile ilmaista tarkastusta",

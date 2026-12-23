@@ -260,7 +260,7 @@ export const ff = {
     "landing.marketing.pdfText": "A printable copy of the whole plan.",
     "landing.video.tag": "See it in action",
     "landing.video.title": "A free SEO audit in 60 seconds",
-    "landing.video.lead": "Nivo, Noxel and Jordan show how NOXEL SEO checks your site, gives it a score and lists the fixes to make first. The video is in French (41 seconds).",
+    "landing.video.lead": "Nivo, Noxel and Jordan show how NOXEL SEO checks your site, gives it a score and lists the fixes to make first.",
     "landing.video.play": "Play the video: {title}",
     "landing.video.note": "Hosted on YouTube: the player only loads when you click. The 42 to 85 score is an example. AI-generated voices.",
     "landing.video.cta": "Try the free audit",

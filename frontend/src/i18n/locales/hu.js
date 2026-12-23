@@ -260,7 +260,7 @@ export const hu = {
     "landing.marketing.pdfText": "Az egész terv nyomtatható példánya.",
     "landing.video.tag": "Működés közben",
     "landing.video.title": "Ingyenes SEO-audit 60 másodperc alatt",
-    "landing.video.lead": "Nivo, Noxel és Jordan megmutatja, hogyan ellenőrzi a NOXEL SEO a weboldalát, hogyan pontozza, és milyen javításokat érdemes elsőként elvégezni. A videó francia nyelvű (41 másodperc).",
+    "landing.video.lead": "Nivo, Noxel és Jordan megmutatja, hogyan ellenőrzi a NOXEL SEO a weboldalát, hogyan pontozza, és milyen javításokat érdemes elsőként elvégezni. A videó angol nyelvű.",
     "landing.video.play": "Videó lejátszása: {title}",
     "landing.video.note": "A videó a YouTube-on található: a lejátszó csak kattintásra töltődik be. A 42-ről 85-re javuló pontszám csak példa. MI által generált hangok.",
     "landing.video.cta": "Próbálja ki az ingyenes auditot",

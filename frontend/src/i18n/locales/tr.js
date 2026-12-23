@@ -260,7 +260,7 @@ export const tr = {
     "landing.marketing.pdfText": "Planın tamamının yazdırılabilir kopyası.",
     "landing.video.tag": "Uygulamada görün",
     "landing.video.title": "60 saniyede ücretsiz SEO denetimi",
-    "landing.video.lead": "Nivo, Noxel ve Jordan, NOXEL SEO’nun sitenizi nasıl incelediğini, ona nasıl puan verdiğini ve önce yapılacak düzeltmeleri nasıl listelediğini gösteriyor. Video Fransızcadır (41 saniye).",
+    "landing.video.lead": "Nivo, Noxel ve Jordan, NOXEL SEO’nun sitenizi nasıl incelediğini, ona nasıl puan verdiğini ve önce yapılacak düzeltmeleri nasıl listelediğini gösteriyor. Video İngilizcedir.",
     "landing.video.play": "Videoyu oynat: {title}",
     "landing.video.note": "Video YouTube’da barındırılır: oynatıcı yalnızca tıkladığınızda yüklenir. 42’den 85’e çıkan puan bir örnektir. Sesler yapay zekâ ile üretilmiştir.",
     "landing.video.cta": "Ücretsiz denetimi deneyin",
