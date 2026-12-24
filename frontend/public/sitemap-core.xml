@@ -2,15 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://noxel360.com/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/dashboard</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/nexus</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/privacy</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/terms</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/blog/accessibilite-web-pme.html</loc>
@@ -22,7 +30,11 @@
   </url>
   <url>
     <loc>https://noxel360.com/blog/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/blog/en/seo-what-to-expect.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/blog/en/web-accessibility-small-business.html</loc>
@@ -34,7 +46,11 @@
   </url>
   <url>
     <loc>https://noxel360.com/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/blog/seo-a-quoi-s-attendre.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/learn/</loc>
@@ -42,23 +58,23 @@
   </url>
   <url>
     <loc>https://noxel360.com/pricing/fr/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/pricing/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/team/fr/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/team/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/vlog/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/vlog/</loc>

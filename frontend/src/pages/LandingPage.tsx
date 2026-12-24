@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import NoxelTopbar from "../components/NoxelTopbar";
 import Footer from "../components/Footer";
 import { useI18n } from "../useI18n";
@@ -10,10 +10,32 @@ import "./LandingPage.css";
 // Les noms de produits (NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA) ne se traduisent pas.
 
 const FAQ_COUNT = 8;
+
+// Vidéo NOXEL SEO (YouTube). Le lecteur youtube-nocookie ne se charge qu'au clic :
+// avant, seule la vignette locale s'affiche, sans aucun appel à YouTube (Loi 25).
+// frame-src de vercel.json autorise déjà https://www.youtube-nocookie.com.
+// Français : vidéo québécoise et son Short. Toutes les autres langues : version anglaise.
+const VIDEOS = {
+  fr: { id: "JamKetanfg4", thumb: "noxel-seo-audit-60s", short: "https://youtube.com/shorts/_Zkc5ovyIDA" },
+  en: { id: "4-cNEWNDu8o", thumb: "noxel-seo-audit-60s-en", short: null },
+} as const;
 const dtStyle = { fontWeight: 700, color: "var(--nl-text, #eef1f0)", marginBottom: 6 } as const;
 
 export default function LandingPage() {
   const { t, language } = useI18n();
+  const [videoOn, setVideoOn] = useState(false);
+  const videoFrameRef = useRef<HTMLIFrameElement>(null);
+  const videoTitle = t("landing.video.title");
+  const video = language === "fr" ? VIDEOS.fr : VIDEOS.en;
+
+  useEffect(() => {
+    if (videoOn) videoFrameRef.current?.focus();
+  }, [videoOn]);
+
+  // Changement de langue : on revient à la vignette de la nouvelle vidéo.
+  useEffect(() => {
+    setVideoOn(false);
+  }, [language]);
 
   useEffect(() => {
     document.body.style.overflow = "auto";
@@ -110,6 +132,55 @@ export default function LandingPage() {
                 <HudRouteLink to="/nexus" action="open-project" compact className="module-hud" label={t("landing.nexus.cta")} />
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="video" className="video-section" aria-labelledby="landing-video-title">
+          <div className="wrap">
+            <div className="section-tag">{t("landing.video.tag")}</div>
+            <h2 className="section-title" id="landing-video-title">{videoTitle}</h2>
+            <p className="section-lead">{t("landing.video.lead")}</p>
+
+            <div className="video-frame">
+              {videoOn ? (
+                <iframe
+                  ref={videoFrameRef}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&hl=${language === "fr" ? "fr" : "en"}`}
+                  title={videoTitle}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="video-play"
+                  aria-label={t("landing.video.play", { title: videoTitle })}
+                  onClick={() => setVideoOn(true)}
+                >
+                  <img
+                    src={`/video/${video.thumb}-1280.webp`}
+                    srcSet={`/video/${video.thumb}-640.webp 640w, /video/${video.thumb}-1280.webp 1280w`}
+                    sizes="(max-width: 900px) 100vw, 880px"
+                    width={1280}
+                    height={720}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="video-play__icon" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <div className="video-actions">
+              <HudLink href="https://noxelseo.com" action="open-project" compact className="module-hud" label={t("landing.video.cta")} />
+              <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">{t("landing.video.youtube")}</a>
+              {video.short && (
+                <a href={video.short} target="_blank" rel="noopener noreferrer">{t("landing.video.short")}</a>
+              )}
+            </div>
+            <p className="video-note">{t("landing.video.note")}</p>
           </div>
         </section>
 
