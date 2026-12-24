@@ -146,7 +146,7 @@
           });
           frame.appendChild(btn);
         } else {
-          frame.appendChild(el('span','badge', isNaN(when) ? L.soon : L.soonOn + fmt(v.date,false)));
+          frame.appendChild(el('span','badge', (isNaN(when) || now >= when) ? L.soon : L.soonOn + fmt(v.date,false)));
         }
         card.appendChild(frame);
         var info = el('div','info');
