@@ -36,7 +36,7 @@
 
   .container{max-width:1080px;margin:0 auto;padding:70px 40px}
   h1{font-size:clamp(28px,4.5vw,44px);font-weight:900;line-height:1.15;margin-bottom:16px}
-  .intro{color:rgba(255,255,255,0.75);font-size:17px;line-height:1.8;margin-bottom:44px;max-width:680px}
+  .intro{color:rgba(255,255,255,0.75);font-size:17px;line-height:1.8;margin-bottom:28px;max-width:680px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
   .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
   .card:hover{border-color:var(--g)}
@@ -66,6 +66,10 @@
   .video .links a{margin-right:14px}
   .note{font-size:13px;color:var(--muted);margin-top:28px}
   .empty{background:var(--surface);border:1px dashed var(--border);border-radius:14px;padding:28px;color:var(--muted)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none;border-bottom:1px solid var(--border)}
+  .tabs a{display:inline-block;padding:10px 16px;color:var(--muted);font-weight:700;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs a:hover{color:var(--text);text-decoration:none}
+  .tabs a[aria-current]{color:var(--text);border-bottom-color:var(--g)}
 </style>
 </head>
 <body>
@@ -86,6 +90,7 @@
   <main id="contenu" class="container">
     <h1>NOXEL360 Vlog</h1>
     <p class="intro">Alfred and IRIS explain on video what really affects your website: laws, accessibility, visibility. Each episode goes with an article on the <a href="/blog/en/">blog</a>.</p>
+    <nav aria-label="Vlog series"><ul class="tabs"><li><a href="/vlog/en/" aria-current="page">Episodes</a></li><li><a href="/vlog/en/shorts/">Your website, step by step · Shorts</a></li></ul></nav>
     <div class="grid videos" id="videos" aria-live="polite"><noscript><p class="empty">Turn on JavaScript to watch the videos, or find them on our YouTube channel.</p></noscript></div>
     <p class="note">Videos are hosted on YouTube: the thumbnail comes from YouTube and the player only loads when you click. AI-generated voices · general information, not legal advice.</p>
   </main>
