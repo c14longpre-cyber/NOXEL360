@@ -248,7 +248,7 @@ export const vi = {
     "landing.spectra.vectorText": "Biến hình ảnh PNG hoặc WebP thành SVG sắc nét.",
     "landing.marketing.title": "NOXEL MARKETING — biết việc cần làm trong tuần này.",
     "landing.marketing.p1": "Hầu hết doanh nghiệp nhỏ biết mình cần tiếp thị nhưng không biết bắt đầu từ đâu. MARKETING đọc trang web của bạn, đặt sáu câu hỏi và viết một kế hoạch phù hợp với thời gian và ngân sách của bạn.",
-    "landing.marketing.p2": "Đang ở giai đoạn beta tại noxelmarketing.com: dùng thử miễn phí ngay bây giờ, trước khi chuyển sang trả phí.",
+    "landing.marketing.p2": "Đã ra mắt tại noxelmarketing.com: bắt đầu miễn phí với gói Bronze và chuyển sang gói trả phí khi bạn cần nhiều hơn.",
     "landing.marketing.cta": "Mở NOXEL MARKETING",
     "landing.marketing.customerTitle": "Khách hàng lý tưởng",
     "landing.marketing.customerText": "Cần tiếp cận ai, vấn đề của họ và điều khiến họ do dự.",

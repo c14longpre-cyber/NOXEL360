@@ -248,7 +248,7 @@ export const de = {
     "landing.spectra.vectorText": "Verwandeln Sie PNG- oder WebP-Grafiken in gestochen scharfe SVG.",
     "landing.marketing.title": "NOXEL MARKETING — wissen, was diese Woche zu tun ist.",
     "landing.marketing.p1": "Die meisten kleinen Unternehmen wissen, dass sie Marketing brauchen, aber nicht, wo sie anfangen sollen. MARKETING liest Ihre Website, stellt sechs Fragen und schreibt einen Plan, der zu Ihrer Zeit und Ihrem Budget passt.",
-    "landing.marketing.p2": "Es ist als Beta unter noxelmarketing.com verfügbar: jetzt kostenlos testen, bevor es kostenpflichtig wird.",
+    "landing.marketing.p2": "Es ist jetzt live unter noxelmarketing.com: kostenlos mit dem Bronze-Tarif starten und zu einem bezahlten Tarif wechseln, wenn Sie mehr brauchen.",
     "landing.marketing.cta": "NOXEL MARKETING öffnen",
     "landing.marketing.customerTitle": "Idealer Kunde",
     "landing.marketing.customerText": "Wen Sie erreichen, sein Problem und was ihn zögern lässt.",

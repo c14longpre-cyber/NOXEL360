@@ -248,7 +248,7 @@ export const ja = {
     "landing.spectra.vectorText": "PNG や WebP のアートワークを鮮明な SVG に変換します。",
     "landing.marketing.title": "NOXEL MARKETING — 今週やることがわかる。",
     "landing.marketing.p1": "多くの小規模事業者はマーケティングが必要だと知っていても、どこから始めればよいかわかりません。MARKETING はあなたのサイトを読み取り、6つの質問をして、時間と予算に合った計画を書きます。",
-    "landing.marketing.p2": "noxelmarketing.com でベータ版を公開中です。有料になる前に、今なら無料で試せます。",
+    "landing.marketing.p2": "noxelmarketing.com で公開中です。Bronze プランで無料で始めて、もっと必要になったら有料プランに切り替えられます。",
     "landing.marketing.cta": "NOXEL MARKETING を開く",
     "landing.marketing.customerTitle": "理想の顧客",
     "landing.marketing.customerText": "誰に届けるか、その人の悩み、ためらう理由。",

@@ -248,7 +248,7 @@ export const da = {
     "landing.spectra.vectorText": "Gør PNG- eller WebP-grafik til skarp SVG.",
     "landing.marketing.title": "NOXEL MARKETING — ved, hvad du skal gøre i denne uge.",
     "landing.marketing.p1": "De fleste små virksomheder ved, at de har brug for markedsføring, men ikke hvor de skal begynde. MARKETING læser dit website, stiller seks spørgsmål og skriver en plan, der passer til din tid og dit budget.",
-    "landing.marketing.p2": "Den er i beta på noxelmarketing.com: prøv den gratis nu, før den bliver betalt.",
+    "landing.marketing.p2": "Den er nu tilgængelig på noxelmarketing.com: start gratis med Bronze-planen, og skift til en betalt plan, når du har brug for mere.",
     "landing.marketing.cta": "Åbn NOXEL MARKETING",
     "landing.marketing.customerTitle": "Ideel kunde",
     "landing.marketing.customerText": "Hvem du skal nå, deres problem og hvad der får dem til at tøve.",

@@ -248,7 +248,7 @@ export const ko = {
     "landing.spectra.vectorText": "PNG 또는 WebP 이미지를 선명한 SVG로 바꿉니다.",
     "landing.marketing.title": "NOXEL MARKETING — 이번 주에 할 일을 알려드립니다.",
     "landing.marketing.p1": "대부분의 소규모 사업자는 마케팅이 필요하다는 것은 알지만 어디서 시작해야 할지 모릅니다. MARKETING은 웹사이트를 읽고 여섯 가지 질문을 한 뒤, 시간과 예산에 맞는 계획을 작성합니다.",
-    "landing.marketing.p2": "noxelmarketing.com에서 베타로 운영 중입니다. 유료로 전환되기 전에 지금 무료로 사용해 보세요.",
+    "landing.marketing.p2": "noxelmarketing.com에서 이용할 수 있습니다. Bronze 요금제로 무료로 시작하고, 더 필요할 때 유료 요금제로 전환하세요.",
     "landing.marketing.cta": "NOXEL MARKETING 열기",
     "landing.marketing.customerTitle": "이상적인 고객",
     "landing.marketing.customerText": "누구에게 다가갈지, 그들의 문제와 망설이는 이유.",

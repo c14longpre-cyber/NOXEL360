@@ -38,9 +38,9 @@ NOXEL360 compte cinq modules (NOXEL MARKETING ajouté le 27 novembre 2026, déci
 | forge | NOXEL FORGE | https://noxelforge.com (produit externe) | ready |
 | nexus | NOXEL NEXUS | `/nexus` (seul module interne) | core |
 | spectra | NOXEL SPECTRA | https://noxelspectra.com | ready (images et vidéo en ligne) |
-| marketing | NOXEL MARKETING | https://noxelmarketing.com (produit externe) | beta (plan marketing de 30 jours, gratuit pendant la bêta ; pastille BETA violette `nx-badge--beta` / `pill--beta` / `.badge.beta`) |
+| marketing | NOXEL MARKETING | https://noxelmarketing.com (produit externe) | ready (plan marketing de 30 jours ; bêta terminée le 25 déc. 2026, gratuit pour commencer avec Bronze, forfaits payants sur noxelmarketing.com depuis le 26 déc. 2026). Les styles de pastille BETA (`nx-badge--beta` / `pill--beta` / `.badge.beta`) restent pour un futur module en bêta. |
 
-Prix : chaque module garde ses prix et paliers sur son propre site (noxelseo.com, noxelforge.com). NOXEL360 n'affiche aucun prix ; Nexus est inclus avec le compte, Spectra est gratuit pour commencer (Bronze sans compte), ses forfaits payants sont sur noxelspectra.com.
+Prix : chaque module garde ses prix et paliers sur son propre site (noxelseo.com, noxelforge.com). NOXEL360 n'affiche aucun prix ; Nexus est inclus avec le compte, Spectra est gratuit pour commencer (Bronze sans compte), ses forfaits payants sont sur noxelspectra.com. MARKETING est gratuit pour commencer (Bronze, avec compte), ses forfaits payants sont sur noxelmarketing.com.
 
 **Modules abandonnés** : Core, MAESTRO, ATLAS, LINKS, SERP, VITALS, OPTIMA (webp), FLOW, MORPH, ainsi qu'Analytics, CRM et Social. Ce sont des idées écartées en cours de route. Ne pas les réintroduire, ni dans le code, ni dans les textes, ni dans les dictionnaires, sans demande explicite de l'utilisateur. Leurs traces restantes (`frontend/src/modules/nexus/*.md`, champ `morphProfile` du compte) sont connues et volontairement laissées en place pour l'instant.
 

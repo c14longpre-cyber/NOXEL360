@@ -248,7 +248,7 @@ export const mk = {
     "landing.spectra.vectorText": "Turn PNG or WebP artwork into crisp SVG.",
     "landing.marketing.title": "NOXEL MARKETING — know what to do this week.",
     "landing.marketing.p1": "Most small businesses know they need marketing but not where to start. MARKETING reads your website, asks six questions and writes a plan fitted to your time and budget.",
-    "landing.marketing.p2": "It is in beta at noxelmarketing.com: free to try now, before it becomes paid.",
+    "landing.marketing.p2": "It is live at noxelmarketing.com: start free with the Bronze plan, and move to a paid plan when you need more.",
     "landing.marketing.cta": "Open NOXEL MARKETING",
     "landing.marketing.customerTitle": "Ideal customer",
     "landing.marketing.customerText": "Who to reach, their problem and what makes them hesitate.",

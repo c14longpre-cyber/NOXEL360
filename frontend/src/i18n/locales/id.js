@@ -248,7 +248,7 @@ export const id = {
     "landing.spectra.vectorText": "Ubah karya PNG atau WebP menjadi SVG yang tajam.",
     "landing.marketing.title": "NOXEL MARKETING — tahu apa yang harus dilakukan minggu ini.",
     "landing.marketing.p1": "Sebagian besar usaha kecil tahu mereka butuh pemasaran, tetapi tidak tahu harus mulai dari mana. MARKETING membaca situs Anda, mengajukan enam pertanyaan, dan menulis rencana yang sesuai dengan waktu dan anggaran Anda.",
-    "landing.marketing.p2": "Masih beta di noxelmarketing.com: coba gratis sekarang, sebelum menjadi berbayar.",
+    "landing.marketing.p2": "Kini tersedia di noxelmarketing.com: mulai gratis dengan paket Bronze, lalu beralih ke paket berbayar saat Anda butuh lebih.",
     "landing.marketing.cta": "Buka NOXEL MARKETING",
     "landing.marketing.customerTitle": "Pelanggan ideal",
     "landing.marketing.customerText": "Siapa yang dijangkau, masalah mereka, dan apa yang membuat mereka ragu.",

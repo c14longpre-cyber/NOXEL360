@@ -250,7 +250,7 @@ export const sv: TranslationDictionary = {
   "landing.spectra.vectorText": "Gör om PNG- eller WebP-grafik till skarp SVG.",
   "landing.marketing.title": "NOXEL MARKETING — vet vad du ska göra den här veckan.",
   "landing.marketing.p1": "De flesta småföretag vet att de behöver marknadsföring men inte var de ska börja. MARKETING läser din webbplats, ställer sex frågor och skriver en plan anpassad efter din tid och budget.",
-  "landing.marketing.p2": "Den finns i beta på noxelmarketing.com: prova gratis nu, innan den blir betald.",
+  "landing.marketing.p2": "Den finns nu på noxelmarketing.com: börja gratis med Bronze-planen och byt till en betald plan när du behöver mer.",
   "landing.marketing.cta": "Öppna NOXEL MARKETING",
   "landing.marketing.customerTitle": "Idealkund",
   "landing.marketing.customerText": "Vem du ska nå, deras problem och vad som får dem att tveka.",
