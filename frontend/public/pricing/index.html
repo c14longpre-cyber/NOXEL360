@@ -7,19 +7,20 @@
   <meta name="description" content="NOXEL360 pricing: NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA and NOXEL MARKETING are independent modules, each with its own plans and prices on its own site." />
   <link rel="canonical" href="https://noxel360.com/pricing/" />
   <link rel="alternate" hreflang="en" href="https://noxel360.com/pricing/" />
+  <link rel="alternate" hreflang="fr" href="https://noxel360.com/pricing/fr/" />
   <link rel="alternate" hreflang="x-default" href="https://noxel360.com/pricing/" />
   <link rel="icon" href="/favicon.ico" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NOXEL360" />
   <meta property="og:title" content="NOXEL360 Pricing — NOXEL SEO, FORGE, NEXUS, SPECTRA &amp; MARKETING" />
-  <meta property="og:description" content="NOXEL360 links independent modules. Each one keeps its plans and prices on its own site; NOXEL NEXUS is included, NOXEL SPECTRA is free to start and NOXEL MARKETING is free while in beta." />
+  <meta property="og:description" content="NOXEL360 links independent modules. Each one keeps its plans and prices on its own site; NOXEL NEXUS is included, NOXEL SPECTRA and NOXEL MARKETING are free to start." />
   <meta property="og:url" content="https://noxel360.com/pricing/" />
   <meta property="og:image" content="https://noxel360.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NOXEL360 Pricing — NOXEL SEO, FORGE, NEXUS, SPECTRA &amp; MARKETING" />
-  <meta name="twitter:description" content="Each NOXEL module keeps its plans and prices on its own site; NOXEL NEXUS is included, NOXEL SPECTRA is free to start and NOXEL MARKETING is free while in beta." />
+  <meta name="twitter:description" content="Each NOXEL module keeps its plans and prices on its own site; NOXEL NEXUS is included, NOXEL SPECTRA and NOXEL MARKETING are free to start." />
   <meta name="twitter:image" content="https://noxel360.com/og-image.png" />
   <script type="application/ld+json">
   {
@@ -69,7 +70,7 @@
           { "@type": "Question", "name": "Can I use just one module?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each module stands on its own: using NOXEL FORGE doesn't require NOXEL SEO, and vice versa." } },
           { "@type": "Question", "name": "Is NOXEL NEXUS a paid add-on?", "acceptedAnswer": { "@type": "Answer", "text": "No. It's included with your NOXEL360 account at no extra cost." } },
           { "@type": "Question", "name": "Is NOXEL SPECTRA free?", "acceptedAnswer": { "@type": "Answer", "text": "Free to start: its image and video tools are online at app.noxelspectra.com and video.noxelspectra.com, with a daily limit and no account needed. Paid plans, with more operations and AI drawing credits, are on noxelspectra.com." } },
-          { "@type": "Question", "name": "Is NOXEL MARKETING free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, while it is in beta: with a free account at noxelmarketing.com you answer six questions and get a 30-day marketing plan fitted to your time and budget, up to 3 plans a day. Beta testers try it before it becomes paid; paid plans have not been announced yet." } }
+          { "@type": "Question", "name": "Is NOXEL MARKETING free?", "acceptedAnswer": { "@type": "Answer", "text": "Free to start: with a free account at noxelmarketing.com, the Bronze plan lets you answer six questions and get a 30-day marketing plan fitted to your time and budget. Paid plans, which let you build more plans, are on noxelmarketing.com." } }
         ]
       }
     ]
@@ -92,6 +93,17 @@
     .nx-faq { display: grid; gap: 14px; }
     .nx-faq dt { font-size: 13px; font-weight: 800; }
     .nx-faq dd { font-size: 12px; color: rgba(255,255,255,0.58); line-height: 1.6; }
+    /* Langue (fr/en) et compte dans la barre du haut, comme l'en-tête de l'app */
+    .nx-lang-static { position: relative; }
+    .nx-lang-static > summary { list-style: none; }
+    .nx-lang-static > summary::-webkit-details-marker { display: none; }
+    .nx-lang-static .nx-menu { min-width: 170px; }
+    .nx-menu__item[aria-current="true"] { color: #3ddc84; }
+    /* Barre du haut : si les liens touchent la droite, on cache NX360, puis la recherche, puis le nom de la langue (script plus bas) */
+    .nx-bar.nx-fit-1 .nx-bar__mascot { display: none; }
+    .nx-bar.nx-fit-1 .nx-bar__mascot + .nx-bar__right { margin-left: auto; }
+    .nx-bar.nx-fit-2 .nx-search { display: none; }
+    .nx-bar.nx-fit-3 .nx-pill__muted { display: none; }
   </style>
   <style>.nx-pcard__status--beta{background:rgba(168,85,247,0.16);color:#e2c6ff;border-color:rgba(168,85,247,0.6)}</style>
 </head>
@@ -109,14 +121,56 @@
     <img src="/nx360-header.webp" alt="NX360, NOXEL360" class="nx-bar__mascot" width="166" height="300" />
     <div class="nx-bar__right">
       <div class="nx-search" data-nx-search data-lang="en"></div>
+      <details class="nx-lang-static">
+        <summary class="nx-pill header-lang-btn" aria-label="Open language selector" title="Open language selector"><span aria-hidden="true">🇬🇧</span><span class="nx-pill__code">EN</span><span class="nx-pill__muted">English</span><span class="nx-caret" aria-hidden="true">▼</span></summary>
+        <div class="nx-menu">
+          <a class="nx-menu__item" href="/pricing/fr/" hreflang="fr" lang="fr" data-nx-lang="fr">🇫🇷 Français</a>
+          <a class="nx-menu__item" href="/pricing/" hreflang="en" lang="en" data-nx-lang="en" aria-current="true">🇬🇧 English</a>
+        </div>
+      </details>
       <a href="/app/account" class="nx-pill" style="text-decoration:none">Account</a>
     </div>
   </header>
+  <script>
+    // Choix de langue de la page : gardé pour le reste de NOXEL360 (même clé que LanguageStore)
+    document.querySelectorAll("[data-nx-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("noxel.language", a.getAttribute("data-nx-lang")); } catch (e) {} });
+    });
+    document.addEventListener("click", function (e) {
+      document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { d.removeAttribute("open"); });
+    });
+    (function () {
+        var bar = document.querySelector(".nx-bar");
+        var nav = bar && bar.querySelector(".nx-bar__nav");
+        var right = bar && bar.querySelector(".nx-bar__right");
+        if (!nav || !right) return;
+        function touches() {
+          var last = nav.lastElementChild;
+          if (!last || nav.offsetParent === null) return false;
+          var limit = right.getBoundingClientRect().left;
+          var m = bar.querySelector(".nx-bar__mascot");
+          if (m && getComputedStyle(m).display !== "none") limit = Math.min(limit, m.getBoundingClientRect().left);
+          return last.getBoundingClientRect().right + 12 > limit;
+        }
+        function fit() {
+          bar.classList.remove("nx-fit-1", "nx-fit-2", "nx-fit-3");
+          for (var i = 1; i <= 3 && touches(); i++) bar.classList.add("nx-fit-" + i);
+        }
+        fit();
+        window.addEventListener("resize", fit);
+        window.addEventListener("load", fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      })();
+  </script>
 
   <main class="nx-page">
     <div class="nx-page-header">
       <h1 class="nx-page-title">NOXEL360 pricing</h1>
       <span class="nx-page-subtitle">NOXEL360 isn't one bundled plan: it links independent modules. Each module keeps its plans and prices on its own site, so what you see there is always current.</span>
+      <p style="margin-top:8px;font-size:12px"><a href="/pricing/fr/" hreflang="fr" lang="fr" style="color:#3ddc84">Lire en français</a></p>
     </div>
 
     <div class="nx-pricing-grid nx-pricing-grid--4">
@@ -169,8 +223,8 @@
       </div>
 
       <div class="nx-pcard">
-        <div class="nx-pcard__head"><img src="/logos/NOXEL_MARKETING_LOGO.webp" alt="" width="48" height="48" style="object-fit:contain" /><div class="nx-pcard__name">NOXEL MARKETING</div><span class="nx-pcard__status nx-pcard__status--beta">BETA</span></div>
-        <div class="nx-pcard__price nx-pcard__price--text">Free during beta</div>
+        <div class="nx-pcard__head"><img src="/logos/NOXEL_MARKETING_LOGO.webp" alt="" width="48" height="48" style="object-fit:contain" /><div class="nx-pcard__name">NOXEL MARKETING</div><span class="nx-pcard__status">LIVE</span></div>
+        <div class="nx-pcard__price nx-pcard__price--text">Free to start</div>
         <div class="nx-pcard__note">A practical marketing plan for small businesses</div>
         <ul class="nx-pcard__items">
           <li><span style="color:#3ddc84">✓</span>Built from your real website and six questions</li>
@@ -198,7 +252,7 @@
         <dt>Is NOXEL SPECTRA free?</dt>
         <dd>Free to start: its image and video tools are online at app.noxelspectra.com and video.noxelspectra.com, with a daily limit and no account needed. Paid plans, with more operations and AI drawing credits, are on noxelspectra.com.</dd>
         <dt>Is NOXEL MARKETING free?</dt>
-        <dd>Yes, while it is in beta: with a free account at noxelmarketing.com you answer six questions and get a 30-day marketing plan fitted to your time and budget, up to 3 plans a day. Beta testers try it before it becomes paid; paid plans have not been announced yet.</dd>
+        <dd>Free to start: with a free account at noxelmarketing.com, the Bronze plan lets you answer six questions and get a 30-day marketing plan fitted to your time and budget. Paid plans, which let you build more plans, are on noxelmarketing.com.</dd>
       </dl>
     </section>
   </main>

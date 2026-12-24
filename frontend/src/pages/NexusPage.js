@@ -11,6 +11,8 @@ import { INDIGENOUS_BY_ISO2 } from "../language/nexus/indigenous";
 import { LANGUAGE_CATALOG, getLanguageOption, hasFullTranslation, } from "../i18n/languageCatalog";
 import TranslationStatusBanner from "../components/TranslationStatusBanner";
 import NoxelTopbar from "../components/NoxelTopbar";
+// Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
+const tr = (en, f) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 /**
  * NexusPage — Page complète de sélection langue / pays.
  *
@@ -360,7 +362,7 @@ function LanguageSection({ title, subtitle, emptyLabel, choices, activeCode, onP
                     const active = opt.code === activeCode;
                     const untranslated = !hasFullTranslation(opt.code);
                     return (_jsxs("button", { type: "button", onClick: () => onPick(opt.code), title: untranslated
-                            ? "Interface not yet translated in this language — fallback to English"
+                            ? tr("Interface not yet translated in this language — fallback to English", "Interface pas encore traduite dans cette langue : affichage en anglais")
                             : undefined, style: {
                             padding: "10px 14px",
                             borderRadius: 14,
@@ -382,6 +384,6 @@ function LanguageSection({ title, subtitle, emptyLabel, choices, activeCode, onP
                                     background: "rgba(255,200,60,0.15)",
                                     border: "1px solid rgba(255,200,60,0.4)",
                                     color: "rgb(255,220,130)",
-                                }, title: "Interface translation in progress", children: "\u27F3" })), active && _jsx("span", { style: { color: "rgb(61,220,132)" }, children: "\u2713" })] }, opt.code));
+                                }, title: tr("Interface translation in progress", "Traduction de l'interface en cours"), children: "\u27F3" })), active && _jsx("span", { style: { color: "rgb(61,220,132)" }, children: "\u2713" })] }, opt.code));
                 }) }))] }));
 }

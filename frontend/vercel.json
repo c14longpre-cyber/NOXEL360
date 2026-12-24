@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.noxel360.com" }],
+      "destination": "https://noxel360.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/learn/technologies.html",
       "destination": "/learn/development.html",
       "permanent": true
@@ -46,11 +52,15 @@
       "destination": "/nexus.html"
     },
     {
-      "source": "/(dashboard|nexus|privacy|terms)",
-      "destination": "/index.html"
+      "source": "/privacy",
+      "destination": "/privacy.html"
     },
     {
-      "source": "/nexus/:path*",
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/(dashboard|nexus|privacy|terms)",
       "destination": "/index.html"
     },
     {
@@ -67,6 +77,11 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "app.noxel360.com" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
     {
       "source": "/(.*)",
       "headers": [

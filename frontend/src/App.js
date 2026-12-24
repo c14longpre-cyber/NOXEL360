@@ -18,7 +18,7 @@ const NexusPage = lazy(() => import("./pages/NexusPage"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 function PricingRedirect() {
     useEffect(() => {
-        window.location.assign("/pricing/index.html");
+        window.location.assign(document.documentElement.lang === "fr" ? "/pricing/fr/" : "/pricing/index.html");
     }, []);
     return null;
 }

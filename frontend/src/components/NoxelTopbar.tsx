@@ -46,8 +46,8 @@ export default function NoxelTopbar() {
         <Link to="/nexus" className="nx-nav" aria-current={current("/nexus")} onClick={() => setNavOpen(false)}>NOXEL NEXUS</Link>
         <a href="/learn/" className="nx-nav">{t("landing.nav.learn")}</a>
         <a href="/blog/" className="nx-nav">{t("landing.nav.blog")}</a>
-        <a href="/pricing/" className="nx-nav">{t("landing.nav.pricing")}</a>
-        <a href="/team/" className="nx-nav">{t("landing.nav.team")}</a>
+        <a href={language === "fr" ? "/pricing/fr/" : "/pricing/"} className="nx-nav">{t("landing.nav.pricing")}</a>
+        <a href={language === "fr" ? "/team/fr/" : "/team/"} className="nx-nav">{t("landing.nav.team")}</a>
       </nav>
 
       {/* NX360, personnage de NOXEL360 (comme Noxel, Alfred et Chroma sur les autres sites) */}

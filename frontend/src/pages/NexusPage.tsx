@@ -16,6 +16,8 @@ import type { LanguageOption } from "../i18n/types";
 import TranslationStatusBanner from "../components/TranslationStatusBanner";
 
 import NoxelTopbar from "../components/NoxelTopbar";
+// Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
+const tr = (en: string, f: string) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 /**
  * NexusPage — Page complète de sélection langue / pays.
  *
@@ -674,7 +676,7 @@ function LanguageSection({
                 onClick={() => onPick(opt.code)}
                 title={
                   untranslated
-                    ? "Interface not yet translated in this language — fallback to English"
+                    ? tr("Interface not yet translated in this language — fallback to English", "Interface pas encore traduite dans cette langue : affichage en anglais")
                     : undefined
                 }
                 style={{
@@ -715,7 +717,7 @@ function LanguageSection({
                       border: "1px solid rgba(255,200,60,0.4)",
                       color: "rgb(255,220,130)",
                     }}
-                    title="Interface translation in progress"
+                    title={tr("Interface translation in progress", "Traduction de l'interface en cours")}
                   >
                     ⟳
                   </span>

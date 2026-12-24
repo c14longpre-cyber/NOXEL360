@@ -50,7 +50,7 @@ export default function Footer({ brand, siteUrl, contactEmail, links, copyrightT
     // Liens vers les autres sites NOXEL : pas de noreferrer (le choix de consentement voyage dans le lien)
     const isNoxel = (href) => /^https:\/\/(www\.)?(noxel360|noxelseo|noxelforge|noxelspectra|noxelmarketing)\.com/.test(href);
     const localizeHref = (href) => href;
-    void locale;
+    const fr = locale.toLowerCase().startsWith('fr');
     const year = new Date().getFullYear();
     const sameAs = SOCIAL_LINKS.map((s) => s.url);
     const jsonLd = {
@@ -88,7 +88,7 @@ export default function Footer({ brand, siteUrl, contactEmail, links, copyrightT
                     justifyContent: "center",
                     flexWrap: "wrap",
                     alignItems: "center",
-                }, children: [links.map((link) => (_jsx("a", { href: localizeHref(link.href), target: link.external ? "_blank" : undefined, rel: link.external ? (isNoxel(link.href) ? "noopener" : "noopener noreferrer") : undefined, "aria-label": link.external ? `${link.label} (opens in new tab)` : link.label, style: navLinkStyle, children: link.label }, link.label))), _jsx("a", { href: `mailto:${contactEmail}`, style: navLinkStyle, children: "Contact" }), _jsx("button", { type: "button", "data-noxel-consent-settings": true, style: { ...navLinkStyle, background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }, children: "Privacy preferences" }), showForgePartnerBadges && (_jsx("a", { href: "https://noxelforge.com", target: "_blank", rel: "noopener", "aria-label": `${brand} partners with NOXEL FORGE (opens in new tab)`, style: {
+                }, children: [links.map((link) => (_jsx("a", { href: localizeHref(link.href), target: link.external ? "_blank" : undefined, rel: link.external ? (isNoxel(link.href) ? "noopener" : "noopener noreferrer") : undefined, "aria-label": link.external ? `${link.label} (${fr ? 'nouvel onglet' : 'opens in new tab'})` : link.label, style: navLinkStyle, children: link.label }, link.label))), _jsx("a", { href: `mailto:${contactEmail}`, style: navLinkStyle, children: "Contact" }), _jsx("button", { type: "button", "data-noxel-consent-settings": true, style: { ...navLinkStyle, background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }, children: fr ? "Préférences de confidentialité" : "Privacy preferences" }), showForgePartnerBadges && (_jsx("a", { href: "https://noxelforge.com", target: "_blank", rel: "noopener", "aria-label": fr ? `${brand} est partenaire de NOXEL FORGE (nouvel onglet)` : `${brand} partners with NOXEL FORGE (opens in new tab)`, style: {
                             display: "inline-flex",
                             alignItems: "center",
                             gap: 6,
@@ -99,11 +99,11 @@ export default function Footer({ brand, siteUrl, contactEmail, links, copyrightT
                             padding: "4px 10px",
                             borderRadius: 99,
                             border: "1px solid rgba(255,255,255,0.08)",
-                        }, children: "Powered by NOXEL FORGE" }))] }), _jsx("div", { style: { borderTop: "1px solid rgba(255,255,255,0.05)" } }), _jsxs("div", { style: {
+                        }, children: fr ? "Propulsé par NOXEL FORGE" : "Powered by NOXEL FORGE" }))] }), _jsx("div", { style: { borderTop: "1px solid rgba(255,255,255,0.05)" } }), _jsxs("div", { style: {
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
                     flexWrap: "wrap",
                     gap: 12,
-                }, children: [_jsx("span", { style: { fontSize: 13, color: "rgba(255,255,255,0.4)" }, children: copyrightText ?? `© ${year} NOXEL360` }), _jsx("div", { style: { display: "flex", gap: 14, alignItems: "center" }, children: SOCIAL_LINKS.map((s) => (_jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": `Follow ${brand} on ${s.name}`, title: s.name, style: iconStyle, onMouseEnter: (e) => (e.currentTarget.style.color = accentColor), onMouseLeave: (e) => (e.currentTarget.style.color = "rgba(255,255,255,0.45)"), children: _jsx("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "currentColor", children: _jsx("path", { d: s.path }) }) }, s.name))) })] })] }));
+                }, children: [_jsx("span", { style: { fontSize: 13, color: "rgba(255,255,255,0.4)" }, children: copyrightText ?? `© ${year} NOXEL360` }), _jsx("div", { style: { display: "flex", gap: 14, alignItems: "center" }, children: SOCIAL_LINKS.map((s) => (_jsx("a", { href: s.url, target: "_blank", rel: "noopener noreferrer me", "aria-label": fr ? `Suivre ${brand} sur ${s.name}` : `Follow ${brand} on ${s.name}`, title: s.name, style: iconStyle, onMouseEnter: (e) => (e.currentTarget.style.color = accentColor), onMouseLeave: (e) => (e.currentTarget.style.color = "rgba(255,255,255,0.45)"), children: _jsx("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "currentColor", children: _jsx("path", { d: s.path }) }) }, s.name))) })] })] }));
 }

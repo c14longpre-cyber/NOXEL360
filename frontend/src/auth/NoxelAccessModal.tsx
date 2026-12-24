@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useAuthStore } from "./AuthStore";
 import "../noxel-login.css";
+// Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
+const tr = (en: string, f: string) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 
 // Look commun NOXEL Login 1.0 (src/noxel-login.css), identique sur NOXEL SEO, NOXEL FORGE, NOXEL360 et NOXEL SPECTRA.
 // Seuls les fournisseurs réellement branchés sont affichés : Google, Microsoft, LinkedIn, GitHub.
@@ -33,10 +35,10 @@ export default function NoxelAccessModal({ open, onClose }: Props) {
   return createPortal(
     <div className="nxl-overlay" onClick={onClose}>
       <div className="nxl-card" role="dialog" aria-modal="true" aria-labelledby="nxl-title" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="nxl-close" aria-label="Close" onClick={onClose}>✕</button>
+        <button type="button" className="nxl-close" aria-label={tr("Close", "Fermer")} onClick={onClose}>X</button>
         <div className="nxl-head">
-          <h2 id="nxl-title" className="nxl-title">Access NOXEL360</h2>
-          <p className="nxl-sub">Your NOXEL360 account: dashboard, NOXEL NEXUS and Learn.</p>
+          <h2 id="nxl-title" className="nxl-title">{tr("Access NOXEL360", "Accéder à NOXEL360")}</h2>
+          <p className="nxl-sub">{tr("Secure authentication for your account.", "Connexion sécurisée à votre compte.")}</p>
         </div>
         <div className="nxl-providers">
           {PROVIDERS.map((p) => (
@@ -46,7 +48,7 @@ export default function NoxelAccessModal({ open, onClose }: Props) {
             </button>
           ))}
         </div>
-        <p className="nxl-legal">By signing in you agree to our Terms of Service. We never sell your data.</p>
+        <p className="nxl-legal">{tr("By signing in you agree to our Terms of Service. We never sell your data.", "En vous connectant, vous acceptez nos conditions d'utilisation. Nous ne vendons jamais vos données.")}</p>
       </div>
     </div>,
     overlayRoot

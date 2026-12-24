@@ -4,18 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>The NOXEL team — one character per module | NOXEL360</title>
-  <meta name="description" content="Meet the NOXEL team: Alfred (NOXEL FORGE), Noxel and Jordan Roastme (NOXEL SEO), NX360 (NOXEL360) and Chroma (NOXEL SPECTRA)." />
+  <meta name="description" content="Meet the NOXEL team: Alfred (NOXEL FORGE), Noxel and Jordan Roastme (NOXEL SEO), NX360 (NOXEL360), Chroma (NOXEL SPECTRA), IRIS (NOXEL ADAPT), Echo (NOXEL MARKETING) and Nivo." />
   <link rel="canonical" href="https://noxel360.com/team/" />
   <link rel="alternate" hreflang="en" href="https://noxel360.com/team/" />
+  <link rel="alternate" hreflang="fr" href="https://noxel360.com/team/fr/" />
   <link rel="alternate" hreflang="x-default" href="https://noxel360.com/team/" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="preload" as="image" href="/team/noxel-team-1200.webp" imagesrcset="/team/noxel-team-800.webp 800w, /team/noxel-team-1200.webp 1200w, /team/noxel-team-1600.webp 1600w, /team/noxel-team-2560.webp 2560w" imagesizes="(max-width: 1400px) calc(100vw - 48px), 1352px" fetchpriority="high" />
+  <link rel="preload" as="image" href="/team/noxel-team-en-1200.webp" imagesrcset="/team/noxel-team-en-800.webp 800w, /team/noxel-team-en-1200.webp 1200w, /team/noxel-team-en-1600.webp 1600w, /team/noxel-team-en-2048.webp 2048w" imagesizes="(max-width: 1400px) calc(100vw - 48px), 1352px" fetchpriority="high" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NOXEL360" />
   <meta property="og:title" content="The NOXEL team — one character per module" />
-  <meta property="og:description" content="Alfred, Noxel, Jordan Roastme, NX360 and Chroma: the characters behind each NOXEL module." />
+  <meta property="og:description" content="Alfred, Noxel, Jordan Roastme, NX360, Chroma, IRIS, Echo and Nivo: the characters behind each NOXEL module." />
   <meta property="og:url" content="https://noxel360.com/team/" />
-  <meta property="og:image" content="https://noxel360.com/team/noxel-team-og.jpg" />
+  <meta property="og:image" content="https://noxel360.com/team/noxel-team-en-og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -27,6 +28,8 @@
         "name": "NOXEL360",
         "url": "https://noxel360.com/",
         "logo": "https://noxel360.com/favicon-512x512.png",
+        "founder": { "@id": "https://noxel360.com/#founder" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Cookshire-Eaton", "addressRegion": "QC", "addressCountry": "CA" },
         "sameAs": [
           "https://www.facebook.com/NOXEL360/",
           "https://www.linkedin.com/company/119803940/",
@@ -34,6 +37,16 @@
           "https://www.instagram.com/noxel360/",
           "https://x.com/NOXEL360"
         ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://noxel360.com/#founder",
+        "name": "Christian Longpré",
+        "jobTitle": "Founder",
+        "url": "https://noxel360.com/team/#founder",
+        "worksFor": { "@id": "https://noxel360.com/#organization" },
+        "homeLocation": { "@type": "Place", "name": "Cookshire-Eaton, Québec, Canada" },
+        "sameAs": ["https://www.linkedin.com/in/christian-longpre-92847997/"]
       },
       {
         "@type": "WebSite",
@@ -48,7 +61,7 @@
         "url": "https://noxel360.com/team/",
         "inLanguage": "en",
         "description": "The characters of the NOXEL360 ecosystem, one per module.",
-        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://noxel360.com/team/noxel-team-2560.webp", "width": 2560, "height": 1440 },
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://noxel360.com/team/noxel-team-en-2048.webp", "width": 2048, "height": 1152 },
         "isPartOf": { "@id": "https://noxel360.com/#website" },
         "publisher": { "@id": "https://noxel360.com/#organization" }
       },
@@ -81,8 +94,8 @@
     .nx-member__img { height: 210px; display: grid; place-items: end center; overflow: hidden; border-radius: 12px; background: radial-gradient(circle at 50% 70%, rgba(168,85,247,0.18), transparent 70%); }
     .nx-member__img img { max-height: 210px; max-width: 100%; width: auto; height: auto; display: block; }
     .nx-member__img--chroma img { mix-blend-mode: screen; max-height: 160px; align-self: center; }
-    .nx-member__img--nivo { place-items: center; }
-    .nx-nivo-mark { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: #A855F7; color: #fff; font-size: 58px; font-weight: 900; box-shadow: inset 0 0 0 6px #3ddc84, 0 0 40px rgba(61,220,132,0.25); }
+    .nx-member__img--nivo img { max-height: 200px; align-self: center; }
+    .nx-member__img--iris img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center top; }
     .nx-member h2 { font-size: 17px; font-weight: 900; }
     .nx-member__module { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #3ddc84; }
     .nx-member p { font-size: 13px; color: rgba(255,255,255,0.62); line-height: 1.6; }
@@ -92,6 +105,17 @@
     .nx-team-more h2 { font-size: 20px; font-weight: 900; }
     .nx-team-more p { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.7; }
     .nx-team-more a { color: #3ddc84; }
+    /* Langue (fr/en) et compte dans la barre du haut, comme l'en-tête de l'app */
+    .nx-lang-static { position: relative; }
+    .nx-lang-static > summary { list-style: none; }
+    .nx-lang-static > summary::-webkit-details-marker { display: none; }
+    .nx-lang-static .nx-menu { min-width: 170px; }
+    .nx-menu__item[aria-current="true"] { color: #3ddc84; }
+    /* Barre du haut : si les liens touchent la droite, on cache NX360, puis la recherche, puis le nom de la langue (script plus bas) */
+    .nx-bar.nx-fit-1 .nx-bar__mascot { display: none; }
+    .nx-bar.nx-fit-1 .nx-bar__mascot + .nx-bar__right { margin-left: auto; }
+    .nx-bar.nx-fit-2 .nx-search { display: none; }
+    .nx-bar.nx-fit-3 .nx-pill__muted { display: none; }
     @media (max-width: 1100px) { .nx-team-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 700px) { .nx-team-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 460px) { .nx-team-grid { grid-template-columns: 1fr; } }
@@ -111,19 +135,66 @@
     <img src="/nx360-header.webp" alt="NX360, NOXEL360" class="nx-bar__mascot" width="166" height="300" />
     <div class="nx-bar__right">
       <div class="nx-search" data-nx-search data-lang="en"></div>
+      <details class="nx-lang-static">
+        <summary class="nx-pill header-lang-btn" aria-label="Open language selector" title="Open language selector"><span aria-hidden="true">🇬🇧</span><span class="nx-pill__code">EN</span><span class="nx-pill__muted">English</span><span class="nx-caret" aria-hidden="true">▼</span></summary>
+        <div class="nx-menu">
+          <a class="nx-menu__item" href="/team/fr/" hreflang="fr" lang="fr" data-nx-lang="fr">🇫🇷 Français</a>
+          <a class="nx-menu__item" href="/team/" hreflang="en" lang="en" data-nx-lang="en" aria-current="true">🇬🇧 English</a>
+        </div>
+      </details>
       <a href="/app/account" class="nx-pill" style="text-decoration:none">Account</a>
     </div>
   </header>
+  <script>
+    // Choix de langue de la page Équipe : gardé pour le reste de NOXEL360 (même clé que LanguageStore)
+    document.querySelectorAll("[data-nx-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("noxel.language", a.getAttribute("data-nx-lang")); } catch (e) {} });
+    });
+    document.addEventListener("click", function (e) {
+      document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") document.querySelectorAll("details.nx-lang-static[open]").forEach(function (d) { d.removeAttribute("open"); });
+    });
+    (function () {
+        var bar = document.querySelector(".nx-bar");
+        var nav = bar && bar.querySelector(".nx-bar__nav");
+        var right = bar && bar.querySelector(".nx-bar__right");
+        if (!nav || !right) return;
+        function touches() {
+          var last = nav.lastElementChild;
+          if (!last || nav.offsetParent === null) return false;
+          var limit = right.getBoundingClientRect().left;
+          var m = bar.querySelector(".nx-bar__mascot");
+          if (m && getComputedStyle(m).display !== "none") limit = Math.min(limit, m.getBoundingClientRect().left);
+          return last.getBoundingClientRect().right + 12 > limit;
+        }
+        function fit() {
+          bar.classList.remove("nx-fit-1", "nx-fit-2", "nx-fit-3");
+          for (var i = 1; i <= 3 && touches(); i++) bar.classList.add("nx-fit-" + i);
+        }
+        fit();
+        window.addEventListener("resize", fit);
+        window.addEventListener("load", fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      })();
+  </script>
 
   <main class="nx-page">
     <div class="nx-page-header">
       <h1 class="nx-page-title">The NOXEL team</h1>
       <span class="nx-page-subtitle">One character per module. Built Beyond.</span>
+      <p style="margin-top:8px;font-size:12px"><a href="/team/fr/" hreflang="fr" lang="fr" style="color:#3ddc84">Lire en français</a></p>
     </div>
 
-    <img class="nx-team-banner" src="/team/noxel-team-1200.webp" srcset="/team/noxel-team-800.webp 800w, /team/noxel-team-1200.webp 1200w, /team/noxel-team-1600.webp 1600w, /team/noxel-team-2560.webp 2560w" sizes="(max-width: 1400px) calc(100vw - 48px), 1352px" fetchpriority="high" decoding="async" width="2560" height="1440" alt="The NOXEL team in a neon city: Alfred, Noxel, Jordan Roastme, the robot dog NX360 and Chroma the rainbow chameleon, next to the NOXEL360 logo." />
+    <img class="nx-team-banner" src="/team/noxel-team-en-1200.webp" srcset="/team/noxel-team-en-800.webp 800w, /team/noxel-team-en-1200.webp 1200w, /team/noxel-team-en-1600.webp 1600w, /team/noxel-team-en-2048.webp 2048w" sizes="(max-width: 1400px) calc(100vw - 48px), 1352px" fetchpriority="high" decoding="async" width="2048" height="1152" alt="The NOXEL team in a neon city, next to the NOXEL360 logo and the slogan “Build Beyond”: Alfred, Noxel, IRIS, Echo and Jordan Roastme, with Chroma the rainbow chameleon, the robot dog NX360 and Nivo, the little welcome robot, in front." />
 
     <p class="nx-team-lead">The NOXEL team is the cast of NOXEL360: every NOXEL module has its own character. They share one look, the green and violet of the NOXEL “N”, because the modules work together inside NOXEL360. Here is who does what.</p>
+
+    <section class="nx-team-more" id="founder" aria-labelledby="team-founder">
+      <h2 id="team-founder">The person behind NOXEL</h2>
+      <p>NOXEL360 is built by Christian Longpré, its founder, from Cookshire-Eaton in Québec. He designs, builds and runs every NOXEL module himself, and the characters on this page are how he presents each one. <a href="https://www.linkedin.com/in/christian-longpre-92847997/" rel="noopener" style="color:#3ddc84">Christian Longpré on LinkedIn</a>.</p>
+    </section>
 
     <div class="nx-team-grid">
       <article class="nx-member">
@@ -162,17 +233,31 @@
         <a href="https://www.noxelspectra.com/" rel="noopener">Visit NOXEL SPECTRA →</a>
       </article>
       <article class="nx-member">
-        <div class="nx-member__img nx-member__img--nivo"><span class="nx-nivo-mark" aria-hidden="true">N</span></div>
+        <div class="nx-member__img nx-member__img--iris"><img src="/team/iris.webp" alt="IRIS, the NOXEL ADAPT accessibility specialist: a young android with a violet visor over one eye, in a black NOXEL hoodie." width="413" height="480" loading="lazy" /></div>
+        <span class="nx-member__module">NOXEL ADAPT</span>
+        <h2>IRIS</h2>
+        <p>The accessibility specialist. IRIS checks the colors of a website against WCAG, starting with the contrast between text and background, so every visitor can read your pages. NOXEL ADAPT is in the works, and you can already test a color pair for free.</p>
+        <a href="https://noxeladapt.com/#labo" rel="noopener">Test your contrast on NOXEL ADAPT →</a>
+      </article>
+      <article class="nx-member">
+        <div class="nx-member__img"><img src="/team/echo.webp" alt="Echo, the NOXEL MARKETING strategist: a smiling woman with curly hair and a violet earpiece, in a black jacket with green trim, pointing at a campaign board on a tablet." width="380" height="480" loading="lazy" /></div>
+        <span class="nx-member__module">NOXEL MARKETING</span>
+        <h2>Echo</h2>
+        <p>The marketing strategist. Echo helps a small business decide who to reach, what to tell them and what to do this week, with a practical marketing plan. NOXEL MARKETING is in beta.</p>
+        <a href="https://noxelmarketing.com/" rel="noopener">Try NOXEL MARKETING (beta) →</a>
+      </article>
+      <article class="nx-member">
+        <div class="nx-member__img nx-member__img--nivo"><img src="/team/nivo.webp" alt="Nivo, the NOXEL support assistant: a small round black robot with a glowing speech-bubble face and green and purple lights, waving." width="420" height="420" loading="lazy" /></div>
         <span class="nx-member__module">EVERY NOXEL SITE</span>
         <h2>Nivo</h2>
-        <p>The support assistant, behind the “Need help?” button at the bottom right of NOXEL SEO, NOXEL FORGE, NOXEL SPECTRA and NOXEL360. Nivo is an AI and says so: it answers from each site’s own facts, and when a person must answer, it passes your question to the team, with a complete reply within 24 business hours.</p>
+        <p>The support assistant, behind the “Need help?” button at the bottom right of NOXEL SEO, NOXEL FORGE, NOXEL SPECTRA, NOXEL360 and NOXEL MARKETING. Nivo is an AI and says so: it answers from each site’s own facts, and when a person must answer, it passes your question to the team, with a complete reply within 24 business hours.</p>
         <a href="https://www.noxelseo.com/app" rel="noopener">Ask Nivo on NOXEL SEO →</a>
       </article>
     </div>
 
     <section class="nx-team-more" aria-labelledby="team-together">
       <h2 id="team-together">How the NOXEL team works together</h2>
-      <p>A typical path through NOXEL360 follows the family. Noxel and the NOXEL SEO audit show what holds a site back: slow pages, missing structured data, thin content or pages that AI search engines cannot read. Jordan Roastme says the same thing louder when a site needs a wake-up call. Once the fixes are in place, Alfred and NOXEL FORGE help the site earn authority with verified backlink exchanges between real, proven domains, never link farms. Chroma and NOXEL SPECTRA keep images and videos light, which helps the speed scores the audit measures. NX360 ties it all together on the NOXEL360 dashboard, next to NOXEL NEXUS for languages and regions.</p>
+      <p>A typical path through NOXEL360 follows the family. Noxel and the NOXEL SEO audit show what holds a site back: slow pages, missing structured data, thin content or pages that AI search engines cannot read. Jordan Roastme says the same thing louder when a site needs a wake-up call. Once the fixes are in place, Alfred and NOXEL FORGE help the site earn authority with verified link partnerships between real sites in the same niche, never link farms. Chroma and NOXEL SPECTRA keep images and videos light, which helps the speed scores the audit measures. IRIS and NOXEL ADAPT, still in the works, check that a site’s colors stay readable for everyone. Echo and NOXEL MARKETING, in beta, turn what you learn into a short marketing plan: who to reach, what to say and what to do this week. NX360 ties it all together on the NOXEL360 dashboard, next to NOXEL NEXUS for languages and regions.</p>
       <p>Each character speaks for one module, and each module keeps its own site and its own plans. See <a href="/pricing/">NOXEL360 pricing</a>, open the <a href="/dashboard">dashboard</a> or browse the <a href="/learn/">Learn library</a> to go further.</p>
     </section>
   </main>

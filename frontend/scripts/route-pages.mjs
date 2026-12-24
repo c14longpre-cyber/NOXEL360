@@ -53,6 +53,60 @@ export const ROUTE_PAGES = [
         <h2 ${H2}>Included with NOXEL360</h2>
         <p ${P}>NOXEL NEXUS is included with your NOXEL360 account at no extra cost. It sits next to the other NOXEL modules on the <a href="/dashboard" ${A}>NOXEL360 dashboard</a>; see also <a href="/pricing/" ${A}>NOXEL360 pricing</a> and the <a href="/learn/" ${A}>Learn library</a>.</p>`,
   },
+  {
+    route: "privacy",
+    title: "Privacy Policy | NOXEL360",
+    description:
+      "NOXEL360 privacy policy: what information is collected, how it is used, connected sign-in accounts, data sharing and how to contact us.",
+    crumb: "Privacy Policy",
+    body: `
+        <h1 style="font-size:34px;font-weight:900;line-height:1.2;margin-bottom:20px;">Privacy Policy</h1>
+        <p ${P}>Effective date: March 29, 2026</p>
+        <p ${P}>Noxel360 respects your privacy. This Privacy Policy explains how we collect, use, store, and protect information when you use the Noxel360 platform, website, and connected sign-in providers.</p>
+        <h2 ${H2}>1. Information We Collect</h2>
+        <p ${P}>We may collect the following categories of information: account information such as your name, email address, and profile image; authentication information from connected sign-in providers; platform usage data such as pages visited, actions performed, and settings used; technical data such as browser type, device data, IP address, and log information.</p>
+        <h2 ${H2}>2. How We Use Information</h2>
+        <p ${P}>We use information to provide and improve Noxel360 services, authenticate users and secure accounts, support account linking and connected provider access, maintain service reliability, analytics, and security monitoring, and communicate service-related notices and updates.</p>
+        <h2 ${H2}>3. OAuth and Connected Accounts</h2>
+        <p ${P}>If you sign in with a third-party provider such as Google, Microsoft, Facebook, LinkedIn, or TikTok, we may receive basic profile information authorized by you through that provider.</p>
+        <h2 ${H2}>4. Data Sharing</h2>
+        <p ${P}>We do not sell your personal information. We may share limited data with service providers only when needed to operate and secure the platform.</p>
+        <h2 ${H2}>5. Contact</h2>
+        <p ${P}>For privacy questions, contact: c.14longpre@gmail.com. See also the <a href="/terms" ${A}>Terms of Service</a>.</p>`,
+  },
+  {
+    route: "terms",
+    title: "Terms of Service | NOXEL360",
+    description:
+      "NOXEL360 terms of service: use of the service, accounts, acceptable use, intellectual property, third-party services, availability and liability.",
+    crumb: "Terms of Service",
+    body: `
+        <h1 style="font-size:34px;font-weight:900;line-height:1.2;margin-bottom:20px;">Terms of Service</h1>
+        <p ${P}>Effective date: March 29, 2026</p>
+        <p ${P}>These Terms of Service govern your access to and use of the Noxel360 website, platform, and related services. By using Noxel360, you agree to these Terms.</p>
+        <h2 ${H2}>1. Use of the Service</h2>
+        <p ${P}>You may use Noxel360 only in compliance with applicable laws and these Terms. You are responsible for your account activity and for keeping your credentials secure.</p>
+        <h2 ${H2}>2. Accounts</h2>
+        <p ${P}>You may access Noxel360 using supported authentication providers. You agree to provide accurate information and keep your access methods secure.</p>
+        <h2 ${H2}>3. Acceptable Use</h2>
+        <p ${P}>You agree not to use the service for unlawful, harmful, or abusive activity; attempt unauthorized access to any system or account; interfere with the operation, security, or reliability of the platform; or reverse engineer, copy, or misuse protected parts of the service beyond permitted use.</p>
+        <h2 ${H2}>4. Intellectual Property</h2>
+        <p ${P}>Noxel360, its branding, software, content, and service components are owned by Noxel360 or its licensors and are protected by applicable intellectual property laws.</p>
+        <h2 ${H2}>5. Third-Party Services</h2>
+        <p ${P}>Noxel360 may integrate with third-party providers, including social login and platform services. We are not responsible for third-party services or their independent terms and policies.</p>
+        <h2 ${H2}>6. Availability</h2>
+        <p ${P}>We may update, modify, suspend, or discontinue parts of the service at any time. We do not guarantee uninterrupted availability.</p>
+        <h2 ${H2}>7. Disclaimers</h2>
+        <p ${P}>The service is provided on an “as is” and “as available” basis, without warranties of any kind, to the fullest extent permitted by law.</p>
+        <h2 ${H2}>8. Limitation of Liability</h2>
+        <p ${P}>To the fullest extent permitted by law, Noxel360 will not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of data, profits, or business opportunities.</p>
+        <h2 ${H2}>9. Termination</h2>
+        <p ${P}>We may suspend or terminate access to the service if these Terms are violated or if necessary to protect the platform, users, or legal compliance.</p>
+        <h2 ${H2}>10. Changes to These Terms</h2>
+        <p ${P}>We may update these Terms from time to time. Continued use of the service after changes means you accept the revised Terms.</p>
+        <h2 ${H2}>11. Contact</h2>
+        <p ${P}>For questions about these Terms, contact: c.14longpre@gmail.com. See also the <a href="/privacy" ${A}>Privacy Policy</a>.</p>`,
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

@@ -23,7 +23,10 @@ export function asyncRoute(
 export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   if (res.headersSent) return next(err);
 
-  const status = err instanceof HttpError ? err.status : 500;
+  // Erreurs 4xx d'Express / body-parser (JSON mal formé 400, corps trop gros 413) :
+  // garder leur code au lieu d'un 500 « Internal server error ».
+  const clientStatus = typeof err?.status === "number" && err.status >= 400 && err.status < 500 && err.expose ? err.status : null;
+  const status = err instanceof HttpError ? err.status : clientStatus ?? 500;
   if (status >= 500) console.error(`[error] ${req.method} ${req.originalUrl}`, err);
 
   res.status(status).json({

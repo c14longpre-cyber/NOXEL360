@@ -2,7 +2,7 @@ import express from "express";
 import { authRouter } from "./auth/auth.routes";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { errorHandler } from "./utils/http";
+import { HttpError, errorHandler } from "./utils/http";
 import { ensureSchema } from "./db/pool";
 
 const app = express();
@@ -27,7 +27,8 @@ app.use(
         callback(null, true);
         return;
       }
-      callback(new Error(`CORS blocked: ${origin}`));
+      // 403 (refus prévu), pas 500 « Internal server error » journalisé comme une panne.
+      callback(new HttpError(403, `CORS blocked: ${origin}`));
     },
     credentials: true,
   })
