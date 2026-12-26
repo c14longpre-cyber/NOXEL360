@@ -12,7 +12,13 @@ import { LANGUAGE_CATALOG, getLanguageOption, hasFullTranslation, } from "../i18
 import TranslationStatusBanner from "../components/TranslationStatusBanner";
 import NoxelTopbar from "../components/NoxelTopbar";
 import NexusFormatsPanel from "./nexus/NexusFormatsPanel";
+import NexusBilingualPanel from "./nexus/NexusBilingualPanel";
+import NexusHolidaysPanel from "./nexus/NexusHolidaysPanel";
+import NexusMarketsPanel from "./nexus/NexusMarketsPanel";
 const NEXUS_TABS = [
+    { id: "bilingual", en: "Bilingual site", fr: "Site bilingue" },
+    { id: "markets", en: "Markets", fr: "Marchés" },
+    { id: "holidays", en: "Holidays", fr: "Fêtes et congés" },
     { id: "languages", en: "Languages & countries", fr: "Langues et pays" },
     { id: "formats", en: "Formats", fr: "Formats" },
 ];
@@ -89,12 +95,12 @@ export default function NexusPage() {
     const [selectedIso, setSelectedIso] = useState("CA");
     const [tab, setTab] = useState(() => {
         const fromHash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
-        return (NEXUS_TABS.some((x) => x.id === fromHash) ? fromHash : "languages");
+        return (NEXUS_TABS.some((x) => x.id === fromHash) ? fromHash : "bilingual");
     });
     function pickTab(next) {
         setTab(next);
         if (typeof window !== "undefined") {
-            window.history.replaceState(null, "", next === "languages" ? window.location.pathname : `#${next}`);
+            window.history.replaceState(null, "", next === "bilingual" ? window.location.pathname : `#${next}`);
         }
     }
     const listRef = useRef(null);
@@ -237,7 +243,7 @@ export default function NexusPage() {
                                     fontSize: 14,
                                     fontWeight: 600,
                                 }, children: tr(x.en, x.fr) }, x.id));
-                        }) }), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
+                        }) }), tab === "bilingual" && _jsx(NexusBilingualPanel, {}), tab === "markets" && _jsx(NexusMarketsPanel, {}), tab === "holidays" && _jsx(NexusHolidaysPanel, {}), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
                                     display: "inline-flex",
                                     alignItems: "center",
                                     gap: 10,

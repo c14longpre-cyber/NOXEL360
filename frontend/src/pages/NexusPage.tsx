@@ -17,11 +17,17 @@ import TranslationStatusBanner from "../components/TranslationStatusBanner";
 
 import NoxelTopbar from "../components/NoxelTopbar";
 import NexusFormatsPanel from "./nexus/NexusFormatsPanel";
+import NexusBilingualPanel from "./nexus/NexusBilingualPanel";
+import NexusHolidaysPanel from "./nexus/NexusHolidaysPanel";
+import NexusMarketsPanel from "./nexus/NexusMarketsPanel";
 
 /** Onglets de NOXEL NEXUS. « languages » = l'ancien sélecteur pays/langues. */
-type NexusTab = "languages" | "formats";
+type NexusTab = "bilingual" | "markets" | "holidays" | "languages" | "formats";
 
 const NEXUS_TABS: { id: NexusTab; en: string; fr: string }[] = [
+  { id: "bilingual", en: "Bilingual site", fr: "Site bilingue" },
+  { id: "markets", en: "Markets", fr: "Marchés" },
+  { id: "holidays", en: "Holidays", fr: "Fêtes et congés" },
   { id: "languages", en: "Languages & countries", fr: "Langues et pays" },
   { id: "formats", en: "Formats", fr: "Formats" },
 ];
@@ -101,13 +107,13 @@ export default function NexusPage() {
   const [selectedIso, setSelectedIso] = useState<string>("CA");
   const [tab, setTab] = useState<NexusTab>(() => {
     const fromHash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
-    return (NEXUS_TABS.some((x) => x.id === fromHash) ? fromHash : "languages") as NexusTab;
+    return (NEXUS_TABS.some((x) => x.id === fromHash) ? fromHash : "bilingual") as NexusTab;
   });
 
   function pickTab(next: NexusTab) {
     setTab(next);
     if (typeof window !== "undefined") {
-      window.history.replaceState(null, "", next === "languages" ? window.location.pathname : `#${next}`);
+      window.history.replaceState(null, "", next === "bilingual" ? window.location.pathname : `#${next}`);
     }
   }
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -311,6 +317,9 @@ export default function NexusPage() {
         })}
       </nav>
 
+      {tab === "bilingual" && <NexusBilingualPanel />}
+      {tab === "markets" && <NexusMarketsPanel />}
+      {tab === "holidays" && <NexusHolidaysPanel />}
       {tab === "formats" && <NexusFormatsPanel />}
 
       {tab === "languages" && (<>

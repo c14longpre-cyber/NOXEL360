@@ -1,5 +1,6 @@
 import express from "express";
 import { authRouter } from "./auth/auth.routes";
+import { nexusRouter } from "./nexus/nexus.routes";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { HttpError, errorHandler } from "./utils/http";
@@ -64,6 +65,10 @@ app.get("/api/health", (_req, res) => {
 // PATCH /api/auth/preferences (langue et région NOXEL NEXUS)
 // POST /api/auth/resolve-existing-email
 app.use("/api/auth", authRouter);
+
+// NOXEL NEXUS (caché dans le site tant que NEXUS_ENABLED vaut false)
+// POST /api/nexus/bilingual-check : vérificateur de site bilingue
+app.use("/api/nexus", nexusRouter);
 
 // NOXEL SEO est un produit externe : l'ancien moteur SEO de NOXEL360 est
 // retiré et tout /api/seo/* renvoie de façon permanente vers noxelseo.com.
