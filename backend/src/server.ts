@@ -32,6 +32,16 @@ app.use(
   nexusPublicRouter
 );
 
+// Diagnostic international NEXUS : appelable aussi depuis les autres sites
+// NOXEL (ex. NOXEL SEO), sans témoin. Monté AVANT le CORS général.
+// POST /api/nexus/bilingual-check
+app.use(
+  "/api/nexus",
+  cors({ origin: [...new Set([...allowedOrigins, ...NEXUS_PUBLIC_ORIGINS])], credentials: false, methods: ["POST"] }),
+  express.json({ limit: "20kb" }),
+  nexusRouter
+);
+
 app.use(
   cors({
     origin(origin, callback) {
@@ -76,10 +86,6 @@ app.get("/api/health", (_req, res) => {
 // PATCH /api/auth/preferences (langue et région NOXEL NEXUS)
 // POST /api/auth/resolve-existing-email
 app.use("/api/auth", authRouter);
-
-// NOXEL NEXUS (caché dans le site tant que NEXUS_ENABLED vaut false)
-// POST /api/nexus/bilingual-check : vérificateur de site bilingue
-app.use("/api/nexus", nexusRouter);
 
 // NOXEL SEO est un produit externe : l'ancien moteur SEO de NOXEL360 est
 // retiré et tout /api/seo/* renvoie de façon permanente vers noxelseo.com.
