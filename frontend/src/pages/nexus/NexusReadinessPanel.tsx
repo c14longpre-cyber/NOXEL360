@@ -22,6 +22,7 @@ import {
   type Dimension,
   type DimCode,
 } from "./readiness";
+import { ELEMENTS, SECTORS, dossierHtml, proofPlan, radarFrom, sectorFrom } from "./growth";
 
 const NEXUS_API = import.meta.env.VITE_API_URL || "https://api.noxel360.com";
 const SEO_API = "https://api.noxelseo.com";
@@ -41,6 +42,9 @@ export default function NexusReadinessPanel() {
   const [error, setError] = useState<string | null>(null);
   const [dims, setDims] = useState<Dimension[] | null>(null);
   const [notYet, setNotYet] = useState<{ fr: string; en: string }[]>([]);
+  const [sector, setSector] = useState("");
+  const [trustReport, setTrustReport] = useState<any>(null);
+  const [checkedSite, setCheckedSite] = useState("");
 
   async function run(e?: React.FormEvent) {
     e?.preventDefault();
@@ -85,6 +89,8 @@ export default function NexusReadinessPanel() {
     ];
     setDims(out);
     setNotYet(rep?.ok && Array.isArray(rep.json?.report?.notYet) ? rep.json.report.notYet : []);
+    setTrustReport(trust?.ok && trust.json?.ok ? trust.json.report : null);
+    setCheckedSite(site);
     if (out.every((d) => d.status !== "done")) setError(tr("No check could read this site.", "Aucune vérification n'a pu lire ce site."));
     setBusy(false);
   }
@@ -107,6 +113,14 @@ export default function NexusReadinessPanel() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="radiogroup" aria-label={tr("Main market", "Marché principal")}>
             {READINESS_MARKETS.map((x) => (
               <Pill key={x.code} active={market === x.code} onClick={() => setMarket(x.code)}>
+                {x.label[lang]}
+              </Pill>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }} role="radiogroup" aria-label={tr("Sector (optional)", "Secteur (facultatif)")}>
+            <span style={{ fontSize: 13, opacity: 0.7 }}>{tr("Sector (optional):", "Secteur (facultatif) :")}</span>
+            {SECTORS.map((x) => (
+              <Pill key={x.code} active={sector === x.code} onClick={() => setSector(sector === x.code ? "" : x.code)}>
                 {x.label[lang]}
               </Pill>
             ))}
@@ -184,6 +198,100 @@ export default function NexusReadinessPanel() {
               )}
             </p>
           </Card>
+
+          {trustReport?.elements && (() => {
+            const el = trustReport.elements as Record<string, boolean>;
+            const radar = radarFrom(el, trustReport.score ?? null, !!trustReport.isShop);
+            const legalDim = dims.find((d) => d.code === "legal");
+            const sec = sector ? sectorFrom(el, sector, !legalDim || legalDim.status !== "done" || (legalDim.score ?? 0) >= 80) : null;
+            const proofs = proofPlan(el, sector || undefined);
+            const openDossier = (download: boolean) => {
+              const html = dossierHtml({
+                site: checkedSite,
+                date: new Date().toISOString().slice(0, 10),
+                lang,
+                score: total,
+                dimensions: dims.map((d) => ({ label: label(d.code), score: d.status === "done" ? d.score : null })),
+                found: trustReport.found ?? {},
+                elements: el,
+                actions: plan.map((a) => a.text),
+              });
+              const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+              if (download) {
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `${tr("trust-file", "dossier-confiance")}-${(() => { try { return new URL(checkedSite).hostname; } catch { return "site"; } })()}.html`;
+                a.click();
+              } else {
+                window.open(url, "_blank", "noopener");
+              }
+              setTimeout(() => URL.revokeObjectURL(url), 60_000);
+            };
+            return (
+              <>
+                <Card title={tr("Missing elements radar", "Radar des éléments manquants")}>
+                  <p style={{ margin: "0 0 10px", fontWeight: 600 }}>{radar.message[lang]}</p>
+                  {radar.missing.length > 0 && (
+                    <ul style={{ margin: 0, paddingInlineStart: 20, display: "grid", gap: 6, fontSize: 14 }}>
+                      {radar.missing.map((c) => (
+                        <li key={c}>
+                          <b>{ELEMENTS[c].label[lang]}</b>
+                          <span style={{ opacity: 0.75 }}> : {ELEMENTS[c].why[lang]}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Card>
+
+                {sec && (
+                  <Card title={tr("Sector maturity", "Maturité selon le secteur")}>
+                    <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+                      <span style={{ fontSize: 32, fontWeight: 800, color: color(sec.maturity) }}>{sec.maturity} %</span>
+                      <span style={{ opacity: 0.8 }}>{sec.message[lang]}</span>
+                    </div>
+                    {sec.missing.length > 0 && (
+                      <p style={{ margin: "8px 0 0", fontSize: 14, opacity: 0.85 }}>
+                        {tr("Usually expected and not spotted: ", "Attendu d'habitude et non repéré : ")}
+                        {sec.missing.map((c) => ELEMENTS[c].label[lang].toLowerCase()).join(", ")}.
+                      </p>
+                    )}
+                    <p style={{ margin: "8px 0 0", fontSize: 12, opacity: 0.6 }}>
+                      {tr("Compared with the usual expectations of the sector, never with named competitors.", "Comparé aux attentes normales du secteur, jamais à des concurrents nommés.")}
+                    </p>
+                  </Card>
+                )}
+
+                <Card title={tr("Proof planner", "Planificateur de preuves")}>
+                  <p style={{ margin: "0 0 10px", opacity: 0.8 }}>{tr("What would prove this business deserves trust?", "Qu'est-ce qui prouverait que cette entreprise mérite la confiance ?")}</p>
+                  {proofs.length === 0 ? (
+                    <p style={{ margin: 0, color: GREEN }}>{tr("The main proofs are already there.", "Les principales preuves sont déjà là.")}</p>
+                  ) : (
+                    <ol style={{ margin: 0, paddingInlineStart: 22, display: "grid", gap: 6, fontSize: 14 }}>
+                      {proofs.map((p) => (
+                        <li key={p.code}>
+                          <b>{p.label[lang]}</b>
+                          <span style={{ opacity: 0.75 }}> : {p.how[lang]}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </Card>
+
+                <Card title={tr("Trust file", "Dossier de confiance")}>
+                  <p style={{ margin: "0 0 10px", opacity: 0.8, fontSize: 14 }}>
+                    {tr(
+                      "One page that gathers the policies, proofs, contact pages and priority fixes, to show a client, a partner or an agency. It is made in your browser and kept nowhere.",
+                      "Une page qui rassemble les politiques, les preuves, les pages de contact et les corrections prioritaires, à montrer à un client, un partenaire ou une agence. Elle est créée dans votre navigateur et gardée nulle part."
+                    )}
+                  </p>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <Pill active onClick={() => openDossier(false)}>{tr("Open to print (PDF)", "Ouvrir pour imprimer (PDF)")}</Pill>
+                    <Pill onClick={() => openDossier(true)}>{tr("Download (.html)", "Télécharger (.html)")}</Pill>
+                  </div>
+                </Card>
+              </>
+            );
+          })()}
         </>
       )}
     </div>
