@@ -74,6 +74,10 @@ export type Project = {
   siteUrl: string;
   markets: string[];
   notes: string | null;
+  /** Styles d'écriture choisis pour ce client (contenu régionalisé). */
+  writingStyles: string[];
+  /** Public du client, en quelques mots (ex. « vêtements pour adolescents »). */
+  audience: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -87,6 +91,8 @@ const fromRow = (r: Record<string, unknown>): Project => ({
   siteUrl: String(r.site_url),
   markets: (r.markets as string[]) ?? [],
   notes: (r.notes as string | null) ?? null,
+  writingStyles: (r.writing_styles as string[]) ?? [],
+  audience: (r.audience as string | null) ?? null,
   createdAt: toIso(r.created_at as Date)!,
   updatedAt: toIso(r.updated_at as Date)!,
 });
@@ -113,7 +119,9 @@ export async function countProjects(userId: string): Promise<number> {
   return r.rows[0]?.n ?? 0;
 }
 
-export async function createProject(userId: string, input: { name: string; siteUrl: string; markets: string[]; notes: string | null }): Promise<Project> {
+export type ProjectInput = { name: string; siteUrl: string; markets: string[]; notes: string | null; writingStyles: string[]; audience: string | null };
+
+export async function createProject(userId: string, input: ProjectInput): Promise<Project> {
   const now = new Date().toISOString();
   const p: ProjectRow = { id: newId("nxp"), userId, ...input, createdAt: now, updatedAt: now };
   if (!db) {
@@ -121,9 +129,9 @@ export async function createProject(userId: string, input: { name: string; siteU
     return strip(p);
   }
   const r = await db.query(
-    `INSERT INTO nexus_projects (id, user_id, name, site_url, markets, notes, created_at, updated_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $7) RETURNING *`,
-    [p.id, userId, p.name, p.siteUrl, p.markets, p.notes, now]
+    `INSERT INTO nexus_projects (id, user_id, name, site_url, markets, notes, writing_styles, audience, created_at, updated_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9) RETURNING *`,
+    [p.id, userId, p.name, p.siteUrl, p.markets, p.notes, p.writingStyles, p.audience, now]
   );
   return fromRow(r.rows[0]);
 }
@@ -131,7 +139,7 @@ export async function createProject(userId: string, input: { name: string; siteU
 export async function updateProject(
   userId: string,
   id: string,
-  patch: Partial<{ name: string; siteUrl: string; markets: string[]; notes: string | null }>
+  patch: Partial<ProjectInput>
 ): Promise<Project | null> {
   const current = await getProject(userId, id);
   if (!current) return null;
@@ -141,9 +149,9 @@ export async function updateProject(
     return next;
   }
   const r = await db.query(
-    `UPDATE nexus_projects SET name = $3, site_url = $4, markets = $5, notes = $6, updated_at = $7
+    `UPDATE nexus_projects SET name = $3, site_url = $4, markets = $5, notes = $6, writing_styles = $7, audience = $8, updated_at = $9
       WHERE id = $1 AND user_id = $2 RETURNING *`,
-    [id, userId, next.name, next.siteUrl, next.markets, next.notes, next.updatedAt]
+    [id, userId, next.name, next.siteUrl, next.markets, next.notes, next.writingStyles, next.audience, next.updatedAt]
   );
   return r.rows[0] ? fromRow(r.rows[0]) : null;
 }

@@ -26,3 +26,11 @@ test("before/after helpers", () => {
   assert.equal(issueTitle("missing_x_default", "en", s), "missing x default");
   for (const code of ["ai_search_bots", "indexable_languages", "declared_languages", "both_languages", "structured_data", "llms_txt"]) assert.ok(AI_CHECK_LABEL[code]);
 });
+
+test("writing styles match the server's codes", async () => {
+  const { WRITING_STYLES, MAX_STYLES, MAX_VERSIONS, styleLabel } = await import("../src/pages/nexus/proData.js");
+  assert.deepEqual(WRITING_STYLES.map((s) => s.id), ["professional", "dynamic", "plain", "warm", "youthful", "premium"]);
+  assert.equal(MAX_STYLES, 3);
+  assert.equal(MAX_VERSIONS, 6);
+  assert.equal(styleLabel("plain", "fr"), "Vulgarisé");
+});

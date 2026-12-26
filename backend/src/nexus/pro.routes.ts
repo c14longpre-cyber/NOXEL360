@@ -5,7 +5,7 @@
  * pour les écritures : un autre site ne peut pas les envoyer au nom du visiteur.
  *
  * GET    /api/nexus-pro/ai/quota
- * POST   /api/nexus-pro/ai/regional        { text, targets: [{ market, lang }], kind }
+ * POST   /api/nexus-pro/ai/regional        { text, targets: [{ market, lang }], styles?, kind?, audience?, projectId? }
  * GET    /api/nexus-pro/projects
  * POST   /api/nexus-pro/projects           { name, siteUrl, markets?, notes? }
  * PATCH  /api/nexus-pro/projects/:id
@@ -24,7 +24,7 @@ import { MARKETS } from "./core/markets";
 import { checkUrl, FetchRefused } from "./safeFetch";
 import { runAiVisibility } from "./pro/aiVisibility";
 import { compareSnapshots, summarize } from "./pro/history";
-import { adaptText, parseRequest, type MessagesClient } from "./pro/regionalContent";
+import { adaptText, jobsFor, MAX_AUDIENCE, MAX_STYLES, parseRequest, STYLES, type MessagesClient } from "./pro/regionalContent";
 import * as store from "./pro/store";
 
 export const nexusProRouter = Router();
@@ -96,22 +96,27 @@ nexusProRouter.post(
     if (!ai) return res.status(503).json({ ok: false, error: "Regional content is not available yet" });
     const parsed = parseRequest(req.body);
     if ("error" in parsed) return res.status(400).json({ ok: false, error: parsed.error });
-    const n = parsed.targets.length;
-    if (!(await store.reserveAi(req.userId!, n, AI_DAILY_LIMIT, AI_GLOBAL_DAILY_LIMIT))) {
+    // Projet client : on garde ses styles et son public pour ses textes futurs.
+    if (parsed.projectId) {
+      const project = await store.updateProject(req.userId!, parsed.projectId, { writingStyles: parsed.styles, audience: parsed.audience });
+      if (!project) return res.status(404).json({ ok: false, error: "Project not found" });
+    }
+    const jobs = jobsFor(parsed);
+    if (!(await store.reserveAi(req.userId!, jobs.length, AI_DAILY_LIMIT, AI_GLOBAL_DAILY_LIMIT))) {
       return res.status(429).json({ ok: false, error: "Daily limit reached", limit: AI_DAILY_LIMIT });
     }
-    const results = await Promise.all(parsed.targets.map((t) => adaptText(ai, parsed.text, t, parsed.kind)));
+    const results = await Promise.all(jobs.map((j) => adaptText(ai, parsed.text, j, parsed.kind, parsed.audience)));
     await store.refundAi(req.userId!, results.filter((r) => r.error).length);
     const used = await store.aiUsedToday(req.userId!);
-    res.json({ ok: true, results, remaining: Math.max(0, AI_DAILY_LIMIT - used.mine) });
+    res.json({ ok: true, results, remaining: Math.max(0, AI_DAILY_LIMIT - used.mine), savedToProject: parsed.projectId });
   })
 );
 
 // ---------- Projets clients ----------
 const MARKET_CODES = new Set(MARKETS.map((m) => m.code));
 
-function projectInput(body: Record<string, unknown>, partial: boolean): { error: string } | Partial<{ name: string; siteUrl: string; markets: string[]; notes: string | null }> {
-  const out: Partial<{ name: string; siteUrl: string; markets: string[]; notes: string | null }> = {};
+function projectInput(body: Record<string, unknown>, partial: boolean): { error: string } | Partial<store.ProjectInput> {
+  const out: Partial<store.ProjectInput> = {};
   if (body.name !== undefined || !partial) {
     const name = typeof body.name === "string" ? body.name.trim() : "";
     if (!name || name.length > 120) return { error: "Invalid name" };
@@ -133,6 +138,15 @@ function projectInput(body: Record<string, unknown>, partial: boolean): { error:
     if (body.notes !== null && (typeof body.notes !== "string" || body.notes.length > 2000)) return { error: "Invalid notes" };
     out.notes = (body.notes as string | null) || null;
   } else if (!partial) out.notes = null;
+  if (body.writingStyles !== undefined) {
+    const ws = body.writingStyles;
+    if (!Array.isArray(ws) || ws.length > MAX_STYLES || ws.some((x) => !Object.prototype.hasOwnProperty.call(STYLES, String(x)))) return { error: "Invalid writing styles" };
+    out.writingStyles = [...new Set(ws.map(String))];
+  } else if (!partial) out.writingStyles = [];
+  if (body.audience !== undefined) {
+    if (body.audience !== null && (typeof body.audience !== "string" || body.audience.trim().length > MAX_AUDIENCE)) return { error: "Invalid audience" };
+    out.audience = typeof body.audience === "string" ? body.audience.trim() || null : null;
+  } else if (!partial) out.audience = null;
   return out;
 }
 
@@ -149,7 +163,7 @@ nexusProRouter.post(
     const input = projectInput(req.body ?? {}, false);
     if ("error" in input) return res.status(400).json({ ok: false, error: input.error });
     if ((await store.countProjects(req.userId!)) >= store.MAX_PROJECTS) return res.status(400).json({ ok: false, error: "Too many projects" });
-    const project = await store.createProject(req.userId!, input as { name: string; siteUrl: string; markets: string[]; notes: string | null });
+    const project = await store.createProject(req.userId!, input as store.ProjectInput);
     res.status(201).json({ ok: true, project });
   })
 );

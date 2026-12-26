@@ -61,3 +61,17 @@ export function issueTitle(code: string, lang: "fr" | "en", ...snaps: (Snapshot 
   }
   return code.replace(/_/g, " ");
 }
+
+/** Styles d'écriture (mêmes codes que le serveur). Au Québec, aucun style n'autorise le familier. */
+export const WRITING_STYLES = [
+  { id: "professional", fr: "Professionnel", en: "Professional", hintFr: "Clair et crédible", hintEn: "Clear and credible" },
+  { id: "dynamic", fr: "Dynamique", en: "Dynamic", hintFr: "Rythme vif, verbes d'action", hintEn: "Fast pace, action verbs" },
+  { id: "plain", fr: "Vulgarisé", en: "Plain language", hintFr: "Mots simples, sans jargon", hintEn: "Simple words, no jargon" },
+  { id: "warm", fr: "Chaleureux et rassurant", en: "Warm and reassuring", hintFr: "Patient, vouvoiement, pour les aînés", hintEn: "Patient and respectful, for seniors" },
+  { id: "youthful", fr: "Jeune et branché", en: "Young and trendy", hintFr: "Tutoiement, sans argot", hintEn: "Casual, no slang" },
+  { id: "premium", fr: "Haut de gamme", en: "Premium", hintFr: "Élégant et sobre", hintEn: "Elegant and restrained" },
+] as const;
+export const MAX_STYLES = 3;
+/** Nombre maximal de versions par demande (marchés × styles), comme le serveur. */
+export const MAX_VERSIONS = 6;
+export const styleLabel = (id: string, lang: "fr" | "en") => WRITING_STYLES.find((s) => s.id === id)?.[lang] ?? id;

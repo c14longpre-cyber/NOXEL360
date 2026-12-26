@@ -94,6 +94,9 @@ CREATE TABLE IF NOT EXISTS nexus_projects (
   site_url   TEXT NOT NULL,
   markets    TEXT[] NOT NULL DEFAULT '{}',
   notes      TEXT,
+  -- Styles d'écriture et public du client, gardés pour ses textes futurs.
+  writing_styles TEXT[] NOT NULL DEFAULT '{}',
+  audience   TEXT,
   created_at TIMESTAMPTZ NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL
 );

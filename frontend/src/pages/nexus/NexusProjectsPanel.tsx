@@ -7,11 +7,11 @@ import { useEffect, useState } from "react";
 import { useAuthStore } from "../../auth/AuthStore";
 import { MARKETS } from "../../nexus-core/markets";
 import { Card, GREEN, Pill, Row, inputStyle, isFrench, tr } from "./ui";
-import { AI_CHECK_LABEL, PRO_API, delta, issueTitle, type Snapshot } from "./proData";
+import { AI_CHECK_LABEL, PRO_API, delta, issueTitle, styleLabel, type Snapshot } from "./proData";
 
 const API_BASE = import.meta.env.VITE_API_URL || "https://api.noxel360.com";
 
-type Project = { id: string; name: string; siteUrl: string; markets: string[]; notes: string | null; updatedAt: string };
+type Project = { id: string; name: string; siteUrl: string; markets: string[]; notes: string | null; writingStyles: string[]; audience: string | null; updatedAt: string };
 type Comparison = { scoreDelta: number; aiDelta: number | null; fixed: string[]; added: string[]; remaining: string[]; aiFixed: string[]; aiAdded: string[] };
 type AiCheck = { code: string; ok: boolean; detail: { fr: string; en: string } };
 type CheckResult = { snapshot: Snapshot; previous: Snapshot | null; comparison: Comparison | null; ai: { score: number; checks: AiCheck[]; disclaimer: { fr: string; en: string } } | null };
@@ -154,6 +154,13 @@ export default function NexusProjectsPanel() {
               <span style={{ opacity: 0.75, fontSize: 14 }}>{p.siteUrl}</span>
               <span style={{ opacity: 0.6, fontSize: 13 }}>{p.markets.map((c) => MARKETS.find((m) => m.code === c)?.name[lang] ?? c).join(" · ")}</span>
             </div>
+            {(p.writingStyles.length > 0 || p.audience) && (
+              <div style={{ opacity: 0.7, fontSize: 13, marginTop: 6 }}>
+                {tr("Writing: ", "Écriture : ")}
+                {p.writingStyles.map((s) => styleLabel(s, lang)).join(", ") || "—"}
+                {p.audience ? ` · ${p.audience}` : ""}
+              </div>
+            )}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
               <Pill active onClick={() => void check(p.id)}>{busy === p.id ? tr("Checking…", "Analyse…") : tr("Check now", "Analyser maintenant")}</Pill>
               <Pill onClick={() => void show(p.id)}>{open === p.id ? tr("Hide history", "Masquer l'historique") : tr("History", "Historique")}</Pill>

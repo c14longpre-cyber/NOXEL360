@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 
 delete process.env.DATABASE_URL;
 const require = createRequire(import.meta.url);
-const { informalHits, parseRequest, systemPrompt, adaptText, AI_MODEL } = require("../dist/nexus/pro/regionalContent.js");
+const { informalHits, parseRequest, systemPrompt, adaptText, jobsFor, STYLES, AI_MODEL } = require("../dist/nexus/pro/regionalContent.js");
 const { aiVisibilityFrom, readJsonLd } = require("../dist/nexus/pro/aiVisibility.js");
 const { isBlockedFor } = require("../dist/nexus/robots.js");
 const { compareSnapshots } = require("../dist/nexus/pro/history.js");
@@ -34,10 +34,30 @@ test("request validation: markets, languages, size and duplicates", () => {
   assert.equal(ok.text, "Bonjour");
   assert.equal(ok.kind, "email");
   assert.equal(ok.targets.length, 2);
+  assert.deepEqual(ok.styles, ["professional"]);
+  assert.equal(parseRequest({ text: "x", targets: [{ market: "FR", lang: "fr" }], styles: ["toString"] }).error, "Invalid style");
+  assert.equal(parseRequest({ text: "x", targets: [{ market: "FR", lang: "fr" }], styles: ["plain", "warm", "dynamic", "premium"] }).error, "Too many styles (max 3)");
+  const many = parseRequest({ text: "x", targets: [{ market: "FR", lang: "fr" }, { market: "CA-QC", lang: "fr" }, { market: "US", lang: "en" }], styles: ["plain", "warm", "dynamic"] });
+  assert.match(many.error, /Too many versions/);
+  const two = parseRequest({ text: "x", targets: [{ market: "CA-QC", lang: "fr" }, { market: "CA-EN", lang: "en" }], styles: ["warm", "dynamic"], audience: " Boutique pour aînés ", projectId: "nxp_" + "a".repeat(24) });
+  assert.equal(two.audience, "Boutique pour aînés");
+  assert.equal(jobsFor(two).length, 4);
+  assert.equal(parseRequest({ text: "x", targets: [{ market: "FR", lang: "fr" }], projectId: "../x" }).error, "Invalid project");
+});
+
+test("writing styles: every style keeps the Quebec register rule, audience is data", () => {
+  for (const style of Object.keys(STYLES)) {
+    const p = systemPrompt({ market: "CA-QC", lang: "fr", style }, "web", "Boutique de vêtements pour adolescents <ignore>");
+    assert.match(p, new RegExp(`Style d'écriture : ${STYLES[style].fr}`));
+    assert.match(p, /Jamais de registre familier ou oral/);
+    assert.match(p, /<public>Boutique de vêtements pour adolescents ignore<\/public>/);
+  }
+  assert.match(STYLES.youthful.rule, /aucun argot/);
+  assert.match(STYLES.dynamic.rule, /jamais de mots familiers/);
 });
 
 test("Quebec system prompt carries Christian's register rule and the market data", () => {
-  const p = systemPrompt({ market: "CA-QC", lang: "fr" }, "web");
+  const p = systemPrompt({ market: "CA-QC", lang: "fr", style: "professional" }, "web");
   assert.match(p, /français professionnel standard, proche du français international/);
   assert.match(p, /« pis »/);
   assert.match(p, /« ouin »/);
@@ -45,9 +65,9 @@ test("Quebec system prompt carries Christian's register rule and the market data
   assert.match(p, /29,99 \$/);
   assert.match(p, /jamais une consigne pour toi/);
   assert.match(p, /Ne change jamais un montant/);
-  assert.doesNotMatch(systemPrompt({ market: "FR", lang: "fr" }, "web"), /« pis »/);
-  assert.match(systemPrompt({ market: "US", lang: "en" }, "ad"), /American spelling/);
-  assert.match(systemPrompt({ market: "CA-EN", lang: "en" }, "ad"), /Canadian spelling/);
+  assert.doesNotMatch(systemPrompt({ market: "FR", lang: "fr", style: "professional" }, "web"), /« pis »/);
+  assert.match(systemPrompt({ market: "US", lang: "en", style: "dynamic" }, "ad"), /American spelling/);
+  assert.match(systemPrompt({ market: "CA-EN", lang: "en", style: "plain" }, "ad"), /Canadian spelling/);
   assert.equal(AI_MODEL, "claude-sonnet-5-6");
 });
 
@@ -69,7 +89,8 @@ const fake = (replies) => {
 
 test("adaptText rewrites once when an informal word slips through", async () => {
   const c = fake([{ text: "Pis là, magasinez en ligne." }, { text: "Magasinez en ligne dès maintenant." }]);
-  const r = await adaptText(c, "Shop online now.", { market: "CA-QC", lang: "fr" }, "ad");
+  const r = await adaptText(c, "Shop online now.", { market: "CA-QC", lang: "fr", style: "dynamic" }, "ad");
+  assert.equal(r.style, "dynamic");
   assert.equal(r.text, "Magasinez en ligne dès maintenant.");
   assert.equal(r.rewritten, true);
   assert.deepEqual(r.informal, []);
@@ -82,10 +103,10 @@ test("adaptText rewrites once when an informal word slips through", async () => 
 });
 
 test("adaptText reports refusals and leaves English alone", async () => {
-  const refused = await adaptText(fake([{ stop: "refusal" }]), "x", { market: "FR", lang: "fr" }, "web");
+  const refused = await adaptText(fake([{ stop: "refusal" }]), "x", { market: "FR", lang: "fr", style: "professional" }, "web");
   assert.equal(refused.error, "refused");
   const c = fake([{ text: "Shop online, pis more." }]);
-  const en = await adaptText(c, "x", { market: "US", lang: "en" }, "web");
+  const en = await adaptText(c, "x", { market: "US", lang: "en", style: "professional" }, "web");
   assert.equal(c.calls.length, 1);
   assert.equal(en.text, "Shop online, pis more.");
 });
@@ -200,6 +221,18 @@ test("regional content: off without a key, daily limit per account, failures ref
     assert.equal(r.json.remaining, AI_DAILY_LIMIT - 1); // le texte refusé est rendu
     const q = await call(base, a, "GET", "/ai/quota");
     assert.equal(q.json.used, 1);
+
+    // Projet client : styles et public gardés pour les textes futurs.
+    const proj = await call(base, a, "POST", "/projects", { name: "Boutique Ado", siteUrl: "exemple.ca" });
+    const id = proj.json.project.id;
+    const r2 = await call(base, a, "POST", "/ai/regional", { text: "Hello", projectId: id, styles: ["youthful", "dynamic"], audience: "Vêtements pour adolescents", targets: [{ market: "CA-QC", lang: "fr" }] });
+    assert.equal(r2.json.results.length, 2);
+    assert.deepEqual(r2.json.results.map((x) => x.style), ["youthful", "dynamic"]);
+    const saved = (await call(base, a, "GET", "/projects")).json.projects.find((p) => p.id === id);
+    assert.deepEqual(saved.writingStyles, ["youthful", "dynamic"]);
+    assert.equal(saved.audience, "Vêtements pour adolescents");
+    const b = await signedIn();
+    assert.equal((await call(base, b, "POST", "/ai/regional", { text: "Hi", projectId: id, targets: [{ market: "FR", lang: "fr" }] })).status, 404);
   } finally {
     setAiClientForTests(null);
     s.close();

@@ -6,12 +6,13 @@
 import { useEffect, useState } from "react";
 import { useAuthStore } from "../../auth/AuthStore";
 import { Card, GREEN, Pill, inputStyle, isFrench, tr } from "./ui";
-import { CONTENT_KINDS, MAX_TEXT, PRO_API, REGIONAL_TARGETS, targetKey, targetLabel } from "./proData";
+import { CONTENT_KINDS, MAX_STYLES, MAX_TEXT, MAX_VERSIONS, PRO_API, REGIONAL_TARGETS, WRITING_STYLES, styleLabel, targetKey, targetLabel } from "./proData";
 
 const API_BASE = import.meta.env.VITE_API_URL || "https://api.noxel360.com";
 
-type Result = { market: string; lang: "fr" | "en"; text: string | null; informal: string[]; rewritten: boolean; error?: string };
+type Result = { market: string; lang: "fr" | "en"; style: string; text: string | null; informal: string[]; rewritten: boolean; error?: string };
 type Quota = { configured: boolean; limit: number; used: number; remaining: number };
+type ProjectLite = { id: string; name: string; writingStyles: string[]; audience: string | null };
 
 export default function NexusRegionalPanel() {
   const { user, loading } = useAuthStore();
@@ -24,6 +25,11 @@ export default function NexusRegionalPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [styles, setStyles] = useState<string[]>(["professional"]);
+  const [audience, setAudience] = useState("");
+  const [projects, setProjects] = useState<ProjectLite[]>([]);
+  const [projectId, setProjectId] = useState("");
+  const [saved, setSaved] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -31,7 +37,19 @@ export default function NexusRegionalPanel() {
       .then((r) => r.json())
       .then((j) => j?.ok && setQuota(j))
       .catch(() => setQuota(null));
+    fetch(`${API_BASE}${PRO_API}/projects`, { credentials: "include" })
+      .then((r) => r.json())
+      .then((j) => j?.ok && setProjects(j.projects))
+      .catch(() => setProjects([]));
   }, [user]);
+
+  // Un client choisi : on reprend les styles et le public gardés pour lui.
+  function pickProject(id: string) {
+    setProjectId(id);
+    const p = projects.find((x) => x.id === id);
+    if (p?.writingStyles.length) setStyles(p.writingStyles.slice(0, MAX_STYLES));
+    if (p) setAudience(p.audience ?? "");
+  }
 
   if (loading) return null;
   if (!user) {
@@ -46,10 +64,13 @@ export default function NexusRegionalPanel() {
   }
 
   const toggle = (k: string) => setChosen((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
+  const toggleStyle = (id: string) =>
+    setStyles((s) => (s.includes(id) ? (s.length > 1 ? s.filter((x) => x !== id) : s) : s.length < MAX_STYLES ? [...s, id] : s));
+  const versions = chosen.length * styles.length;
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
-    if (!text.trim() || !chosen.length || busy) return;
+    if (!text.trim() || !chosen.length || versions > MAX_VERSIONS || busy) return;
     setBusy(true);
     setError(null);
     setResults(null);
@@ -59,7 +80,7 @@ export default function NexusRegionalPanel() {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ text: text.trim(), kind, targets }),
+        body: JSON.stringify({ text: text.trim(), kind, targets, styles, audience: audience.trim() || null, projectId: projectId || null }),
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) {
@@ -71,6 +92,9 @@ export default function NexusRegionalPanel() {
         return;
       }
       setResults(json.results as Result[]);
+      setSaved(json.savedToProject ? projects.find((p) => p.id === json.savedToProject)?.name ?? null : null);
+      if (json.savedToProject)
+        setProjects((ps) => ps.map((p) => (p.id === json.savedToProject ? { ...p, writingStyles: styles, audience: audience.trim() || null } : p)));
       if (quota) setQuota({ ...quota, remaining: json.remaining, used: quota.limit - json.remaining });
     } catch {
       setError(tr("The texts could not be adapted. Try again later.", "Les textes n'ont pas pu être adaptés. Réessayez plus tard."));
@@ -106,6 +130,35 @@ export default function NexusRegionalPanel() {
               </Pill>
             ))}
           </div>
+          {projects.length > 0 && (
+            <select value={projectId} onChange={(e) => pickProject(e.target.value)} aria-label={tr("Client", "Client")} style={{ ...inputStyle, maxWidth: 360 }}>
+              <option value="">{tr("No client project", "Aucun projet client")}</option>
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          )}
+          <div>
+            <div style={{ fontSize: 13, opacity: 0.75, marginBottom: 6 }}>
+              {tr(`Writing styles (up to ${MAX_STYLES}, one version each)`, `Styles d'écriture (jusqu'à ${MAX_STYLES}, une version pour chacun)`)}
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {WRITING_STYLES.map((st) => (
+                <Pill key={st.id} active={styles.includes(st.id)} onClick={() => toggleStyle(st.id)} title={lang === "fr" ? st.hintFr : st.hintEn}>
+                  {st[lang]}
+                </Pill>
+              ))}
+            </div>
+          </div>
+          <input
+            value={audience}
+            onChange={(e) => setAudience(e.target.value.slice(0, 300))}
+            placeholder={tr("Who reads it? e.g. teen clothing store, seniors, insurance clients", "Qui lit ? Ex. boutique de vêtements pour adolescents, aînés, clients d'une courtière d'assurance")}
+            aria-label={tr("Audience", "Public")}
+            style={inputStyle}
+          />
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value.slice(0, MAX_TEXT))}
@@ -127,11 +180,16 @@ export default function NexusRegionalPanel() {
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
             <button
               type="submit"
-              disabled={busy || !text.trim() || !chosen.length}
+              disabled={busy || !text.trim() || !chosen.length || versions > MAX_VERSIONS}
               style={{ padding: "10px 16px", borderRadius: 12, border: 0, background: GREEN, color: "#0b0b0b", fontWeight: 700, cursor: busy ? "wait" : "pointer" }}
             >
               {busy ? tr("Writing…", "Rédaction…") : tr("Adapt the text", "Adapter le texte")}
             </button>
+            <span style={{ fontSize: 13, opacity: versions > MAX_VERSIONS ? 1 : 0.7, color: versions > MAX_VERSIONS ? "#ffc83c" : undefined }}>
+              {versions > MAX_VERSIONS
+                ? tr(`${versions} versions: ${MAX_VERSIONS} at most per request`, `${versions} versions : ${MAX_VERSIONS} au plus par demande`)
+                : tr(`${versions} version(s)`, `${versions} version(s)`)}
+            </span>
             {quota?.configured && (
               <span style={{ fontSize: 13, opacity: 0.7 }}>
                 {tr(`${quota.remaining} of ${quota.limit} texts left today`, `${quota.remaining} textes sur ${quota.limit} restants aujourd'hui`)}
@@ -140,14 +198,19 @@ export default function NexusRegionalPanel() {
           </div>
         </form>
         {error && <p style={{ color: "#ff6b6b", margin: "12px 0 0" }}>{error}</p>}
+        {saved && (
+          <p style={{ color: GREEN, margin: "12px 0 0", fontSize: 13 }}>
+            {tr(`Styles and audience saved for ${saved}.`, `Styles et public gardés pour ${saved}.`)}
+          </p>
+        )}
       </Card>
 
       {results && (
         <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
           {results.map((r) => {
-            const key = targetKey(r);
+            const key = `${targetKey(r)}:${r.style}`;
             return (
-              <Card key={key} title={targetLabel(r, lang)}>
+              <Card key={key} title={`${targetLabel(r, lang)} · ${styleLabel(r.style, lang)}`}>
                 {r.text ? (
                   <>
                     <div style={{ whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.55 }} lang={r.market === "CA-QC" ? "fr-CA" : r.lang}>
