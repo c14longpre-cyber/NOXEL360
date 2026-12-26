@@ -23,9 +23,9 @@ const A = 'style="color:#3ddc84;"';
 export const ROUTE_PAGES = [
   {
     route: "dashboard",
-    title: "NOXEL360 Dashboard — NOXEL SEO, FORGE, NEXUS & SPECTRA",
+    title: "NOXEL360 Dashboard — NOXEL SEO, FORGE, SPECTRA & MARKETING",
     description:
-      "The NOXEL360 dashboard links the four NOXEL modules: NOXEL SEO audits, NOXEL FORGE backlinks, NOXEL NEXUS languages and NOXEL SPECTRA image tools.",
+      "The NOXEL360 dashboard links the NOXEL modules: NOXEL SEO audits, NOXEL FORGE backlinks, NOXEL SPECTRA image tools and the NOXEL MARKETING 30-day plan.",
     crumb: "Dashboard",
     body: `
         <h1 style="font-size:34px;font-weight:900;line-height:1.2;margin-bottom:20px;">NOXEL360 dashboard: the modular suite to build, audit and evolve your products</h1>
