@@ -11,6 +11,59 @@
  *
  * Fichier pur (aucun import) : copié tel quel dans backend/src/nexus/core/.
  */
+export const CONFIDENCE_OF = { statutory: "official", observance: "rule", commercial: "commercial" };
+export const HOLIDAY_SOURCES = {
+    "CA-QC": {
+        url: "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries/liste-jours-feries",
+        name: { fr: "CNESST — Jours fériés au Québec", en: "CNESST — Statutory holidays in Quebec" },
+        verified: "2026-12-26",
+    },
+    "CA-ON": {
+        url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
+        name: { fr: "Gouvernement de l'Ontario — Jours fériés (LNE)", en: "Government of Ontario — Public holidays (ESA)" },
+        verified: "2026-12-26",
+    },
+    "CA-NB": {
+        url: "https://www.gnb.ca/en/topic/your-gov/work/policies-guidelines/statutory-public-holidays.html",
+        name: { fr: "Gouvernement du Nouveau-Brunswick — Jours fériés", en: "Government of New Brunswick — Statutory and public holidays" },
+        verified: "2026-12-26",
+    },
+    "CA-BC": {
+        url: "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays",
+        name: { fr: "Gouvernement de la C.-B. — Jours fériés", en: "Government of B.C. — Statutory holidays" },
+        verified: "2026-12-26",
+    },
+    "CA-AB": {
+        url: "https://www.alberta.ca/alberta-general-holidays",
+        name: { fr: "Gouvernement de l'Alberta — Jours fériés", en: "Government of Alberta — General holidays" },
+        verified: "2026-12-26",
+    },
+    CA: {
+        url: "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html",
+        name: { fr: "Canada.ca — Jours fériés (Code canadien du travail)", en: "Canada.ca — General holidays (Canada Labour Code)" },
+        verified: "2026-12-26",
+    },
+    FR: {
+        url: "https://www.service-public.gouv.fr/entreprendre/vosdroits/F2405",
+        name: { fr: "Service-Public.fr — Jours fériés et ponts dans le secteur privé", en: "Service-Public.fr — Public holidays in the private sector" },
+        verified: "2026-12-26",
+    },
+    BE: {
+        url: "https://emploi.belgique.be/fr/themes/jours-feries-et-conges/jours-feries",
+        name: { fr: "SPF Emploi — Jours fériés", en: "FPS Employment — Public holidays" },
+        verified: "2026-12-26",
+    },
+    US: {
+        url: "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/federal-holidays",
+        name: { fr: "OPM — Jours fériés fédéraux", en: "OPM — Federal holidays" },
+        verified: "2026-12-26",
+    },
+};
+/** Ce que veulent dire les 3 types de dates, et la limite de l'outil. */
+export const HOLIDAY_NOTICE = {
+    fr: "Férié = prévu par la loi de la région (source officielle ci-dessous). Soulignée ou observé = journée marquée ou reportée, pas toujours chômée : à vérifier avec l'employeur. Commerciale = date de vente, sans obligation. Une convention collective ou un contrat peut ajouter des congés.",
+    en: "Public holiday = set by the region's law (official source below). Observed = a day marked or moved, not always a day off: check with the employer. Sales date = a marketing date, with no obligation. A collective agreement or contract can add days off.",
+};
 export const HOLIDAY_REGIONS = [
     { code: "CA-QC", name: { fr: "Québec", en: "Quebec" } },
     { code: "CA-ON", name: { fr: "Ontario", en: "Ontario" } },
@@ -115,7 +168,13 @@ const RULES = {
         (y) => O(easter(y, 1), "Lundi de Pâques (si choisi)", "Easter Monday (if chosen)"),
         (y) => S(mondayBeforeMay25(y), "Journée nationale des patriotes", "National Patriots' Day"),
         (y) => S(iso(y, 6, 24), "Fête nationale du Québec (Saint-Jean-Baptiste)", "Quebec's National Holiday (Saint-Jean-Baptiste)"),
-        caCanadaDay,
+        // Au Québec, la fête du Canada est reportée au 2 juillet quand le 1er tombe un dimanche (CNESST).
+        (y) => new Date(Date.UTC(y, 6, 1)).getUTCDay() === 0
+            ? S(iso(y, 7, 2), "Fête du Canada (reportée au 2 juillet)", "Canada Day (moved to July 2)", {
+                fr: "Le 1er juillet tombe un dimanche : le congé est le 2 juillet au Québec.",
+                en: "July 1 falls on a Sunday: the holiday is July 2 in Quebec.",
+            })
+            : caCanadaDay(y),
         (y) => C(iso(y, 7, 1), "Jour du déménagement", "Moving Day"),
         caLabour, caThanksgiving, caChristmas,
         (y) => O(iso(y, 12, 26), "Lendemain de Noël (pas férié au Québec)", "Boxing Day (not a holiday in Quebec)"),
@@ -201,6 +260,21 @@ const RULES = {
         naCommercial,
     ],
 };
+/** Jour observé aux États-Unis : un férié du samedi est pris le vendredi, celui du dimanche le lundi. */
+function usObserved(h) {
+    if (h.kind !== "statutory")
+        return null;
+    const [y, m, d] = h.date.split("-").map(Number);
+    const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    if (wd !== 6 && wd !== 0)
+        return null;
+    return {
+        date: addDays(y, m, d, wd === 6 ? -1 : 1),
+        kind: "observance",
+        name: { fr: `${h.name.fr} (jour observé)`, en: `${h.name.en} (observed)` },
+        note: { fr: "Le férié tombe un week-end : congé pris ce jour-là par le gouvernement fédéral.", en: "The holiday falls on a weekend: the federal government takes this day off." },
+    };
+}
 /** Toutes les dates d'une région pour une année, triées. */
 export function holidaysFor(region, year) {
     const defs = RULES[region] ?? RULES[region.split("-")[0]] ?? [];
@@ -214,6 +288,12 @@ export function holidaysFor(region, year) {
         else
             out.push(r);
     }
+    if (region === "US")
+        for (const h of [...out]) {
+            const o = usObserved(h);
+            if (o && o.date.startsWith(String(year)))
+                out.push(o);
+        }
     return out.sort((a, b) => a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind));
 }
 /** Fichier iCalendar (.ics) à importer dans Google Agenda, Outlook ou Apple. */

@@ -167,6 +167,128 @@ export const MARKETS: MarketProfile[] = [
   },
 ];
 
+/**
+ * Mode conformité avec sources (idée 14 de la v3). Pour chaque marché : ce que NEXUS vérifie
+ * techniquement, ce qu'une personne doit vérifier, la source officielle, la date où NOXEL l'a
+ * consultée et le niveau de risque. Vérification technique, jamais un conseil juridique.
+ */
+export type ComplianceItem = {
+  topic: T2;
+  technical: T2;
+  human: T2;
+  source: { url: string; name: string };
+  checked: string;
+  risk: "high" | "medium" | "low";
+};
+
+const CHECKED = "2026-12-26";
+const CASL: ComplianceItem = {
+  topic: { fr: "LCAP (loi canadienne anti-pourriel)", en: "CASL (Canada's anti-spam law)" },
+  technical: { fr: "NEXUS ne lit pas vos courriels : rien de vérifié automatiquement.", en: "NEXUS does not read your emails: nothing checked automatically." },
+  human: {
+    fr: "Consentement avant tout courriel commercial, nom de l'entreprise et lien de désabonnement dans chaque envoi.",
+    en: "Consent before any commercial email, business name and unsubscribe link in every message.",
+  },
+  source: { url: "https://crtc.gc.ca/eng/com500/faq500.htm", name: "CRTC" },
+  checked: CHECKED,
+  risk: "medium",
+};
+
+export const MARKET_COMPLIANCE: Record<string, ComplianceItem[]> = {
+  "CA-QC": [
+    {
+      topic: { fr: "Charte de la langue française (Loi 96)", en: "Charter of the French language (Bill 96)" },
+      technical: {
+        fr: "NEXUS vérifie qu'une version française existe, qu'elle est bien déclarée (lang, hreflang) et repère le texte resté en anglais.",
+        en: "NEXUS checks that a French version exists, is declared (lang, hreflang) and spots text left in English.",
+      },
+      human: {
+        fr: "Vérifier l'égalité de présence du français partout : emballages, affichage, contrats, marques de commerce, service à la clientèle.",
+        en: "Check French is at least as present everywhere: packaging, signage, contracts, trademarks, customer service.",
+      },
+      source: { url: "https://www.quebec.ca/culture/langue-francaise/exercer-droits-langue-francaise/obligations", name: "Québec.ca" },
+      checked: CHECKED,
+      risk: "high",
+    },
+    {
+      topic: { fr: "Loi 25 (renseignements personnels)", en: "Law 25 (personal information)" },
+      technical: {
+        fr: "NEXUS ne vérifie pas les témoins ; l'outil Conformité de NOXEL SEO vérifie la bannière et la politique de confidentialité.",
+        en: "NEXUS does not check cookies; NOXEL SEO's Compliance tool checks the banner and the privacy policy.",
+      },
+      human: {
+        fr: "Responsable de la protection des renseignements nommé, registre des incidents, politique en français, consentement avant les témoins non essentiels.",
+        en: "A named person in charge of personal information, an incident register, a policy in French, consent before non-essential cookies.",
+      },
+      source: { url: "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/sujets-et-domaines-dinteret/principaux-changements-loi-25", name: "Commission d'accès à l'information" },
+      checked: CHECKED,
+      risk: "high",
+    },
+    CASL,
+  ],
+  "CA-EN": [
+    CASL,
+    {
+      topic: { fr: "LAPHO (accessibilité en Ontario)", en: "AODA (accessibility in Ontario)" },
+      technical: {
+        fr: "NEXUS vérifie la langue déclarée, le sens de lecture et le sélecteur de langue ; NOXEL ADAPT et NOXEL SEO vérifient le contraste et WCAG.",
+        en: "NEXUS checks the declared language, reading direction and language switcher; NOXEL ADAPT and NOXEL SEO check contrast and WCAG.",
+      },
+      human: { fr: "S'applique aux organisations de 50 employés et plus : rapport de conformité et site WCAG 2.0 AA.", en: "Applies to organizations with 50+ employees: compliance report and a WCAG 2.0 AA website." },
+      source: { url: "https://www.ontario.ca/page/how-make-websites-accessible", name: "Ontario.ca" },
+      checked: CHECKED,
+      risk: "medium",
+    },
+  ],
+  "CA-NB": [CASL],
+  FR: [
+    {
+      topic: { fr: "Témoins et traceurs (RGPD, CNIL)", en: "Cookies and trackers (GDPR, CNIL)" },
+      technical: { fr: "NEXUS ne vérifie pas les témoins ; NOXEL SEO (Conformité, région Europe) les vérifie.", en: "NEXUS does not check cookies; NOXEL SEO (Compliance, Europe region) does." },
+      human: { fr: "Refuser doit être aussi simple qu'accepter ; aucun traceur non essentiel avant le choix.", en: "Refusing must be as easy as accepting; no non-essential tracker before the choice." },
+      source: { url: "https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies", name: "CNIL" },
+      checked: CHECKED,
+      risk: "high",
+    },
+    {
+      topic: { fr: "Loi Toubon (emploi du français)", en: "Toubon Law (use of French)" },
+      technical: { fr: "NEXUS repère le texte resté en anglais sur les pages françaises.", en: "NEXUS spots text left in English on French pages." },
+      human: { fr: "Publicité, modes d'emploi, garanties et factures en français.", en: "Advertising, instructions, warranties and invoices in French." },
+      source: { url: "https://www.culture.gouv.fr/thematiques/langue-francaise-et-langues-de-france/agir-pour-les-langues/garantir-l-emploi-du-francais", name: "Ministère de la Culture" },
+      checked: CHECKED,
+      risk: "medium",
+    },
+  ],
+  BE: [
+    {
+      topic: { fr: "Témoins et traceurs (RGPD, APD)", en: "Cookies and trackers (GDPR, DPA)" },
+      technical: { fr: "NEXUS ne vérifie pas les témoins ; NOXEL SEO (Conformité, région Europe) les vérifie.", en: "NEXUS does not check cookies; NOXEL SEO (Compliance, Europe region) does." },
+      human: { fr: "Consentement libre et éclairé avant les témoins non essentiels, y compris de mesure d'audience.", en: "Free, informed consent before non-essential cookies, audience measurement included." },
+      source: { url: "https://www.autoriteprotectiondonnees.be/professionnel/themes/internet/cookies", name: "Autorité de protection des données" },
+      checked: CHECKED,
+      risk: "high",
+    },
+  ],
+  US: [
+    {
+      topic: { fr: "CAN-SPAM (courriels commerciaux)", en: "CAN-SPAM (commercial email)" },
+      technical: { fr: "NEXUS ne lit pas vos courriels : rien de vérifié automatiquement.", en: "NEXUS does not read your emails: nothing checked automatically." },
+      human: { fr: "Lien de désabonnement et adresse postale dans chaque courriel ; objet honnête.", en: "Unsubscribe link and postal address in every email; an honest subject line." },
+      source: { url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", name: "FTC" },
+      checked: CHECKED,
+      risk: "medium",
+    },
+    {
+      topic: { fr: "CCPA (Californie)", en: "CCPA (California)" },
+      technical: { fr: "NOXEL SEO (Conformité, région États-Unis) cherche le lien « Do Not Sell or Share » et Global Privacy Control.", en: "NOXEL SEO (Compliance, United States region) looks for the « Do Not Sell or Share » link and Global Privacy Control." },
+      human: { fr: "S'applique selon le chiffre d'affaires et le nombre de Californiens servis : à vérifier.", en: "Applies depending on revenue and how many Californians you serve: to be checked." },
+      source: { url: "https://oag.ca.gov/privacy/ccpa", name: "California Attorney General" },
+      checked: CHECKED,
+      risk: "medium",
+    },
+  ],
+};
+
 export function marketByCode(code: string): MarketProfile | undefined {
   return MARKETS.find((m) => m.code === code);
 }
@@ -191,6 +313,14 @@ export function exportMarketProfile(codes: string[], lang: "fr" | "en") {
         vocabulary: m.vocabulary.map(pick),
         formats: m.formats,
         legal: m.legal.map(pick),
+        compliance: (MARKET_COMPLIANCE[m.code] ?? []).map((c) => ({
+          topic: pick(c.topic),
+          technical: pick(c.technical),
+          human: pick(c.human),
+          source: c.source,
+          checked: c.checked,
+          risk: c.risk,
+        })),
       })),
   };
 }

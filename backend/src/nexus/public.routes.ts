@@ -17,7 +17,7 @@ import path from "path";
 import { Router, type Request, type Response } from "express";
 import { rateLimit } from "express-rate-limit";
 import { resolveLanguage, SUBDIVISION_LANGUAGES } from "./core/resolve";
-import { HOLIDAY_REGIONS, holidaysFor, holidaysToIcs } from "./core/holidays";
+import { CONFIDENCE_OF, HOLIDAY_NOTICE, HOLIDAY_REGIONS, HOLIDAY_SOURCES, holidaysFor, holidaysToIcs } from "./core/holidays";
 import { MARKETS, exportMarketProfile } from "./core/markets";
 
 export const nexusPublicRouter = Router();
@@ -77,6 +77,18 @@ const iso2 = (v: unknown) => {
 
 const langOf = (v: unknown): "fr" | "en" => (String(v ?? "").toLowerCase().startsWith("fr") ? "fr" : "en");
 
+/** Version et liste des routes : lue par la page de statut https://noxel360.com/nexus/api/ */
+export const NEXUS_API_VERSION = "1.1.0";
+nexusPublicRouter.get("/", (_req: Request, res: Response) => {
+  res.json({
+    ok: true,
+    service: "NOXEL NEXUS",
+    version: NEXUS_API_VERSION,
+    docs: "https://noxel360.com/nexus/api/",
+    endpoints: ["/resolve", "/countries/:iso2", "/holidays", "/holidays.ics", "/markets"],
+  });
+});
+
 nexusPublicRouter.get("/resolve", (req: Request, res: Response) => {
   const country = iso2(req.query.country);
   const subRaw = String(req.query.subdivision ?? "").trim().toUpperCase();
@@ -106,7 +118,14 @@ function holidayParams(req: Request) {
 nexusPublicRouter.get("/holidays", (req: Request, res: Response) => {
   const p = holidayParams(req);
   if ("error" in p) return res.status(400).json({ ok: false, ...p });
-  return res.json({ ok: true, region: p.region, year: p.year, holidays: holidaysFor(p.region, p.year) });
+  return res.json({
+    ok: true,
+    region: p.region,
+    year: p.year,
+    holidays: holidaysFor(p.region, p.year).map((h) => ({ ...h, confidence: CONFIDENCE_OF[h.kind] })),
+    source: HOLIDAY_SOURCES[p.region] ?? null,
+    notice: HOLIDAY_NOTICE,
+  });
 });
 
 nexusPublicRouter.get("/holidays.ics", (req: Request, res: Response) => {

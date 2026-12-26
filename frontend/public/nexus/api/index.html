@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>NOXEL NEXUS — API et statut</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #1a1a1a; color: #f5f5f5; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 32px 0 10px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  a { color: #3ddc84; }
+  .muted { color: rgba(245,245,245,.62); }
+  pre { background: #0b0b0b; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; }
+  .status { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px; }
+  .ok { color: #3ddc84; font-weight: 700; } .ko { color: #ff6b6b; font-weight: 700; } .wait { color: #ffc83c; font-weight: 700; }
+  .langs { float: right; font-size: 13px; }
+  [data-lang="en"] { display: none; }
+  body.en [data-lang="fr"] { display: none; }
+  body.en [data-lang="en"] { display: revert; }
+</style>
+</head>
+<body>
+<main>
+  <div class="langs"><a href="?lang=fr">Français</a> · <a href="?lang=en" hreflang="en" lang="en">English</a></div>
+  <p class="muted">NOXEL NEXUS · <span data-lang="fr">couche de contexte international de NOXEL360</span><span data-lang="en">the international context layer of NOXEL360</span></p>
+  <h1><span data-lang="fr">API et statut</span><span data-lang="en">API and status</span></h1>
+
+  <h2><span data-lang="fr">Statut en direct</span><span data-lang="en">Live status</span></h2>
+  <div class="status" id="status">
+    <div class="card"><div>API NOXEL360</div><div id="s-health" class="wait">…</div></div>
+    <div class="card"><div>NEXUS v1</div><div id="s-nexus" class="wait">…</div></div>
+    <div class="card"><div data-lang="fr">Fêtes et marchés</div><div data-lang="en">Holidays and markets</div><div id="s-holidays" class="wait">…</div></div>
+  </div>
+
+  <h2 data-lang="fr">Version et limites</h2>
+  <h2 data-lang="en">Version and limits</h2>
+  <table>
+    <tr><th>Version</th><td><code id="version">v1</code> · <code>https://api.noxel360.com/api/nexus/v1</code></td></tr>
+    <tr><th data-lang="fr">Accès</th><th data-lang="en">Access</th><td><span data-lang="fr">Lecture seule, sans compte, sans témoin. Le navigateur peut l'appeler depuis les sites NOXEL ; un serveur peut l'appeler de partout.</span><span data-lang="en">Read-only, no account, no cookie. Browsers can call it from NOXEL sites; servers can call it from anywhere.</span></td></tr>
+    <tr><th data-lang="fr">Limite</th><th data-lang="en">Limit</th><td><span data-lang="fr">120 requêtes par minute et par adresse IP. Diagnostic international : 10 analyses par 15 minutes.</span><span data-lang="en">120 requests per minute per IP address. International check: 10 checks per 15 minutes.</span></td></tr>
+  </table>
+
+  <h2 data-lang="fr">Routes</h2>
+  <h2 data-lang="en">Endpoints</h2>
+  <table>
+    <tr><th>GET</th><th data-lang="fr">Ce qu'elle donne</th><th data-lang="en">What it returns</th></tr>
+    <tr><td><code>/</code></td><td><span data-lang="fr">Version et liste des routes.</span><span data-lang="en">Version and list of endpoints.</span></td></tr>
+    <tr><td><code>/resolve?country=CA&amp;subdivision=CA-QC&amp;languages=en-US,fr</code></td><td><span data-lang="fr">La langue à proposer à un visiteur (Québec : le français d'abord).</span><span data-lang="en">The language to offer a visitor (Quebec: French first).</span></td></tr>
+    <tr><td><code>/countries/CA</code></td><td><span data-lang="fr">Langues officielles d'un pays.</span><span data-lang="en">Official languages of a country.</span></td></tr>
+    <tr><td><code>/holidays?region=CA-QC&amp;year=2027</code></td><td><span data-lang="fr">Fêtes, journées soulignées et dates commerciales, avec le niveau de confiance et la source officielle.</span><span data-lang="en">Holidays, observed days and sales dates, with confidence level and official source.</span></td></tr>
+    <tr><td><code>/holidays.ics?region=CA-QC&amp;year=2027&amp;lang=fr</code></td><td><span data-lang="fr">Les mêmes dates pour un agenda.</span><span data-lang="en">The same dates for a calendar.</span></td></tr>
+    <tr><td><code>/markets?codes=CA-QC,FR&amp;lang=fr</code></td><td><span data-lang="fr">Profils de marché : langues, ton, mots, formats, règles et conformité avec sources.</span><span data-lang="en">Market profiles: languages, tone, words, formats, rules and sourced compliance.</span></td></tr>
+  </table>
+  <p class="muted"><span data-lang="fr">Régions des fêtes : CA-QC, CA-ON, CA-NB, CA-BC, CA-AB, CA, FR, BE, US. Marchés : CA-QC, CA-EN, CA-NB, FR, BE, US.</span><span data-lang="en">Holiday regions: CA-QC, CA-ON, CA-NB, CA-BC, CA-AB, CA, FR, BE, US. Markets: CA-QC, CA-EN, CA-NB, FR, BE, US.</span></p>
+
+  <h2 data-lang="fr">Exemples</h2>
+  <h2 data-lang="en">Examples</h2>
+  <h3>JavaScript</h3>
+<pre><code>const r = await fetch("https://api.noxel360.com/api/nexus/v1/holidays?region=CA-QC&amp;year=2027");
+const { holidays, source } = await r.json();
+console.log(holidays.filter((h) =&gt; h.kind === "statutory"), source.url);</code></pre>
+  <h3>React</h3>
+<pre><code>function useNexusLanguage(country, subdivision) {
+  const [lang, setLang] = useState(null);
+  useEffect(() =&gt; {
+    const q = new URLSearchParams({ country, subdivision, languages: navigator.languages.join(",") });
+    fetch(`https://api.noxel360.com/api/nexus/v1/resolve?${q}`)
+      .then((r) =&gt; r.json())
+      .then((j) =&gt; setLang(j.language));
+  }, [country, subdivision]);
+  return lang;
+}</code></pre>
+  <h3>Node</h3>
+<pre><code>const res = await fetch("https://api.noxel360.com/api/nexus/v1/markets?codes=CA-QC&amp;lang=fr", { signal: AbortSignal.timeout(4000) });
+if (!res.ok) throw new Error(`NEXUS ${res.status}`);
+const { markets } = await res.json();
+// markets[0].languages, .tone, .vocabulary, .formats, .legal, .compliance</code></pre>
+  <h3 data-lang="fr">Suggestion de langue sur votre site</h3>
+  <h3 data-lang="en">Language suggestion on your site</h3>
+<pre><code>&lt;script src="https://noxel360.com/nexus/v1/lang.js" defer
+  data-default-lang="fr" data-languages="fr,en" data-position="bottom-right"&gt;&lt;/script&gt;</code></pre>
+
+  <h2 data-lang="fr">Codes d'erreur</h2>
+  <h2 data-lang="en">Error codes</h2>
+  <table>
+    <tr><td><code>400</code></td><td><span data-lang="fr">Paramètre invalide (région inconnue, année hors 1990 à 2100, adresse refusée). La réponse liste les régions possibles.</span><span data-lang="en">Invalid parameter (unknown region, year outside 1990 to 2100, refused address). The answer lists valid regions.</span></td></tr>
+    <tr><td><code>404</code></td><td><span data-lang="fr">Pays inconnu.</span><span data-lang="en">Unknown country.</span></td></tr>
+    <tr><td><code>429</code></td><td><span data-lang="fr">Trop de requêtes : attendre une minute (15 minutes pour le diagnostic).</span><span data-lang="en">Too many requests: wait a minute (15 minutes for the check).</span></td></tr>
+    <tr><td><code>5xx</code></td><td><span data-lang="fr">Panne : réessayer plus tard ; le statut ci-dessus le montre.</span><span data-lang="en">Outage: try again later; the status above shows it.</span></td></tr>
+  </table>
+  <p class="muted"><span data-lang="fr">Toutes les réponses JSON ont la forme <code>{ ok: true, … }</code> ou <code>{ ok: false, error }</code>.</span><span data-lang="en">Every JSON answer looks like <code>{ ok: true, … }</code> or <code>{ ok: false, error }</code>.</span></p>
+
+  <h2 data-lang="fr">Politique de dépréciation</h2>
+  <h2 data-lang="en">Deprecation policy</h2>
+  <p><span data-lang="fr">Dans une version (v1), NEXUS ajoute des champs mais n'en retire ni n'en renomme aucun. Un changement qui casserait une intégration passe par une nouvelle version (v2), annoncée sur cette page ; la version précédente reste en service au moins 12 mois après l'annonce.</span><span data-lang="en">Within a version (v1), NEXUS adds fields but never removes or renames any. A breaking change goes into a new version (v2), announced on this page; the previous version keeps running for at least 12 months after the announcement.</span></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var en = /[?&]lang=en\b/.test(location.search);
+  if (en) { document.body.classList.add("en"); document.documentElement.lang = "en"; }
+  var API = "https://api.noxel360.com";
+  function show(id, ok, text) {
+    var el = document.getElementById(id);
+    el.className = ok ? "ok" : "ko";
+    el.textContent = text;
+  }
+  function check(id, url, read) {
+    var t0 = Date.now();
+    fetch(url, { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
+      .then(function (x) {
+        var ms = Date.now() - t0;
+        if (x.r.ok && x.j && x.j.ok) show(id, true, (en ? "Up" : "En service") + " · " + ms + " ms" + (read ? read(x.j) : ""));
+        else show(id, false, (en ? "Problem" : "Problème") + " · " + x.r.status);
+      })
+      .catch(function () { show(id, false, en ? "Unreachable" : "Injoignable"); });
+  }
+  check("s-health", API + "/api/health");
+  check("s-nexus", API + "/api/nexus/v1/", function (j) {
+    if (j.version) document.getElementById("version").textContent = "v" + j.version;
+    return j.version ? " · v" + j.version : "";
+  });
+  check("s-holidays", API + "/api/nexus/v1/holidays?region=CA-QC&year=" + new Date().getFullYear(), function (j) {
+    return " · " + (j.holidays ? j.holidays.length : 0) + (en ? " dates" : " dates");
+  });
+})();
+</script>
+</body>
+</html>
