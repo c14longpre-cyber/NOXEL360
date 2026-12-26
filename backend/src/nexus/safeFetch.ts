@@ -94,11 +94,22 @@ export function checkUrl(raw: string): URL {
 }
 
 export type FetchedPage = {
+  /** Adresse finale, après les redirections. */
   url: string;
   status: number;
   contentType: string;
   body: string;
+  /** En-têtes de la réponse finale (noms en minuscules). */
+  headers: http.IncomingHttpHeaders;
+  /** Redirections suivies, dans l'ordre : adresse demandée et code reçu. */
+  redirects: { url: string; status: number }[];
 };
+
+export class RedirectLoop extends FetchRefused {
+  constructor(public chain: { url: string; status: number }[]) {
+    super("Redirect loop");
+  }
+}
 
 function requestOnce(url: URL): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }> {
   return new Promise((resolve, reject) => {
@@ -152,10 +163,15 @@ function requestOnce(url: URL): Promise<{ status: number; headers: http.Incoming
 /** Lit une page publique en suivant au plus 5 redirections, chacune revérifiée. */
 export async function safeFetch(raw: string): Promise<FetchedPage> {
   let url = checkUrl(raw);
+  const redirects: { url: string; status: number }[] = [];
+  const seen = new Set<string>();
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    seen.add(url.toString());
     const res = await requestOnce(url);
     if (res.status >= 300 && res.status < 400 && res.headers.location) {
+      redirects.push({ url: url.toString(), status: res.status });
       url = checkUrl(new URL(String(res.headers.location), url).toString());
+      if (seen.has(url.toString())) throw new RedirectLoop([...redirects, { url: url.toString(), status: 0 }]);
       continue;
     }
     return {
@@ -163,7 +179,9 @@ export async function safeFetch(raw: string): Promise<FetchedPage> {
       status: res.status,
       contentType: String(res.headers["content-type"] || ""),
       body: res.body,
+      headers: res.headers,
+      redirects,
     };
   }
-  throw new FetchRefused("Too many redirects");
+  throw new RedirectLoop(redirects);
 }
