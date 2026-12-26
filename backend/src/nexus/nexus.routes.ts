@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from "express";
 import { rateLimit } from "express-rate-limit";
 import { runBilingualCheck } from "./bilingualCheck";
 import { FetchRefused } from "./safeFetch";
-import { MAX_AD_TEXT, runTrustCheck } from "./trust";
+import { MAX_AD_TEXT, cleanAdRegions, runTrustCheck } from "./trust";
 
 export const nexusRouter = Router();
 
@@ -44,7 +44,7 @@ nexusRouter.post("/bilingual-check", checkLimiter, async (req: Request, res: Res
 });
 
 /**
- * POST /api/nexus/trust-check { url, adText? } — normes commerciales et confiance (v3).
+ * POST /api/nexus/trust-check { url, adText?, adRegions? } — normes commerciales et confiance (v3).
  * Lit l'accueil et au plus 5 pages utiles, fait 15 vérifications. Rien n'est gardé.
  */
 nexusRouter.post("/trust-check", checkLimiter, async (req: Request, res: Response) => {
@@ -54,7 +54,7 @@ nexusRouter.post("/trust-check", checkLimiter, async (req: Request, res: Respons
     return res.status(400).json({ ok: false, error: "Missing or invalid url" });
   }
   try {
-    const report = await runTrustCheck(url, adText);
+    const report = await runTrustCheck(url, adText, cleanAdRegions(req.body?.adRegions));
     return res.status(200).json({ ok: true, report });
   } catch (error) {
     if (error instanceof FetchRefused) {

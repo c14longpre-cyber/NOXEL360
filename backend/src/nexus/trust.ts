@@ -9,6 +9,8 @@
  */
 import { decodeEntities } from "./htmlScan";
 import { FetchRefused, safeFetch } from "./safeFetch";
+import { checkAd, type AdFinding } from "./core/adCheck";
+import { adRegion } from "./core/adRules";
 
 type T2 = { fr: string; en: string };
 
@@ -35,6 +37,8 @@ export type TrustInput = {
   pages: TrustPage[];
   /** Texte de la publicité qui mène à l'accueil (facultatif). */
   adText?: string;
+  /** Régions publicitaires (adRules) où vérifier le texte de l'accueil (facultatif). */
+  adRegions?: string[];
 };
 
 export type TrustReport = {
@@ -44,6 +48,8 @@ export type TrustReport = {
   checks: TrustCheck[];
   pagesRead: string[];
   disclaimer: T2;
+  /** Normes publicitaires appliquées au texte de l'accueil, si des régions sont données. */
+  adFindings?: AdFinding[];
 };
 
 export const TRUST_DISCLAIMER: T2 = {
@@ -472,6 +478,7 @@ export function trustFrom(input: TrustInput): TrustReport {
     checks,
     pagesRead: pages.map((p) => p.url),
     disclaimer: TRUST_DISCLAIMER,
+    ...(input.adRegions?.length ? { adFindings: checkAd(home.text.slice(0, 4000), input.adRegions) } : {}),
   };
 }
 
@@ -504,7 +511,13 @@ export function pickPages(home: string, links: Anchor[]): string[] {
   return pick;
 }
 
-export async function runTrustCheck(url: string, adText?: string): Promise<TrustReport> {
+/** Régions publicitaires valides seulement, 6 au plus. */
+export function cleanAdRegions(raw: unknown): string[] {
+  const list = Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",") : [];
+  return [...new Set(list.map((r) => String(r).trim()).filter((r) => !!adRegion(r)))].slice(0, 6);
+}
+
+export async function runTrustCheck(url: string, adText?: string, adRegions: string[] = []): Promise<TrustReport> {
   const first = await safeFetch(url);
   if (first.status >= 400 || !/html/i.test(first.contentType)) throw new FetchRefused("The page could not be read");
   const homeUrl = first.url;
@@ -525,5 +538,6 @@ export async function runTrustCheck(url: string, adText?: string): Promise<Trust
     headers: first.headers,
     pages: [{ url: homeUrl, html: first.body }, ...more.filter((p): p is TrustPage => !!p)],
     adText,
+    adRegions,
   });
 }
