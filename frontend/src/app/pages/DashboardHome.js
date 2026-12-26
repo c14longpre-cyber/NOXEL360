@@ -18,6 +18,11 @@ export default function DashboardHome() {
     const fr = language === "fr";
     const tr = (en, f) => (fr ? f : en);
     const [activeKey, setActiveKey] = useState(NEXUS_ENABLED ? "nexus" : "seo");
+    // Titre de l'onglet : même texte que dashboard.html (scripts/route-pages.mjs). Sans lui, une visite
+    // à /nexus renvoyée ici gardait le titre de nexus.html.
+    useEffect(() => {
+        document.title = "NOXEL360 Dashboard — NOXEL SEO, FORGE, SPECTRA & MARKETING";
+    }, []);
     useEffect(() => {
         document.body.style.overflow = "auto";
         return () => { document.body.style.overflow = "hidden"; };
