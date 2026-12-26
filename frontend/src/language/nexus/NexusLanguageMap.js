@@ -150,9 +150,10 @@ function findIsoFromElement(el) {
     }
     return null;
 }
-export default function NexusLanguageMap({ currentLanguage, onSelectLanguage, }) {
+export default function NexusLanguageMap({ currentLanguage, onSelectLanguage, selectedIso: controlledIso, onSelectCountry, }) {
     const { t } = useI18n();
-    const [selectedIso, setSelectedIso] = useState("CA");
+    const [ownIso, setOwnIso] = useState("CA");
+    const selectedIso = (controlledIso || ownIso).toUpperCase();
     const [hoveredIso, setHoveredIso] = useState(null);
     const [tooltip, setTooltip] = useState({
         visible: false,
@@ -248,7 +249,8 @@ export default function NexusLanguageMap({ currentLanguage, onSelectLanguage, })
         const iso = findIsoFromElement(target);
         if (!iso)
             return;
-        setSelectedIso(iso);
+        setOwnIso(iso);
+        onSelectCountry?.(iso);
     }
     function handleSvgMouseMove(event) {
         const target = event.target;

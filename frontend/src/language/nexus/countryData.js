@@ -50,7 +50,8 @@ function buildCountryData() {
             currency: meta?.currencyCode,
             currencyCode: meta?.currencyCode,
             currencySymbol: meta?.currencySymbol,
-            flag: `https://flagcdn.com/w160/${iso2.toLowerCase()}.png`,
+            // Drapeaux hébergés sur le site (public/flags, flag-icons MIT, 160 × 120 WebP) : aucun appel extérieur
+            flag: `/flags/${iso2.toLowerCase()}.webp`,
             officialLanguages,
             indigenousLanguages,
             languages: allLangs,

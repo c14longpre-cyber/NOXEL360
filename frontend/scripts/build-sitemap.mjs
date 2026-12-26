@@ -59,6 +59,22 @@ function commitDates() {
   return (rel) => (dirty.has(rel) || !dates.has(rel) ? TODAY : dates.get(rel));
 }
 
+/**
+ * Une route derrière un interrupteur (ex. NEXUS_ENABLED dans src/app/modules/features.ts)
+ * n'entre dans le plan du site que si l'interrupteur vaut true : quand le module est
+ * caché, /nexus renvoie au tableau de bord et ne doit pas être proposé aux robots.
+ */
+const ROUTE_FLAGS = { nexus: "NEXUS_ENABLED" };
+
+function routeEnabled(page) {
+  const flag = ROUTE_FLAGS[page.route];
+  if (!flag) return true;
+  const src = fs.readFileSync(path.join(FRONT, "src/app/modules/features.ts"), "utf8");
+  const m = src.match(new RegExp(`export const ${flag}\\b[^=]*=\\s*(true|false)`));
+  if (!m) throw new Error(`build-sitemap : ${flag} introuvable dans src/app/modules/features.ts`);
+  return m[1] === "true";
+}
+
 function walk(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -98,7 +114,7 @@ export function build() {
   // Accueil : la page servie à / est frontend/index.html (entrée Vite)
   core.push({ loc: `${ORIGIN}/`, lastmod: lastmodOf("index.html") });
   // Routes React servies avec leur propre page (scripts/route-pages.mjs)
-  for (const p of ROUTE_PAGES) core.push({ loc: `${ORIGIN}/${p.route}`, lastmod: lastmodOf("scripts/route-pages.mjs") });
+  for (const p of ROUTE_PAGES.filter(routeEnabled)) core.push({ loc: `${ORIGIN}/${p.route}`, lastmod: lastmodOf("scripts/route-pages.mjs") });
 
   for (const file of walk(PUBLIC).sort()) {
     const url = urlOf(file);

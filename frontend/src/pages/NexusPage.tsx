@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage, type AppLanguage } from "../language/LanguageStore";
 import { useI18n } from "../useI18n";
@@ -90,6 +90,7 @@ export default function NexusPage() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<string>("all");
   const [selectedIso, setSelectedIso] = useState<string>("CA");
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   const filteredCountries = useMemo<CountryInfo[]>(() => {
     const q = query.trim().toLowerCase();
@@ -170,6 +171,33 @@ export default function NexusPage() {
   function handleMapSelectLanguage(code: AppLanguage) {
     setLanguage(code);
   }
+
+  /**
+   * Carte → liste : un clic sur la carte choisit le pays dans la liste et la fiche.
+   * Si la recherche ou le filtre de continent le cachait, on les remet à zéro
+   * pour qu'il apparaisse dans la liste.
+   */
+  function handleMapSelectCountry(iso2: string) {
+    const iso = iso2.toUpperCase();
+    if (!ALL_COUNTRIES.some((c) => c.iso2.toUpperCase() === iso)) return;
+    if (!filteredCountries.some((c) => c.iso2.toUpperCase() === iso)) {
+      setQuery("");
+      setRegion("all");
+    }
+    setSelectedIso(iso);
+  }
+
+  // Le pays choisi reste visible dans la liste (défilement de la liste seulement, pas de la page)
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const item = list.querySelector<HTMLElement>(`[data-iso="${selectedIso.toUpperCase()}"]`);
+    if (!item) return;
+    const top = item.offsetTop - list.offsetTop;
+    if (top < list.scrollTop || top + item.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = Math.max(0, top - list.clientHeight / 2 + item.offsetHeight / 2);
+    }
+  }, [selectedIso, filteredCountries]);
 
   const pageDir = currentLanguage.direction === "rtl" ? "rtl" : "ltr";
 
@@ -333,6 +361,7 @@ export default function NexusPage() {
       >
         {/* Left: country list */}
         <div
+          ref={listRef}
           style={{
             borderRadius: 20,
             border: "1px solid rgba(255,255,255,0.1)",
@@ -369,6 +398,7 @@ export default function NexusPage() {
               <button
                 key={c.iso2}
                 type="button"
+                data-iso={c.iso2.toUpperCase()}
                 onClick={() => setSelectedIso(c.iso2.toUpperCase())}
                 style={{
                   display: "flex",
@@ -589,6 +619,8 @@ export default function NexusPage() {
         <NexusLanguageMap
           currentLanguage={language}
           onSelectLanguage={handleMapSelectLanguage}
+          selectedIso={selectedIso}
+          onSelectCountry={handleMapSelectCountry}
         />
       </div>
       </div>
