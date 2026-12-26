@@ -85,7 +85,7 @@ const EL: Partial<Record<ElementCode, RegExp>> = {
   faq: /\bFAQ\b|foire aux questions|questions fr[ée]quentes|frequently asked/i,
   process: /comment (?:ça|ca|cela) (?:fonctionne|marche)|notre (?:processus|démarche|méthode)|les [ée]tapes|[ée]tape\s?1|how it works|our process|step\s?1/i,
   testimonials: /t[ée]moignages?|ce que (?:nos|les) clients|avis (?:de nos )?clients|testimonials?|reviews?\b|what (?:our )?clients say/i,
-  certification: /certifi|accr[ée]dit|licen[cs]e|\bRBQ\b|membre (?:de|du|des)|member of|ordre des|\bISO\s?\d/i,
+  certification: /certifi[ée]e?s?(?![a-z])|certified|certification (?:de|du|des|en|iso)|accr[ée]dit[ée]|licence (?:rbq|n[°o]|no\.?|#|num[ée]ro|d['’]entrepreneur|professionnelle)|licen[cs]ed|\bRBQ\b|membre (?:de|du|des)|member of|ordre des|\bISO\s?\d/i,
   experience: /depuis\s+(?:19|20)\d{2}|since\s+(?:19|20)\d{2}|\d+\s+ans d['’]exp[ée]rience|\d+\+?\s+years?/i,
   portfolio: /r[ée]alisations|portfolio|nos projets|galerie|our work|projects/i,
   demo: /d[ée]mo(?:nstration)?|essai gratuit|essayez gratuitement|free trial|try (?:it )?(?:for )?free/i,
@@ -193,8 +193,9 @@ const RE = {
   execution: /d[ée]lai|dans les \d|sous \d|within \d|en moins de|rendez-vous|appointment|r[ée]ponse (?:en|sous|dans|within)|reply within|turnaround/i,
   warranty: /garantie|warranty|satisfait ou rembours|satisfaction guaranteed|money[- ]back/i,
   reviews: /\bavis (?:de nos |des )?clients|t[ée]moignages?|ce que (?:nos|les) clients|reviews?\b|testimonials?|what (?:our )?clients say/i,
-  reviewSource: /google\.(?:com|ca|fr)\/maps|g\.page|maps\.app\.goo\.gl|trustpilot|facebook\.com\/[^"'\s]+\/reviews|yelp\.|houzz\.|pagesjaunes|yellowpages/i,
-  expertise: /depuis\s+(?:19|20)\d{2}|since\s+(?:19|20)\d{2}|\d+\s+ans d['’]exp[ée]rience|\d+\+?\s+years? (?:of )?experience|certifi|accr[ée]dit|licen[cs]e|\bRBQ\b|membre (?:de|du|des)|member of|dipl[ôo]m|r[ée]alisations|portfolio|[ée]tudes? de cas|case stud|projets r[ée]alis[ée]s|award|ordre des/i,
+  // Lien vers des avis (pas un simple lien d'itinéraire Google Maps)
+  reviewSource: /g\.page\/r\/|search\.google\.com\/local\/(?:writereview|reviews)|google\.[a-z.]+\/maps\/place\/[^"'\s]*\/reviews|trustpilot|facebook\.com\/[^"'\s]+\/reviews|yelp\.|houzz\.|pagesjaunes|yellowpages/i,
+  expertise: /depuis\s+(?:19|20)\d{2}|since\s+(?:19|20)\d{2}|\d+\s+ans d['’]exp[ée]rience|\d+\+?\s+years? (?:of )?experience|certifi[ée]e?s?(?![a-z])|certified|certification (?:de|du|des|en|iso)|accr[ée]dit[ée]|licence (?:rbq|n[°o]|no\.?|#|num[ée]ro|d['’]entrepreneur|professionnelle)|licen[cs]ed|\bRBQ\b|membre (?:de|du|des)|member of|dipl[ôo]m[ée]|r[ée]alisations|portfolio|[ée]tudes? de cas|case stud|projets r[ée]alis[ée]s|award|ordre des/i,
   cta: /contact|joindre|soumission|devis|estimation|r[ée]serv|rendez-vous|acheter|commander|panier|magasiner|essai|inscri|appel|appelez|écrivez|d[ée]marrer|commencer|call|book|buy|shop|order|quote|get started|start|sign up|try|demo|d[ée]monstration|t[ée]l[ée]charger|download/i,
   urgency: /plus que \d+|il (?:ne )?reste (?:seulement |que )?\d+|derni[eè]res? (?:chance|places?|unit[ée]s?)|offre (?:se termine|prend fin|expire)|termine (?:ce soir|aujourd['’]hui|bient[ôo]t)|aujourd['’]hui seulement|seulement aujourd['’]hui|d[ée]p[êe]chez|faites vite|only \d+ left|last chance|ends (?:tonight|today|soon)|hurry|limited time|offre limit[ée]e|temps limit[ée]|\d+ personnes? (?:regardent|consultent)|\d+ people (?:are )?(?:viewing|looking)/gi,
   countdown: /(?:class|id)\s*=\s*["'][^"']*(?:countdown|count-down|compte-?a-?rebours|timer)[^"']*["']/i,
@@ -212,6 +213,17 @@ const words = (s: string) =>
 
 const uniq = <T,>(a: T[]) => [...new Set(a)];
 const cut = (s: string, n = 80) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+
+/** Mots trouvés, sauf ceux précédés d'une négation (« aucune certification n'est requise »). */
+export function negFree(text: string, re: RegExp): string[] {
+  const out: string[] = [];
+  for (const m of text.matchAll(new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g"))) {
+    const before = text.slice(Math.max(0, (m.index ?? 0) - 25), m.index ?? 0).toLowerCase();
+    if (/\b(?:aucune?|pas de|sans|ni|no|not|without|non)\s+(?:\S+\s+)?$/.test(before)) continue;
+    out.push(m[0].toLowerCase());
+  }
+  return uniq(out);
+}
 
 function around(text: string, re: RegExp, n = 70): string | null {
   const m = text.match(new RegExp(re.source, re.flags.replace("g", "")));
@@ -373,7 +385,7 @@ export function trustFrom(input: TrustInput): TrustReport {
   );
 
   // 9. Preuves d'expertise
-  const expertise = uniq((all.match(new RegExp(RE.expertise.source, "gi")) ?? []).map((s) => s.toLowerCase()));
+  const expertise = negFree(all, RE.expertise);
   add(
     "expertise",
     6,
@@ -382,7 +394,7 @@ export function trustFrom(input: TrustInput): TrustReport {
     expertise.length
       ? L("Le site montre de l'expérience, des certifications ou des réalisations.", "The site shows experience, certifications or past work.")
       : L("Montrez vos années d'expérience, licences, certifications ou réalisations.", "Show your years of experience, licences, certifications or past work."),
-    [around(all, RE.expertise)]
+    [expertise[0] ?? null]
   );
 
   // 10. Boutons d'action visibles
@@ -513,7 +525,7 @@ export function trustFrom(input: TrustInput): TrustReport {
   }
 
   // Éléments repérés (radar, secteur, preuves) et pages utiles (dossier de confiance)
-  const elements = Object.fromEntries(ELEMENT_CODES.map((c) => [c, EL[c] ? EL[c]!.test(all) : false])) as Record<ElementCode, boolean>;
+  const elements = Object.fromEntries(ELEMENT_CODES.map((c) => [c, EL[c] ? negFree(all, EL[c]!).length > 0 : false])) as Record<ElementCode, boolean>;
   elements.indicative_price = !!priceEx || /[àa] partir de\s*\d|starting at\s*\$?\d|d[èe]s\s*\d+\s*\$/i.test(all);
   elements.guarantee = !!warrantyEx;
   elements.testimonials = elements.testimonials || !!reviewsEx || rating;

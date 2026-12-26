@@ -91,7 +91,8 @@ export function reputationFrom(site: string, pages: RepPage[]): RepReport {
     ].filter((n): n is string => !!n && n.trim().length > 1).map((n) => n.trim())
   );
   const nameKeys = uniq(names.map(norm).filter(Boolean));
-  const nameOk = nameKeys.length > 0 && nameKeys.every((k) => nameKeys.some((o) => o === k || o.includes(k) || k.includes(o)));
+  // Cohérent si chaque nom trouvé contient l'autre (« Toitures Bélanger » et « Toitures Bélanger inc. »)
+  const nameOk = nameKeys.length > 0 && nameKeys.every((k) => nameKeys.every((o) => o === k || o.includes(k) || k.includes(o)));
   add(
     "name",
     15,
@@ -108,7 +109,8 @@ export function reputationFrom(site: string, pages: RepPage[]): RepReport {
   // 2. Téléphone et adresse cohérents
   const phones = phonesOf(allHtml, allText);
   const postals = postalsOf(allText);
-  const napStatus: TrustStatus = phones.length > 1 || postals.length > 1 ? "warn" : phones.length || postals.length ? "ok" : "na";
+  // Deux numéros peuvent être normaux (réservations, bureau) ; plus de deux, ou deux codes postaux, méritent une vérification
+  const napStatus: TrustStatus = phones.length > 2 || postals.length > 1 ? "warn" : phones.length || postals.length ? "ok" : "na";
   add(
     "nap",
     20,
@@ -117,7 +119,9 @@ export function reputationFrom(site: string, pages: RepPage[]): RepReport {
     napStatus === "na"
       ? L("Aucun téléphone ni code postal trouvé sur le site : rien à comparer.", "No phone or postal code found on the site: nothing to compare.")
       : napStatus === "ok"
-        ? L("Un seul téléphone et une seule adresse sur le site : gardez-les identiques sur votre fiche Google et dans les annuaires.", "One phone and one address on the site: keep them identical on your Google profile and in directories.")
+        ? phones.length === 2
+          ? L("Deux numéros sur le site : si chacun a son rôle (réservations, bureau), dites-le, et gardez les mêmes sur votre fiche Google et dans les annuaires.", "Two phone numbers on the site: if each has its role (bookings, office), say so, and keep the same ones on your Google profile and in directories.")
+          : L("Un seul téléphone et une seule adresse sur le site : gardez-les identiques sur votre fiche Google et dans les annuaires.", "One phone and one address on the site: keep them identical on your Google profile and in directories.")
         : L("Plusieurs téléphones ou codes postaux différents : vérifiez lesquels sont à jour et corrigez les autres.", "Several different phones or postal codes: check which are current and fix the others."),
     [...phones.map((p) => `${p.slice(0, 3)} ${p.slice(3, 6)}-${p.slice(6)}`), ...postals]
   );

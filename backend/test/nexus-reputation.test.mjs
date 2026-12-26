@@ -65,3 +65,13 @@ test("GET trust-check and reputation-check refuse a missing or private address",
     s.close();
   }
 });
+
+test("real-site fixes: two names differ = warn ; two phones are fine, three are not", () => {
+  const two = run(`<html><head><meta property="og:site_name" content="NOXEL360"></head><body><footer>© 2026 Christian Longpré. Tous droits réservés.</footer></body></html>`, "https://christian-longpre.com/");
+  assert.equal(by(two, "name").status, "warn");
+  const phones2 = run(`<html><body>Réservations 819 555-0101, bureau 819 555-0202. J1H 1P1</body></html>`);
+  assert.equal(by(phones2, "nap").status, "ok");
+  assert.match(by(phones2, "nap").detail.fr, /Deux numéros/);
+  const phones3 = run(`<html><body>819 555-0101, 819 555-0202, 819 555-0303</body></html>`);
+  assert.equal(by(phones3, "nap").status, "warn");
+});
