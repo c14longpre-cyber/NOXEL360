@@ -15,6 +15,8 @@
 import { useMemo, useState } from "react";
 import { Card, GREEN, Pill, Row, inputStyle, isFrench, tr } from "./ui";
 import { SHARE_DAYS, downloadJson, shareLink } from "./reportShare";
+import MarketMatrix from "./MarketMatrix";
+import { LAST_REPORT_KEY } from "./international";
 
 type Text2 = { fr: string; en: string };
 type Level = "critical" | "important" | "improvement" | "info";
@@ -216,6 +218,12 @@ export default function NexusBilingualPanel() {
         return;
       }
       setReport(json.report as BilingualReport);
+      try {
+        // Pour le simulateur : gardé dans l'onglet en cours seulement, jamais envoyé
+        window.sessionStorage.setItem(LAST_REPORT_KEY, JSON.stringify(json.report));
+      } catch {
+        /* stockage indisponible */
+      }
     } catch {
       setError(tr("The check could not run. Try again later.", "L'analyse n'a pas pu se faire. Réessayez plus tard."));
     } finally {
@@ -336,6 +344,8 @@ export default function NexusBilingualPanel() {
               {notice && <p style={{ margin: "8px 0 0", fontSize: 13, color: GREEN }}>{notice}</p>}
             </Card>
           </div>
+
+          <MarketMatrix report={report} />
 
           <Card title={tr("Fixes, most urgent first", "Correctifs, du plus urgent au moins urgent")}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>

@@ -21,12 +21,16 @@ import NexusBilingualPanel from "./nexus/NexusBilingualPanel";
 import NexusHolidaysPanel from "./nexus/NexusHolidaysPanel";
 import NexusMarketsPanel from "./nexus/NexusMarketsPanel";
 import NexusSitePanel from "./nexus/NexusSitePanel";
+import NexusSimulatorPanel from "./nexus/NexusSimulatorPanel";
+import NexusProfilePanel from "./nexus/NexusProfilePanel";
 
 /** Onglets de NOXEL NEXUS. « languages » = l'ancien sélecteur pays/langues. */
-type NexusTab = "bilingual" | "markets" | "holidays" | "site" | "languages" | "formats";
+type NexusTab = "bilingual" | "simulator" | "profile" | "markets" | "holidays" | "site" | "languages" | "formats";
 
 const NEXUS_TABS: { id: NexusTab; en: string; fr: string }[] = [
   { id: "bilingual", en: "International check", fr: "Diagnostic international" },
+  { id: "simulator", en: "Visitor simulator", fr: "Simulateur de visiteur" },
+  { id: "profile", en: "International profile", fr: "Profil international" },
   { id: "markets", en: "Markets", fr: "Marchés" },
   { id: "holidays", en: "Holidays", fr: "Fêtes et congés" },
   { id: "site", en: "For your website", fr: "Pour votre site" },
@@ -320,6 +324,8 @@ export default function NexusPage() {
       </nav>
 
       {tab === "bilingual" && <NexusBilingualPanel />}
+      {tab === "simulator" && <NexusSimulatorPanel />}
+      {tab === "profile" && <NexusProfilePanel />}
       {tab === "markets" && <NexusMarketsPanel />}
       {tab === "holidays" && <NexusHolidaysPanel />}
       {tab === "site" && <NexusSitePanel />}
