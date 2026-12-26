@@ -92,3 +92,20 @@ test("advertising standards on the home page text, when regions are given", () =
   assert.deepEqual(t.cleanAdRegions(["CA-QC", "ZZ", "CA-QC", "EU"]), ["CA-QC", "EU"]);
   assert.deepEqual(t.cleanAdRegions("US,xx"), ["US"]);
 });
+
+test("elements and useful pages for the radar, sector comparator and trust file", () => {
+  const r = run(GOOD_HOME);
+  assert.equal(r.elements.experience, true); // depuis 1998
+  assert.equal(r.elements.certification, true); // RBQ
+  assert.equal(r.elements.guarantee, true);
+  assert.equal(r.elements.testimonials, true);
+  assert.equal(r.elements.indicative_price, true);
+  assert.equal(r.elements.contact_form, true);
+  assert.equal(r.elements.faq, false);
+  assert.equal(r.elements.for_who, false);
+  assert.equal(r.found.terms, "https://exemple.ca/conditions");
+  assert.equal(r.found.refund, "https://exemple.ca/annulation");
+  assert.equal(r.found.about, "https://exemple.ca/a-propos");
+  assert.match(r.found.reviews, /g\.page/);
+  assert.equal(run(BAD_HOME).elements.returns, false);
+});

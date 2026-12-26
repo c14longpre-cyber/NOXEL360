@@ -50,7 +50,51 @@ export type TrustReport = {
   disclaimer: T2;
   /** Normes publicitaires appliquées au texte de l'accueil, si des régions sont données. */
   adFindings?: AdFinding[];
+  /** Éléments repérés sur les pages lues (radar, comparateur par secteur, planificateur de preuves). */
+  elements: Record<ElementCode, boolean>;
+  /** Pages utiles trouvées, pour le dossier de confiance. */
+  found: Partial<Record<"privacy" | "terms" | "refund" | "contact" | "about" | "reviews", string>>;
 };
+
+/** Éléments qui rassurent ou font agir le visiteur, repérés par des mots (jamais jugés vrais ou faux). */
+export const ELEMENT_CODES = [
+  "for_who",
+  "proof",
+  "indicative_price",
+  "cta_after_benefits",
+  "faq",
+  "process",
+  "guarantee",
+  "testimonials",
+  "certification",
+  "experience",
+  "portfolio",
+  "demo",
+  "hours",
+  "menu",
+  "team",
+  "contact_form",
+  "returns",
+  "delivery_time",
+] as const;
+export type ElementCode = (typeof ELEMENT_CODES)[number];
+
+const EL: Partial<Record<ElementCode, RegExp>> = {
+  for_who: /pour qui|à qui s['’]adresse|id[ée]al pour|con[çc]u pour (?:les|vous)|notre client[èe]le|who (?:it['’]s|this is) for|built for|perfect for|ideal for/i,
+  proof: /[ée]tudes? de cas|case stud|avant\s*\/\s*apr[èe]s|before\s*\/\s*after|r[ée]sultats? (?:obtenus|concrets|clients)|\+\s?\d+\s?%|\d+\s?% de (?:plus|moins)|\d+\s+(?:clients|projets|r[ée]alisations|installations)\b|\d+\s+(?:clients|projects|customers) (?:served|helped)/i,
+  faq: /\bFAQ\b|foire aux questions|questions fr[ée]quentes|frequently asked/i,
+  process: /comment (?:ça|ca|cela) (?:fonctionne|marche)|notre (?:processus|démarche|méthode)|les [ée]tapes|[ée]tape\s?1|how it works|our process|step\s?1/i,
+  testimonials: /t[ée]moignages?|ce que (?:nos|les) clients|avis (?:de nos )?clients|testimonials?|reviews?\b|what (?:our )?clients say/i,
+  certification: /certifi|accr[ée]dit|licen[cs]e|\bRBQ\b|membre (?:de|du|des)|member of|ordre des|\bISO\s?\d/i,
+  experience: /depuis\s+(?:19|20)\d{2}|since\s+(?:19|20)\d{2}|\d+\s+ans d['’]exp[ée]rience|\d+\+?\s+years?/i,
+  portfolio: /r[ée]alisations|portfolio|nos projets|galerie|our work|projects/i,
+  demo: /d[ée]mo(?:nstration)?|essai gratuit|essayez gratuitement|free trial|try (?:it )?(?:for )?free/i,
+  hours: /heures d['’]ouverture|horaires?|ouvert du|lundi\s*(?:au|[-–])|opening hours|hours:|mon\s*[-–]/i,
+  menu: /\bmenu\b|table d['’]h[ôo]te|carte des vins|nos plats/i,
+  team: /notre [ée]quipe|qui sommes|à propos de nous|our team|about us|meet the team/i,
+  returns: /politique de retour|retours? et [ée]changes?|returns? policy|rembours/i,
+};
+
 
 export const TRUST_DISCLAIMER: T2 = {
   fr: "Vérification technique des pages lues, pas un avis juridique. NEXUS repère ce qui est écrit ou absent ; il ne vérifie pas si c'est vrai.",
@@ -468,11 +512,34 @@ export function trustFrom(input: TrustInput): TrustReport {
     );
   }
 
+  // Éléments repérés (radar, secteur, preuves) et pages utiles (dossier de confiance)
+  const elements = Object.fromEntries(ELEMENT_CODES.map((c) => [c, EL[c] ? EL[c]!.test(all) : false])) as Record<ElementCode, boolean>;
+  elements.indicative_price = !!priceEx || /[àa] partir de\s*\d|starting at\s*\$?\d|d[èe]s\s*\d+\s*\$/i.test(all);
+  elements.guarantee = !!warrantyEx;
+  elements.testimonials = elements.testimonials || !!reviewsEx || rating;
+  elements.contact_form = formsFound.length > 0;
+  elements.delivery_time = delayOk;
+  elements.returns = elements.returns || !!refund || !!refundTxt;
+  // Bouton d'action après les avantages : un bouton d'action dans la seconde moitié de l'accueil
+  const homeBottom = home.text.slice(Math.floor(home.text.length * 0.5));
+  elements.cta_after_benefits = ctaTexts.some((t) => homeBottom.includes(t));
+  const privacy = linkMatch(/confidentialit|privacy|vie priv[ée]e|données personnelles/i, /[/-](?:privacy|confidentialite|politique-de-confidentialite|vie-privee)(?:[-_/.]|$)/i);
+  const contactLink = linkMatch(RE.contact, /\/(?:contact|nous-joindre|joindre)/i);
+  const found: TrustReport["found"] = {};
+  if (privacy) found.privacy = privacy.href;
+  if (terms) found.terms = terms.href;
+  if (refund) found.refund = refund.href;
+  if (contactLink) found.contact = contactLink.href;
+  if (about) found.about = about.href;
+  if (source) found.reviews = source.href;
+
   const scored = checks.filter((c) => c.status !== "na");
   const total = scored.reduce((s, c) => s + c.weight, 0);
   const got = scored.reduce((s, c) => s + (c.status === "ok" ? c.weight : c.status === "warn" ? c.weight / 2 : 0), 0);
   return {
     site: input.site,
+    elements,
+    found,
     score: total ? Math.round((got / total) * 100) : 0,
     isShop,
     checks,

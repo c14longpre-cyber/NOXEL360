@@ -51,25 +51,56 @@ export function trustDimFrom(report, lang) {
             .map((c) => ({ dim: "trust", priority: (c.status === "fail" ? 1 : 2), text: `${pick(c.label, lang)} : ${pick(c.detail, lang)}` })),
     };
 }
-/** SEO et IA : moyenne des scores AEO et GEO de NOXEL SEO, et leurs recommandations. */
+/**
+ * Conseils de NOXEL SEO : un par vérification en échec (la plus faible d'abord), puis ses
+ * recommandations générales ; les quasi-doublons sont retirés (ex. deux conseils FAQPage).
+ */
+export function toolTips(results, max) {
+    const failing = results
+        .flatMap((r) => Object.values(r?.checks ?? {}))
+        .filter((c) => c && c.pass === false && Array.isArray(c.tips) && c.tips.length && c.maxScore > 0)
+        .sort((a, b) => a.score / a.maxScore - b.score / b.maxScore)
+        .map((c) => String(c.tips[0]));
+    const general = results.flatMap((r) => (Array.isArray(r?.topRecommendations) ? r.topRecommendations : [])).map(String);
+    const out = [];
+    const keys = [];
+    const techSeen = new Set();
+    for (const tip of [...failing, ...general]) {
+        const k = new Set((tip.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9-]{4,}/g) ?? []).filter((w) => !["ajoutez", "votre", "pages", "pour", "avec", "your", "add"].includes(w)));
+        // Nom technique en casse mixte (FAQPage, BreadcrumbList…) : le même sujet, même formulé autrement
+        const tech = (tip.match(/[A-Za-z]{4,}/g) ?? []).filter((w) => /[a-z]/.test(w) && (w.slice(1).match(/[A-Z]/g) ?? []).length >= 1);
+        const dup = tech.some((t) => techSeen.has(t)) ||
+            keys.some((o) => {
+                const inter = [...k].filter((w) => o.has(w)).length;
+                return inter / Math.max(1, Math.min(k.size, o.size)) >= 0.6;
+            });
+        if (dup || !k.size)
+            continue;
+        tech.forEach((t) => techSeen.add(t));
+        keys.push(k);
+        out.push(tip);
+        if (out.length >= max)
+            break;
+    }
+    return out;
+}
+/** SEO et IA : moyenne des scores AEO et GEO de NOXEL SEO, et leurs conseils. */
 export function seoAiFrom(aeo, geo) {
     const scores = [aeo?.score, geo?.score].filter((n) => typeof n === "number");
-    const recos = [...(aeo?.topRecommendations ?? []), ...(geo?.topRecommendations ?? [])].filter((x) => typeof x === "string");
     return {
         code: "seo_ai",
         status: scores.length ? "done" : "error",
         score: scores.length ? clamp(scores.reduce((a, b) => a + b, 0) / scores.length) : null,
-        actions: [...new Set(recos)].slice(0, 6).map((text, i) => ({ dim: "seo_ai", priority: (i < 2 ? 2 : 3), text })),
+        actions: toolTips([aeo, geo].filter(Boolean), 6).map((text, i) => ({ dim: "seo_ai", priority: (i < 2 ? 2 : 3), text })),
     };
 }
 /** Expérience : score SXO de NOXEL SEO (vitesse, mobile, navigation, accessibilité de base…). */
 export function uxFrom(sxo) {
-    const recos = (sxo?.topRecommendations ?? []).filter((x) => typeof x === "string");
     return {
         code: "ux",
         status: typeof sxo?.score === "number" ? "done" : "error",
         score: typeof sxo?.score === "number" ? clamp(sxo.score) : null,
-        actions: recos.slice(0, 5).map((text, i) => ({ dim: "ux", priority: (i < 2 ? 2 : 3), text })),
+        actions: toolTips(sxo ? [sxo] : [], 5).map((text, i) => ({ dim: "ux", priority: (i < 2 ? 2 : 3), text })),
     };
 }
 export const REPUTATION_SOON = { code: "reputation", score: null, status: "soon", actions: [] };
