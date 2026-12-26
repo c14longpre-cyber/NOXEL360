@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LOGO_BY_ID } from "@/app/modules/logos";
 import { useModulesIndex } from "../modules/useModulesIndex";
+import { NEXUS_ENABLED } from "../modules/features";
 import NoxelTopbar from "@/components/NoxelTopbar";
 import TranslationStatusBanner from "@/components/TranslationStatusBanner";
 import { useI18n } from "@/useI18n";
@@ -17,7 +18,7 @@ export default function DashboardHome() {
   const fr = language === "fr";
   const tr = (en: string, f: string) => (fr ? f : en);
 
-  const [activeKey, setActiveKey] = useState<string>("nexus");
+  const [activeKey, setActiveKey] = useState<string>(NEXUS_ENABLED ? "nexus" : "seo");
 
   useEffect(() => {
     document.body.style.overflow = "auto";
@@ -135,18 +136,24 @@ export default function DashboardHome() {
                   />
                 </div>
               <section aria-label={tr("About NOXEL360", "À propos de NOXEL360")} style={{ maxWidth: 760, margin: "0 auto 32px", color: "rgba(255,255,255,0.7)", fontSize: 15, lineHeight: 1.7 }}>
-                <p>{tr("NOXEL360 is a modular platform built around five modules, each on its own site and linked from this dashboard.", "NOXEL360 est une plateforme modulaire bâtie autour de cinq modules, chacun sur son propre site et relié à ce tableau de bord.")}</p>
+                <p>{(NEXUS_ENABLED
+                  ? tr("NOXEL360 is a modular platform built around five modules, each on its own site and linked from this dashboard.", "NOXEL360 est une plateforme modulaire bâtie autour de cinq modules, chacun sur son propre site et relié à ce tableau de bord.")
+                  : tr("NOXEL360 is a modular platform built around four modules, each on its own site and linked from this dashboard.", "NOXEL360 est une plateforme modulaire bâtie autour de quatre modules, chacun sur son propre site et relié à ce tableau de bord."))}</p>
                 <p><strong style={{ color: "#fff" }}>NOXEL SEO</strong> {tr("provides automated site audits, technical and content scoring, AI-powered fix suggestions, and search visibility tracking — including integration with Google Search Console for real impressions, clicks, and query data. It's built for solopreneurs and small teams who need enterprise-grade SEO tooling without the enterprise price tag.", "fait des audits de site automatiques, note la technique et le contenu, propose des corrections avec l'IA et suit votre visibilité dans la recherche, avec la Google Search Console pour les vraies impressions, les clics et les requêtes. Il est fait pour les travailleurs autonomes et les petites équipes qui veulent des outils SEO de haut niveau sans le prix des grandes entreprises.")}</p>
                 <p><strong style={{ color: "#fff" }}>NOXEL FORGE</strong> {tr("is a verified backlink exchange network. Members submit real sites in exchange for reviewed, quality backlinks — every submission is screened by an AI reviewer against spam, thin content, and off-niche criteria before approval, keeping the network free of low-quality link farms.", "est un réseau d'échange de liens vérifiés. Les membres inscrivent de vrais sites en échange de liens de qualité, révisés : chaque inscription est examinée par une IA (pourriel, contenu trop mince, sujet hors créneau) avant d'être acceptée, pour garder le réseau libre des fermes de liens.")}</p>
-                <p><strong style={{ color: "#fff" }}>NOXEL NEXUS</strong> {tr("is the language and region intelligence engine underneath the ecosystem — detecting a visitor's language, region, and cultural context to adapt content and experience automatically across NOXEL360's products.", "est le moteur d'intelligence des langues et des régions sous l'écosystème : il reconnaît la langue, la région et le contexte culturel d'un visiteur pour adapter le contenu et l'expérience dans les produits NOXEL360.")}</p>
+                {NEXUS_ENABLED && (
+                  <p><strong style={{ color: "#fff" }}>NOXEL NEXUS</strong> {tr("is the language and region intelligence engine underneath the ecosystem — detecting a visitor's language, region, and cultural context to adapt content and experience automatically across NOXEL360's products.", "est le moteur d'intelligence des langues et des régions sous l'écosystème : il reconnaît la langue, la région et le contexte culturel d'un visiteur pour adapter le contenu et l'expérience dans les produits NOXEL360.")}</p>
+                )}
                 <p><strong style={{ color: "#fff" }}>NOXEL SPECTRA</strong> {tr("prepares images and videos for the web: convert, compress, resize, remove backgrounds and vectorize, free to start.", "prépare les images et les vidéos pour le Web : convertir, compresser, redimensionner, retirer l'arrière-plan et vectoriser, gratuit pour commencer.")}</p>
                 <p><strong style={{ color: "#fff" }}>NOXEL MARKETING</strong> {tr("builds a practical 30-day marketing plan from your real website, free to start with the Bronze plan.", "bâtit un plan marketing pratique de 30 jours à partir de votre vrai site, gratuit pour commencer avec le forfait Bronze.")}</p>
-                <p>{tr("Together, they form a connected toolkit: search optimization, link building, language intelligence, image and video tools, and a practical marketing plan.", "Ensemble, ils forment une boîte à outils reliée : optimisation pour la recherche, création de liens, intelligence des langues, outils d'images et de vidéo, et un plan marketing pratique.")}</p>
+                <p>{(NEXUS_ENABLED
+                  ? tr("Together, they form a connected toolkit: search optimization, link building, language intelligence, image and video tools, and a practical marketing plan.", "Ensemble, ils forment une boîte à outils reliée : optimisation pour la recherche, création de liens, intelligence des langues, outils d'images et de vidéo, et un plan marketing pratique.")
+                  : tr("Together, they form a connected toolkit: search optimization, link building, image and video tools, and a practical marketing plan.", "Ensemble, ils forment une boîte à outils reliée : optimisation pour la recherche, création de liens, outils d'images et de vidéo, et un plan marketing pratique."))}</p>
               </section>
 
               </header>
 
-              <div className="nx-grid nx-grid--5">
+              <div className={`nx-grid ${modules.length === 5 ? "nx-grid--5" : "nx-grid--4"}`}>
                 {modules.map((m) => (
                   <article
                     key={m.key}
@@ -212,12 +219,14 @@ export default function DashboardHome() {
           </section>
                     <footer style={{ borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: 48, padding: "32px 0", textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.55)" }}>
             <p style={{ maxWidth: 720, margin: "0 auto 16px", lineHeight: 1.6 }}>
-              {tr("NOXEL360 connects NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA and NOXEL MARKETING in one dashboard.", "NOXEL360 relie NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA et NOXEL MARKETING dans un seul tableau de bord.")}
+              {(NEXUS_ENABLED
+                ? tr("NOXEL360 connects NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA and NOXEL MARKETING in one dashboard.", "NOXEL360 relie NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA et NOXEL MARKETING dans un seul tableau de bord.")
+                : tr("NOXEL360 connects NOXEL SEO, NOXEL FORGE, NOXEL SPECTRA and NOXEL MARKETING in one dashboard.", "NOXEL360 relie NOXEL SEO, NOXEL FORGE, NOXEL SPECTRA et NOXEL MARKETING dans un seul tableau de bord."))}
             </p>
             <nav aria-label={tr("Site links", "Liens du site")} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, marginBottom: 14 }}>
               <a href="https://noxelseo.com" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL SEO</a>
               <a href="https://noxelforge.com" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL FORGE</a>
-              <Link to="/nexus" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL NEXUS</Link>
+              {NEXUS_ENABLED && <Link to="/nexus" style={{ color: "#3ddc84", textDecoration: "none" }}>NOXEL NEXUS</Link>}
               <a href="/learn" style={{ color: "#3ddc84", textDecoration: "none" }}>{tr("Learn", "Apprendre")}</a>
               <Link to="/app/account" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{tr("Account", "Compte")}</Link>
               <Link to="/privacy" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{tr("Privacy", "Confidentialité")}</Link>

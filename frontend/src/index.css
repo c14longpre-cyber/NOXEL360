@@ -343,6 +343,11 @@ a {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+/* Quatre cartes quand NOXEL NEXUS est caché (app/modules/features.ts) */
+.nx-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .nx-card {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.04);
@@ -641,7 +646,8 @@ a {
     overflow: auto;
   }
 
-  .nx-grid--5 {
+  .nx-grid--5,
+  .nx-grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -685,7 +691,8 @@ a {
     height: auto;
   }
 
-  .nx-grid--5 {
+  .nx-grid--5,
+  .nx-grid--4 {
     grid-template-columns: 1fr;
   }
 

@@ -75,6 +75,7 @@
 .noxel-landing .section-lead{font-size:17px;color:var(--nl-muted);max-width:600px;margin-bottom:56px}
 
 .noxel-landing .modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.noxel-landing .modules-grid--2{grid-template-columns:repeat(2,1fr)}
 @media(max-width:900px){.noxel-landing .modules-grid{grid-template-columns:1fr}}
 .noxel-landing .module-card{
   background:var(--nl-surface);border:1px solid var(--nl-border);border-radius:18px;padding:32px;

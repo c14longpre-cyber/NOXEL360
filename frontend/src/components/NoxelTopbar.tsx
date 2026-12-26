@@ -4,6 +4,7 @@ import HeaderLanguage from "./HeaderLanguage";
 import UserMenu from "./UserMenu";
 import NxSearch from "./NxSearch";
 import { useI18n } from "../useI18n";
+import { NEXUS_ENABLED } from "../app/modules/features";
 
 /**
  * En-tête commun NOXEL (noxel-shell.css), sur le modèle de NOXEL SEO :
@@ -43,7 +44,7 @@ export default function NoxelTopbar() {
 
       <nav id="nx-360-nav" className="nx-bar__nav" data-open={navOpen} aria-label="NOXEL360">
         <Link to="/dashboard" className="nx-nav" aria-current={current("/dashboard")} onClick={() => setNavOpen(false)}>{t("dashboard.title")}</Link>
-        <Link to="/nexus" className="nx-nav" aria-current={current("/nexus")} onClick={() => setNavOpen(false)}>NOXEL NEXUS</Link>
+        {NEXUS_ENABLED && <Link to="/nexus" className="nx-nav" aria-current={current("/nexus")} onClick={() => setNavOpen(false)}>NOXEL NEXUS</Link>}
         <a href="/learn/" className="nx-nav">{t("landing.nav.learn")}</a>
         <a href="/blog/" className="nx-nav">{t("landing.nav.blog")}</a>
         <a href={language === "fr" ? "/pricing/fr/" : "/pricing/"} className="nx-nav">{t("landing.nav.pricing")}</a>
