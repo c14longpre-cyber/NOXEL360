@@ -3,6 +3,7 @@ import { rateLimit } from "express-rate-limit";
 import { runBilingualCheck } from "./bilingualCheck";
 import { FetchRefused } from "./safeFetch";
 import { MAX_AD_TEXT, cleanAdRegions, runTrustCheck } from "./trust";
+import { runReputationCheck } from "./reputation";
 
 export const nexusRouter = Router();
 
@@ -66,6 +67,33 @@ nexusRouter.post("/trust-check", checkLimiter, async (req: Request, res: Respons
       return res.status(400).json({ ok: false, error: "The site could not be reached" });
     }
     console.error("[nexus] trust-check :", error);
+    return res.status(500).json({ ok: false, error: "Check failed" });
+  }
+});
+
+/**
+ * POST /api/nexus/reputation-check { url } — réputation numérique, première version (v3).
+ * Ce que le site dit de l'entreprise (nom, adresse, téléphone, courriel, profils sociaux,
+ * sameAs, fiche Google). Lit l'accueil et au plus 2 pages. Rien n'est gardé.
+ */
+nexusRouter.post("/reputation-check", checkLimiter, async (req: Request, res: Response) => {
+  const url = typeof req.body?.url === "string" ? req.body.url.trim() : "";
+  if (!url || url.length > 2048) {
+    return res.status(400).json({ ok: false, error: "Missing or invalid url" });
+  }
+  try {
+    const report = await runReputationCheck(url);
+    return res.status(200).json({ ok: true, report });
+  } catch (error) {
+    if (error instanceof FetchRefused) {
+      return res.status(400).json({ ok: false, error: error.message });
+    }
+    const code = (error as NodeJS.ErrnoException)?.code;
+    if (code === "EBLOCKED") return res.status(400).json({ ok: false, error: "Address not allowed" });
+    if (code === "ENOTFOUND" || code === "ECONNREFUSED" || code === "ECONNRESET" || code === "ETIMEDOUT") {
+      return res.status(400).json({ ok: false, error: "The site could not be reached" });
+    }
+    console.error("[nexus] reputation-check :", error);
     return res.status(500).json({ ok: false, error: "Check failed" });
   }
 });

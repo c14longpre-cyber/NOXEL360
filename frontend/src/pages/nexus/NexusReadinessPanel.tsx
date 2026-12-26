@@ -3,19 +3,19 @@
  * Lit chaque dimension chez l'outil NOXEL qui la fait déjà (NOXEL SEO pour la conformité,
  * le SEO et l'IA, et l'expérience ; NEXUS pour la publicité et la confiance), puis calcule
  * un score global et un plan d'action. Le navigateur appelle les outils publics et gratuits :
- * rien n'est gardé par NEXUS. La réputation numérique viendra plus tard.
+ * rien n'est gardé par NEXUS. Réputation : première version (ce que le site dit de l'entreprise).
  */
 import { useState } from "react";
 import { Card, GREEN, Pill, inputStyle, isFrench, tr } from "./ui";
 import {
   DIMENSIONS,
   READINESS_MARKETS,
-  REPUTATION_SOON,
   actionPlan,
   adsFrom,
   domainOf,
   legalFrom,
   readinessScore,
+  reputationDimFrom,
   seoAiFrom,
   trustDimFrom,
   uxFrom,
@@ -40,6 +40,7 @@ export default function NexusReadinessPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dims, setDims] = useState<Dimension[] | null>(null);
+  const [notYet, setNotYet] = useState<{ fr: string; en: string }[]>([]);
 
   async function run(e?: React.FormEvent) {
     e?.preventDefault();
@@ -65,8 +66,13 @@ export default function NexusReadinessPanel() {
     const legalP = getJson(`${SEO_API}/api/conformite/scan?url=${encodeURIComponent(site)}&region=${m.legal}&lang=${lang}`).catch(() => null);
     const aeoP = getJson(`${SEO_API}/api/aeo/${encodeURIComponent(domain)}?lang=${lang}`).catch(() => null);
     const geoP = getJson(`${SEO_API}/api/geo/${encodeURIComponent(domain)}?lang=${lang}`).catch(() => null);
+    const repP = getJson(`${NEXUS_API}/api/nexus/reputation-check`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: site }),
+    }).catch(() => null);
     const sxoP = getJson(`${SEO_API}/api/sxo/${encodeURIComponent(domain)}?lang=${lang}`).catch(() => null);
-    const [trust, legal, aeo, geo, sxo] = await Promise.all([trustP, legalP, aeoP, geoP, sxoP]);
+    const [trust, legal, aeo, geo, sxo, rep] = await Promise.all([trustP, legalP, aeoP, geoP, sxoP, repP]);
     const none = tr("The check did not answer.", "La vérification n'a pas répondu.");
 
     const out: Dimension[] = [
@@ -75,9 +81,10 @@ export default function NexusReadinessPanel() {
       trust?.ok && trust.json?.ok ? trustDimFrom(trust.json.report, lang) : fail("trust", trust ? reason(trust) : none),
       aeo?.ok || geo?.ok ? seoAiFrom(aeo?.json?.aeo, geo?.json?.geo) : fail("seo_ai", aeo ? reason(aeo) : none),
       sxo?.ok ? uxFrom(sxo.json?.sxo) : fail("ux", sxo ? reason(sxo) : none),
-      REPUTATION_SOON,
+      rep?.ok && rep.json?.ok ? reputationDimFrom(rep.json.report, lang) : fail("reputation", rep ? reason(rep) : none),
     ];
     setDims(out);
+    setNotYet(rep?.ok && Array.isArray(rep.json?.report?.notYet) ? rep.json.report.notYet : []);
     if (out.every((d) => d.status !== "done")) setError(tr("No check could read this site.", "Aucune vérification n'a pu lire ce site."));
     setBusy(false);
   }
@@ -91,8 +98,8 @@ export default function NexusReadinessPanel() {
       <Card title="NEXUS Readiness Score">
         <p style={{ margin: "0 0 12px", opacity: 0.75, fontSize: 14, maxWidth: 760 }}>
           {tr(
-            "A full technical check of a site before it grows: legal compliance, advertising, trust, SEO and AI visibility, user experience and, soon, reputation. Each part comes from the NOXEL tool that already does it.",
-            "Le contrôle technique complet d'un site avant sa croissance : conformité légale, publicité, confiance, visibilité SEO et IA, expérience et, bientôt, réputation. Chaque partie vient de l'outil NOXEL qui le fait déjà."
+            "A full technical check of a site before it grows: legal compliance, advertising, trust, SEO and AI visibility, user experience and reputation. Each part comes from the NOXEL tool that already does it.",
+            "Le contrôle technique complet d'un site avant sa croissance : conformité légale, publicité, confiance, visibilité SEO et IA, expérience et réputation. Chaque partie vient de l'outil NOXEL qui le fait déjà."
           )}
         </p>
         <form onSubmit={run} style={{ display: "grid", gap: 10 }}>
@@ -125,8 +132,8 @@ export default function NexusReadinessPanel() {
               <span style={{ opacity: 0.7 }}>/ 100</span>
               <span style={{ opacity: 0.7, fontSize: 13 }}>
                 {tr(
-                  `Average of the ${dims.filter((d) => d.status === "done").length} parts measured. Reputation is not counted yet.`,
-                  `Moyenne des ${dims.filter((d) => d.status === "done").length} parties mesurées. La réputation ne compte pas encore.`
+                  `Average of the ${dims.filter((d) => d.status === "done").length} parts measured.`,
+                  `Moyenne des ${dims.filter((d) => d.status === "done").length} parties mesurées.`
                 )}
               </span>
             </div>
@@ -163,6 +170,12 @@ export default function NexusReadinessPanel() {
                   </li>
                 ))}
               </ol>
+            )}
+            {notYet.length > 0 && (
+              <p style={{ margin: "12px 0 0", fontSize: 13, opacity: 0.7 }}>
+                {tr("Reputation, not checked yet: ", "Réputation, pas encore vérifié : ")}
+                {notYet.map((n) => n[lang].toLowerCase()).join(", ")}.
+              </p>
             )}
             <p style={{ margin: "12px 0 0", fontSize: 12, opacity: 0.6 }}>
               {tr(

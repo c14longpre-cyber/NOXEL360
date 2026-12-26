@@ -3,7 +3,8 @@
  * Six dimensions, chacune lue chez l'outil NOXEL qui la fait déjà, sans la refaire ici :
  * conformité légale (NOXEL SEO, Conformité), conformité publicitaire et confiance (NEXUS),
  * visibilité SEO et IA (NOXEL SEO, AEO + GEO), expérience (NOXEL SEO, SXO : vitesse, mobile,
- * navigation, accessibilité de base) et réputation (à venir). Module pur : il reçoit les
+ * navigation, accessibilité de base) et réputation (NEXUS, première version : ce que le site
+ * dit de l'entreprise ; avis et annuaires pas encore vérifiés). Module pur : il reçoit les
  * réponses des outils et calcule les notes et le plan d'action.
  */
 export type T2 = { fr: string; en: string };
@@ -19,7 +20,7 @@ export const DIMENSIONS: { code: DimCode; label: T2; source: T2 }[] = [
   { code: "trust", label: { fr: "Confiance commerciale", en: "Business trust" }, source: { fr: "NEXUS, normes commerciales", en: "NEXUS, business standards" } },
   { code: "seo_ai", label: { fr: "Visibilité SEO et IA", en: "SEO and AI visibility" }, source: { fr: "NOXEL SEO, AEO et GEO", en: "NOXEL SEO, AEO and GEO" } },
   { code: "ux", label: { fr: "Expérience utilisateur", en: "User experience" }, source: { fr: "NOXEL SEO, SXO", en: "NOXEL SEO, SXO" } },
-  { code: "reputation", label: { fr: "Réputation numérique", en: "Online reputation" }, source: { fr: "À venir", en: "Coming soon" } },
+  { code: "reputation", label: { fr: "Réputation numérique", en: "Online reputation" }, source: { fr: "NEXUS, réputation (première version)", en: "NEXUS, reputation (first version)" } },
 ];
 
 /** Marchés proposés : région de NOXEL Conformité et régions publicitaires de NEXUS. */
@@ -96,6 +97,19 @@ export function uxFrom(sxo: any): Dimension {
 }
 
 export const REPUTATION_SOON: Dimension = { code: "reputation", score: null, status: "soon", actions: [] };
+
+/** Réputation : le score du rapport NEXUS (sans les points pas encore vérifiables). */
+export function reputationDimFrom(report: any, lang: Lang): Dimension {
+  const checks: any[] = Array.isArray(report?.checks) ? report.checks : [];
+  return {
+    code: "reputation",
+    status: typeof report?.score === "number" ? "done" : "error",
+    score: typeof report?.score === "number" ? report.score : null,
+    actions: checks
+      .filter((c) => c.status === "fail" || c.status === "warn")
+      .map((c) => ({ dim: "reputation" as const, priority: (c.status === "fail" ? 2 : 3) as 2 | 3, text: `${pick(c.label, lang)} : ${pick(c.detail, lang)}` })),
+  };
+}
 
 /** Score global : moyenne des dimensions mesurées (celles à venir ou en erreur ne comptent pas). */
 export function readinessScore(dims: Dimension[]): number | null {

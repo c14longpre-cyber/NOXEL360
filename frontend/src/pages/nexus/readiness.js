@@ -4,7 +4,7 @@ export const DIMENSIONS = [
     { code: "trust", label: { fr: "Confiance commerciale", en: "Business trust" }, source: { fr: "NEXUS, normes commerciales", en: "NEXUS, business standards" } },
     { code: "seo_ai", label: { fr: "Visibilité SEO et IA", en: "SEO and AI visibility" }, source: { fr: "NOXEL SEO, AEO et GEO", en: "NOXEL SEO, AEO and GEO" } },
     { code: "ux", label: { fr: "Expérience utilisateur", en: "User experience" }, source: { fr: "NOXEL SEO, SXO", en: "NOXEL SEO, SXO" } },
-    { code: "reputation", label: { fr: "Réputation numérique", en: "Online reputation" }, source: { fr: "À venir", en: "Coming soon" } },
+    { code: "reputation", label: { fr: "Réputation numérique", en: "Online reputation" }, source: { fr: "NEXUS, réputation (première version)", en: "NEXUS, reputation (first version)" } },
 ];
 /** Marchés proposés : région de NOXEL Conformité et régions publicitaires de NEXUS. */
 export const READINESS_MARKETS = [
@@ -73,6 +73,18 @@ export function uxFrom(sxo) {
     };
 }
 export const REPUTATION_SOON = { code: "reputation", score: null, status: "soon", actions: [] };
+/** Réputation : le score du rapport NEXUS (sans les points pas encore vérifiables). */
+export function reputationDimFrom(report, lang) {
+    const checks = Array.isArray(report?.checks) ? report.checks : [];
+    return {
+        code: "reputation",
+        status: typeof report?.score === "number" ? "done" : "error",
+        score: typeof report?.score === "number" ? report.score : null,
+        actions: checks
+            .filter((c) => c.status === "fail" || c.status === "warn")
+            .map((c) => ({ dim: "reputation", priority: (c.status === "fail" ? 2 : 3), text: `${pick(c.label, lang)} : ${pick(c.detail, lang)}` })),
+    };
+}
 /** Score global : moyenne des dimensions mesurées (celles à venir ou en erreur ne comptent pas). */
 export function readinessScore(dims) {
     const s = dims.filter((d) => d.status === "done" && typeof d.score === "number").map((d) => d.score);

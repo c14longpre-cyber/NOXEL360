@@ -55,3 +55,11 @@ test("domain for NOXEL SEO tools and markets", () => {
   assert.deepEqual(r.READINESS_MARKETS.map((m) => m.legal), ["qc", "ca", "eu", "us"]);
   assert.equal(r.DIMENSIONS.length, 6);
 });
+
+test("reputation dimension from the NEXUS report", () => {
+  const d = r.reputationDimFrom({ score: 60, checks: [{ status: "fail", label: { fr: "Profils sociaux liés", en: "" }, detail: { fr: "Aucun profil.", en: "" } }, { status: "ok", label: { fr: "x", en: "" }, detail: { fr: "", en: "" } }] }, "fr");
+  assert.equal(d.score, 60);
+  assert.equal(d.status, "done");
+  assert.deepEqual(d.actions.map((a) => [a.priority, a.text]), [[2, "Profils sociaux liés : Aucun profil."]]);
+  assert.equal(r.reputationDimFrom(null, "fr").status, "error");
+});
