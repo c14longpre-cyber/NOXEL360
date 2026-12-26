@@ -25,16 +25,18 @@ import NexusSimulatorPanel from "./nexus/NexusSimulatorPanel";
 import NexusProfilePanel from "./nexus/NexusProfilePanel";
 import NexusRegionalPanel from "./nexus/NexusRegionalPanel";
 import NexusAdRulesPanel from "./nexus/NexusAdRulesPanel";
+import NexusTrustPanel from "./nexus/NexusTrustPanel";
 import NexusProjectsPanel from "./nexus/NexusProjectsPanel";
 
 /** Onglets de NOXEL NEXUS. « languages » = l'ancien sélecteur pays/langues. */
-type NexusTab = "bilingual" | "projects" | "regional" | "adrules" | "simulator" | "profile" | "markets" | "holidays" | "site" | "languages" | "formats";
+type NexusTab = "bilingual" | "projects" | "regional" | "adrules" | "trust" | "simulator" | "profile" | "markets" | "holidays" | "site" | "languages" | "formats";
 
 const NEXUS_TABS: { id: NexusTab; en: string; fr: string }[] = [
   { id: "bilingual", en: "International check", fr: "Diagnostic international" },
   { id: "projects", en: "Client projects", fr: "Projets clients" },
   { id: "regional", en: "Regional content", fr: "Contenu régionalisé" },
   { id: "adrules", en: "Advertising standards", fr: "Normes publicitaires" },
+  { id: "trust", en: "Business standards and trust", fr: "Normes commerciales et confiance" },
   { id: "simulator", en: "Visitor simulator", fr: "Simulateur de visiteur" },
   { id: "profile", en: "International profile", fr: "Profil international" },
   { id: "markets", en: "Markets", fr: "Marchés" },
@@ -333,6 +335,7 @@ export default function NexusPage() {
       {tab === "projects" && <NexusProjectsPanel />}
       {tab === "regional" && <NexusRegionalPanel />}
       {tab === "adrules" && <NexusAdRulesPanel />}
+      {tab === "trust" && <NexusTrustPanel />}
       {tab === "simulator" && <NexusSimulatorPanel />}
       {tab === "profile" && <NexusProfilePanel />}
       {tab === "markets" && <NexusMarketsPanel />}

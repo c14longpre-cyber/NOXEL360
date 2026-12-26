@@ -35,7 +35,7 @@ app.use(
 
 // Diagnostic international NEXUS : appelable aussi depuis les autres sites
 // NOXEL (ex. NOXEL SEO), sans témoin. Monté AVANT le CORS général.
-// POST /api/nexus/bilingual-check
+// POST /api/nexus/bilingual-check, /api/nexus/trust-check
 app.use(
   "/api/nexus",
   cors({ origin: [...new Set([...allowedOrigins, ...NEXUS_PUBLIC_ORIGINS])], credentials: false, methods: ["POST"] }),
