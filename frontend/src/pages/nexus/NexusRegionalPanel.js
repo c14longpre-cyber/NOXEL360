@@ -5,6 +5,9 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
  * Compte obligatoire ; limite de textes par jour affichée.
  */
 import { useEffect, useState } from "react";
+import { checkAd } from "../../nexus-core/adCheck";
+import { MARKET_AD_REGIONS } from "../../nexus-core/adRules";
+import AdFindings from "./AdFindings";
 import { useAuthStore } from "../../auth/AuthStore";
 import { Card, GREEN, Pill, inputStyle, isFrench, tr } from "./ui";
 import { CONTENT_KINDS, MAX_STYLES, MAX_TEXT, MAX_VERSIONS, PRO_API, REGIONAL_TARGETS, WRITING_STYLES, styleLabel, targetKey, targetLabel } from "./proData";
@@ -109,7 +112,11 @@ export default function NexusRegionalPanel() {
                                             ? tr(`${versions} versions: ${MAX_VERSIONS} at most per request`, `${versions} versions : ${MAX_VERSIONS} au plus par demande`)
                                             : tr(`${versions} version(s)`, `${versions} version(s)`) }), quota?.configured && (_jsx("span", { style: { fontSize: 13, opacity: 0.7 }, children: tr(`${quota.remaining} of ${quota.limit} texts left today`, `${quota.remaining} textes sur ${quota.limit} restants aujourd'hui`) }))] })] }), error && _jsx("p", { style: { color: "#ff6b6b", margin: "12px 0 0" }, children: error }), saved && (_jsx("p", { style: { color: GREEN, margin: "12px 0 0", fontSize: 13 }, children: tr(`Styles and audience saved for ${saved}.`, `Styles et public gardés pour ${saved}.`) }))] }), results && (_jsx("div", { style: { display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }, children: results.map((r) => {
                     const key = `${targetKey(r)}:${r.style}`;
-                    return (_jsx(Card, { title: `${targetLabel(r, lang)} · ${styleLabel(r.style, lang)}`, children: r.text ? (_jsxs(_Fragment, { children: [_jsx("div", { style: { whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.55 }, lang: r.market === "CA-QC" ? "fr-CA" : r.lang, children: r.text }), r.informal.length > 0 && (_jsxs("p", { style: { color: "#ffc83c", fontSize: 13, margin: "10px 0 0" }, children: [tr("Informal words remain: ", "Mots familiers restants : "), r.informal.join(", ")] })), _jsx("div", { style: { marginTop: 10 }, children: _jsx(Pill, { onClick: () => copy(key, r.text), children: copied === key ? tr("Copied", "Copié") : tr("Copy", "Copier") }) })] })) : (_jsx("p", { style: { margin: 0, opacity: 0.75 }, children: r.error === "refused"
+                    return (_jsx(Card, { title: `${targetLabel(r, lang)} · ${styleLabel(r.style, lang)}`, children: r.text ? (_jsxs(_Fragment, { children: [_jsx("div", { style: { whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.55 }, lang: r.market === "CA-QC" ? "fr-CA" : r.lang, children: r.text }), (kind === "ad" || kind === "social") &&
+                                    (() => {
+                                        const f = checkAd(r.text, MARKET_AD_REGIONS[r.market] ?? []);
+                                        return f.length > 0 ? (_jsxs("div", { style: { marginTop: 10 }, children: [_jsx("div", { style: { fontSize: 12, opacity: 0.7, marginBottom: 4 }, children: tr("Advertising standards:", "Normes publicitaires :") }), _jsx(AdFindings, { findings: f, compact: true })] })) : null;
+                                    })(), r.informal.length > 0 && (_jsxs("p", { style: { color: "#ffc83c", fontSize: 13, margin: "10px 0 0" }, children: [tr("Informal words remain: ", "Mots familiers restants : "), r.informal.join(", ")] })), _jsx("div", { style: { marginTop: 10 }, children: _jsx(Pill, { onClick: () => copy(key, r.text), children: copied === key ? tr("Copied", "Copié") : tr("Copy", "Copier") }) })] })) : (_jsx("p", { style: { margin: 0, opacity: 0.75 }, children: r.error === "refused"
                                 ? tr("This text could not be adapted for this market.", "Ce texte n'a pas pu être adapté pour ce marché.")
                                 : tr("This version failed. It was not counted. Try again.", "Cette version a échoué. Elle n'a pas été comptée. Réessayez.") })) }, key));
                 }) }))] }));

@@ -19,6 +19,8 @@ import { rateLimit } from "express-rate-limit";
 import { resolveLanguage, SUBDIVISION_LANGUAGES } from "./core/resolve";
 import { CONFIDENCE_OF, HOLIDAY_NOTICE, HOLIDAY_REGIONS, HOLIDAY_SOURCES, holidaysFor, holidaysToIcs } from "./core/holidays";
 import { MARKETS, exportMarketProfile } from "./core/markets";
+import { AD_NOTICE, AD_REGIONS, MARKET_AD_REGIONS, adRegion } from "./core/adRules";
+import { checkAd } from "./core/adCheck";
 
 export const nexusPublicRouter = Router();
 
@@ -78,14 +80,14 @@ const iso2 = (v: unknown) => {
 const langOf = (v: unknown): "fr" | "en" => (String(v ?? "").toLowerCase().startsWith("fr") ? "fr" : "en");
 
 /** Version et liste des routes : lue par la page de statut https://noxel360.com/nexus/api/ */
-export const NEXUS_API_VERSION = "1.1.0";
+export const NEXUS_API_VERSION = "1.2.0";
 nexusPublicRouter.get("/", (_req: Request, res: Response) => {
   res.json({
     ok: true,
     service: "NOXEL NEXUS",
     version: NEXUS_API_VERSION,
     docs: "https://noxel360.com/nexus/api/",
-    endpoints: ["/resolve", "/countries/:iso2", "/holidays", "/holidays.ics", "/markets"],
+    endpoints: ["/resolve", "/countries/:iso2", "/holidays", "/holidays.ics", "/markets", "/ad-rules", "/ad-check"],
   });
 });
 
@@ -142,5 +144,40 @@ nexusPublicRouter.get("/markets", (req: Request, res: Response) => {
     .map((s) => s.trim().toUpperCase())
     .filter(Boolean);
   if (!codes.length) return res.json({ ok: true, markets: MARKETS });
-  return res.json({ ok: true, ...exportMarketProfile(codes, langOf(req.query.lang)) });
+  const lang = langOf(req.query.lang);
+  const profile = exportMarketProfile(codes, lang);
+  // Normes publicitaires du marché (v3) : sujet, règle et source, pour NOXEL MARKETING.
+  const markets = profile.markets.map((m) => ({
+    ...m,
+    advertising: (MARKET_AD_REGIONS[m.code] ?? []).flatMap((r) =>
+      (adRegion(r)?.rules ?? []).map((rule) => ({ region: r, topic: rule.topic[lang], rule: rule.rule[lang], source: rule.source, risk: rule.risk, confidence: rule.confidence }))
+    ),
+  }));
+  return res.json({ ok: true, ...profile, markets });
+});
+
+/** GET /api/nexus/v1/ad-rules?regions=CA-QC,US&lang=fr — normes publicitaires par région, avec sources. */
+nexusPublicRouter.get("/ad-rules", (req: Request, res: Response) => {
+  const lang = langOf(req.query.lang);
+  const wanted = String(req.query.regions ?? "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
+  const regions = AD_REGIONS.filter((r) => !wanted.length || wanted.includes(r.code)).map((r) => ({
+    code: r.code,
+    name: r.name[lang],
+    rules: r.rules.map((x) => ({ id: x.id, topic: x.topic[lang], rule: x.rule[lang], correction: x.correction?.[lang] ?? null, source: x.source, checked: x.checked, confidence: x.confidence, risk: x.risk })),
+  }));
+  res.json({ ok: true, notice: AD_NOTICE[lang], regions });
+});
+
+/**
+ * GET /api/nexus/v1/ad-check?text=…&regions=CA-QC,US&paid=1&children=1&retouched=1
+ * Vérificateur d'annonce : risques par région (texte de 2000 caractères au plus).
+ */
+nexusPublicRouter.get("/ad-check", (req: Request, res: Response) => {
+  const text = String(req.query.text ?? "").trim();
+  if (!text || text.length > 2000) return res.status(400).json({ ok: false, error: "Missing or too long text (max 2000)" });
+  const known = new Set(AD_REGIONS.map((r) => r.code));
+  const regions = String(req.query.regions ?? "").split(",").map((s) => s.trim().toUpperCase()).filter((r) => known.has(r));
+  if (!regions.length) return res.status(400).json({ ok: false, error: "Unknown regions", regions: [...known] });
+  const flag = (v: unknown) => v === "1" || v === "true";
+  res.json({ ok: true, findings: checkAd(text, regions, { paid: flag(req.query.paid), children: flag(req.query.children), retouched: flag(req.query.retouched) }) });
 });

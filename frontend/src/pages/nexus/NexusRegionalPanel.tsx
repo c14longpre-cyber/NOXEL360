@@ -4,6 +4,9 @@
  * Compte obligatoire ; limite de textes par jour affichée.
  */
 import { useEffect, useState } from "react";
+import { checkAd } from "../../nexus-core/adCheck";
+import { MARKET_AD_REGIONS } from "../../nexus-core/adRules";
+import AdFindings from "./AdFindings";
 import { useAuthStore } from "../../auth/AuthStore";
 import { Card, GREEN, Pill, inputStyle, isFrench, tr } from "./ui";
 import { CONTENT_KINDS, MAX_STYLES, MAX_TEXT, MAX_VERSIONS, PRO_API, REGIONAL_TARGETS, WRITING_STYLES, styleLabel, targetKey, targetLabel } from "./proData";
@@ -216,6 +219,16 @@ export default function NexusRegionalPanel() {
                     <div style={{ whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.55 }} lang={r.market === "CA-QC" ? "fr-CA" : r.lang}>
                       {r.text}
                     </div>
+                    {(kind === "ad" || kind === "social") &&
+                      (() => {
+                        const f = checkAd(r.text!, MARKET_AD_REGIONS[r.market] ?? []);
+                        return f.length > 0 ? (
+                          <div style={{ marginTop: 10 }}>
+                            <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 4 }}>{tr("Advertising standards:", "Normes publicitaires :")}</div>
+                            <AdFindings findings={f} compact />
+                          </div>
+                        ) : null;
+                      })()}
                     {r.informal.length > 0 && (
                       <p style={{ color: "#ffc83c", fontSize: 13, margin: "10px 0 0" }}>
                         {tr("Informal words remain: ", "Mots familiers restants : ")}

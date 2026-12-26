@@ -248,3 +248,25 @@ test("daily limit: per account and for all accounts together", async () => {
   assert.equal((await aiUsedToday("u-limit")).mine, 25);
   assert.equal(await reserveAi("u-other", 5, 30, (await aiUsedToday("x")).all + 4), false);
 });
+
+test("public API: advertising standards, ad check and markets carry the ad rules", async () => {
+  const { nexusPublicRouter } = require("../dist/nexus/public.routes.js");
+  const app = express();
+  app.use("/v1", nexusPublicRouter);
+  const s = app.listen(0);
+  await new Promise((r) => s.once("listening", r));
+  const base = `http://127.0.0.1:${s.address().port}/v1`;
+  try {
+    const rules = await (await fetch(`${base}/ad-rules?regions=CA-QC,EU&lang=fr`)).json();
+    assert.deepEqual(rules.regions.map((r) => r.code), ["CA-QC", "EU"]);
+    assert.ok(rules.regions[0].rules[0].source.url.startsWith("https://"));
+    const check = await (await fetch(`${base}/ad-check?regions=CN&text=${encodeURIComponent("Le meilleur thé du monde")}`)).json();
+    assert.equal(check.findings[0].code, "superlative");
+    assert.equal((await fetch(`${base}/ad-check?regions=ZZ&text=x`)).status, 400);
+    const m = await (await fetch(`${base}/markets?codes=CA-QC&lang=fr`)).json();
+    assert.ok(m.markets[0].advertising.some((a) => a.region === "CA-QC" && /français/.test(a.rule)));
+    assert.ok(m.markets[0].advertising.some((a) => a.region === "CA"));
+  } finally {
+    s.close();
+  }
+});
