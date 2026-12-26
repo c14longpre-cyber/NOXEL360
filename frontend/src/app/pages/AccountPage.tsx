@@ -6,6 +6,7 @@ import NoxelAccountIcon from "../../components/NoxelAccountIcon";
 import { useModulesIndex } from "../modules/useModulesIndex";
 import { useI18n } from "@/useI18n";
 import { HudButton } from "@/components/hud/HudButton";
+import { useRegionFormat } from "@/region/useRegionFormat";
 
 /**
  * Page Compte : n'affiche que ce que le backend connaît vraiment, c'est-à-dire
@@ -14,20 +15,11 @@ import { HudButton } from "@/components/hud/HudButton";
  * (NOXEL SEO, NOXEL FORGE) garde son compte et ses prix sur son propre site.
  * Jamais de compte de démonstration à la place d'un vrai.
  */
-function formatDate(value: string | null | undefined, locale: string): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  try {
-    return date.toLocaleString(locale || undefined, { dateStyle: "medium", timeStyle: "short" });
-  } catch {
-    return date.toLocaleString();
-  }
-}
-
 export default function AccountPage() {
   const { user, isAuthenticated, loading, refreshAuth } = useAuthStore();
-  const { t, language } = useI18n();
+  const { t } = useI18n();
+  // NOXEL NEXUS : date au format de la langue et de la région du visiteur (ex. fr-CA).
+  const { formatDateTime } = useRegionFormat();
   const modules = useModulesIndex();
 
   return (
@@ -89,7 +81,7 @@ export default function AccountPage() {
                 <br />
                 <strong>{t("account.email")}:</strong> {user.email ?? "—"}
                 <br />
-                <strong>{t("account.lastLogin")}:</strong> {formatDate(user.lastLoginAt, language)}
+                <strong>{t("account.lastLogin")}:</strong> {formatDateTime(user.lastLoginAt)}
               </p>
             ) : (
               <div className="nx-card__text" style={{ display: "flex", flexDirection: "column", gap: 12 }}>

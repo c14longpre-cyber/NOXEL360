@@ -36,6 +36,10 @@ CREATE TABLE IF NOT EXISTS users (
   last_login_at    TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS users_email_normalized_idx ON users (email_normalized);
+-- NOXEL NEXUS (26 déc. 2026) : langue et région choisies, gardées avec le compte.
+-- Colonnes vides au départ : aucune donnée existante n'est modifiée.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_language TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_region   TEXT;
 
 CREATE TABLE IF NOT EXISTS user_identities (
   id                      TEXT PRIMARY KEY,

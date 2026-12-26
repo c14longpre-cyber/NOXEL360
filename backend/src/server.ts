@@ -61,6 +61,7 @@ app.get("/api/health", (_req, res) => {
 // GET  /api/auth/:provider/callback
 // GET  /api/auth/session (also aliased as /api/auth/me)
 // POST /api/auth/logout
+// PATCH /api/auth/preferences (langue et région NOXEL NEXUS)
 // POST /api/auth/resolve-existing-email
 app.use("/api/auth", authRouter);
 

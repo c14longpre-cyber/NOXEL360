@@ -40,6 +40,15 @@ export type AuthUser = {
   createdAt: string;
   updatedAt: string;
   lastLoginAt: string | null;
+  /** NOXEL NEXUS : langue gardée avec le compte (null = jamais choisie). */
+  preferredLanguage: string | null;
+  /** NOXEL NEXUS : région gardée avec le compte (ISO alpha-2). */
+  preferredRegion: string | null;
+};
+
+export type AccountPreferences = {
+  language?: string | null;
+  region?: string | null;
 };
 
 type AuthSessionResponse = {
@@ -55,6 +64,8 @@ type AuthSessionResponse = {
     createdAt: string;
     updatedAt: string;
     lastLoginAt: string | null;
+    preferredLanguage?: string | null;
+    preferredRegion?: string | null;
   } | null;
   providers?: ConnectedProvider[];
   error?: string;
@@ -71,6 +82,8 @@ type AuthContextValue = {
   ) => void;
   logout: () => Promise<void>;
   refreshAuth: () => Promise<void>;
+  /** Garde la langue et/ou la région avec le compte (sans effet hors connexion). */
+  savePreferences: (prefs: AccountPreferences) => Promise<boolean>;
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -105,6 +118,8 @@ function mapBackendUser(
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
     lastLoginAt: user.lastLoginAt,
+    preferredLanguage: user.preferredLanguage ?? null,
+    preferredRegion: user.preferredRegion ?? null,
   };
 }
 
@@ -316,6 +331,43 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }
 
+  async function savePreferences(prefs: AccountPreferences): Promise<boolean> {
+    if (!user || !API_BASE || !ENABLE_REMOTE_AUTH) return false;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/preferences`, {
+        method: "PATCH",
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(prefs),
+      });
+      const json = await parseJsonResponse<{
+        ok: boolean;
+        preferences?: { language: string | null; region: string | null };
+      }>(res);
+      if (!res.ok || !json?.ok || !json.preferences) return false;
+
+      const saved = json.preferences;
+      setUser((prev) => {
+        if (!prev) return prev;
+        const next = {
+          ...prev,
+          preferredLanguage: saved.language,
+          preferredRegion: saved.region,
+        };
+        writeStoredOAuthUser(next);
+        return next;
+      });
+      return true;
+    } catch (error) {
+      devWarn("savePreferences failed.", error);
+      return false;
+    }
+  }
+
   useEffect(() => {
     void refreshAuth();
   }, []);
@@ -329,6 +381,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       loginWithProvider,
       logout,
       refreshAuth,
+      savePreferences,
     }),
     [user, providers, loading]
   );

@@ -116,6 +116,27 @@ function setAttr(html, re, value, label) {
   return html.replace(re, (_m, a, b) => `${a}${value}${b}`);
 }
 
+/** NEXUS_ENABLED (src/app/modules/features.ts), lu comme dans build-sitemap.mjs. */
+export function nexusEnabled() {
+  const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "src/app/modules/features.ts");
+  const m = fs.readFileSync(file, "utf8").match(/export const NEXUS_ENABLED\b[^=]*=\s*(true|false)/);
+  if (!m) throw new Error("route-pages : NEXUS_ENABLED introuvable dans src/app/modules/features.ts");
+  return m[1] === "true";
+}
+
+/**
+ * NEXUS caché (NEXUS_ENABLED = false) : /nexus.html reçoit noindex et le texte
+ * de secours du tableau de bord ne renvoie plus vers /nexus.
+ */
+function applyFlags(page, enabled) {
+  if (enabled) return page;
+  if (page.route === "nexus") return { ...page, noindex: true };
+  if (page.route === "dashboard") {
+    return { ...page, body: page.body.replace(/\n\s*<p [^\n]*<strong>NOXEL NEXUS<\/strong>[^\n]*<\/p>/, "") };
+  }
+  return page;
+}
+
 export function renderRoute(indexHtml, page) {
   const url = `${ORIGIN}/${page.route}`;
   let html = indexHtml;
@@ -138,13 +159,17 @@ export function renderRoute(indexHtml, page) {
   const mainRe = /(<div id="root">[\s\S]*?<main[^>]*>)[\s\S]*?(<\/main>)/;
   if (!mainRe.test(html)) throw new Error("route-pages: <main> de secours introuvable");
   html = html.replace(mainRe, (_m, a, b) => `${a}${page.body}\n      ${b}`);
+  if (page.noindex) {
+    html = html.replace(/(<title>)/, '<meta name="robots" content="noindex" />\n    $1');
+  }
   return html;
 }
 
 export function writeRoutePages(dist) {
   const indexHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  const enabled = nexusEnabled();
   for (const page of ROUTE_PAGES) {
-    fs.writeFileSync(path.join(dist, `${page.route}.html`), renderRoute(indexHtml, page));
+    fs.writeFileSync(path.join(dist, `${page.route}.html`), renderRoute(indexHtml, applyFlags(page, enabled)));
   }
 }
 

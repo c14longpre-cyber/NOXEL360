@@ -6,6 +6,7 @@ import { ConsentedAnalytics } from "./components/consent/ConsentedAnalytics";
 import { AuthProvider } from "./auth/AuthStore";
 import { LanguageProvider } from "./language/LanguageStore";
 import { RegionProvider } from "./region/RegionStore";
+import AccountPreferencesSync from "./account/AccountPreferencesSync";
 import "./index.css";
 import "./styles/noxel-standard.css";
 import "./noxel-shell.css";
@@ -17,6 +18,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                       <LanguageProvider>
               <RegionProvider>
                 <App />
+                <AccountPreferencesSync />
                 <ConsentedAnalytics />
               </RegionProvider>
             </LanguageProvider>

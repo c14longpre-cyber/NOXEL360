@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   getSession,
+  patchPreferences,
   handleOAuthCallback,
   postLogout,
   postResolveExistingEmail,
@@ -13,6 +14,7 @@ export const authRouter = Router();
 authRouter.get("/session", sessionLimiter, getSession);
 authRouter.get("/me", sessionLimiter, getSession);
 authRouter.post("/logout", sessionLimiter, postLogout);
+authRouter.patch("/preferences", sessionLimiter, patchPreferences);
 authRouter.post("/resolve-existing-email", linkLimiter, postResolveExistingEmail);
 
 authRouter.get("/:provider/start", oauthLimiter, startOAuth);

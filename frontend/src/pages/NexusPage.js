@@ -11,6 +11,11 @@ import { INDIGENOUS_BY_ISO2 } from "../language/nexus/indigenous";
 import { LANGUAGE_CATALOG, getLanguageOption, hasFullTranslation, } from "../i18n/languageCatalog";
 import TranslationStatusBanner from "../components/TranslationStatusBanner";
 import NoxelTopbar from "../components/NoxelTopbar";
+import NexusFormatsPanel from "./nexus/NexusFormatsPanel";
+const NEXUS_TABS = [
+    { id: "languages", en: "Languages & countries", fr: "Langues et pays" },
+    { id: "formats", en: "Formats", fr: "Formats" },
+];
 // Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
 const tr = (en, f) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 /**
@@ -82,6 +87,16 @@ export default function NexusPage() {
     const [query, setQuery] = useState("");
     const [region, setRegion] = useState("all");
     const [selectedIso, setSelectedIso] = useState("CA");
+    const [tab, setTab] = useState(() => {
+        const fromHash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+        return (NEXUS_TABS.some((x) => x.id === fromHash) ? fromHash : "languages");
+    });
+    function pickTab(next) {
+        setTab(next);
+        if (typeof window !== "undefined") {
+            window.history.replaceState(null, "", next === "languages" ? window.location.pathname : `#${next}`);
+        }
+    }
     const listRef = useRef(null);
     const filteredCountries = useMemo(() => {
         const q = query.trim().toLowerCase();
@@ -210,161 +225,173 @@ export default function NexusPage() {
                                     opacity: 0.7,
                                     letterSpacing: "0.18em",
                                     textTransform: "uppercase",
-                                }, children: "NOXEL360 \u00B7 NEXUS" }), _jsx("h1", { style: { margin: "6px 0 0", fontSize: 32, lineHeight: 1.15 }, children: t("nexus.page.title") }), _jsx("p", { style: { margin: "6px 0 0", opacity: 0.72, maxWidth: 640 }, children: t("nexus.page.subtitle") })] }), _jsx(HudButton, { action: "undo", compact: true, label: hudLabel(t("nexus.back")), style: { color: "white" }, onClick: () => nav("/dashboard") })] }), _jsxs("div", { style: { flex: 1, overflowY: "auto", padding: "0 24px 24px 24px" }, children: [_jsxs("div", { style: {
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 10,
-                            padding: "8px 14px",
-                            borderRadius: 999,
-                            border: "1px solid rgba(61,220,132,0.5)",
-                            background: "rgba(61,220,132,0.08)",
-                            marginBottom: 20,
-                        }, children: [_jsx("span", { style: { fontSize: 18 }, children: currentLanguage.flag }), _jsxs("span", { style: { fontWeight: 600 }, children: [t("language.selector.current"), ": ", currentLanguage.label] }), _jsxs("span", { style: { opacity: 0.7 }, children: ["(", currentLanguage.nativeLabel, ")"] }), currentLanguage.indigenous && (_jsx("span", { style: {
-                                    fontSize: 11,
-                                    padding: "2px 8px",
-                                    borderRadius: 999,
-                                    background: "rgba(112,42,165,0.22)",
-                                    border: "1px solid rgba(112,42,165,0.55)",
-                                }, children: t("nexus.indigenousBadge", undefined, "Indigenous") }))] }), _jsxs("div", { style: {
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: 12,
-                            marginBottom: 20,
-                            alignItems: "center",
-                        }, children: [_jsx("input", { type: "text", value: query, onChange: (e) => setQuery(e.target.value), placeholder: t("nexus.search.placeholder"), style: {
-                                    flex: "1 1 260px",
-                                    minWidth: 200,
-                                    padding: "12px 16px",
+                                }, children: "NOXEL360 \u00B7 NEXUS" }), _jsx("h1", { style: { margin: "6px 0 0", fontSize: 32, lineHeight: 1.15 }, children: t("nexus.page.title") }), _jsx("p", { style: { margin: "6px 0 0", opacity: 0.72, maxWidth: 640 }, children: t("nexus.page.subtitle") })] }), _jsx(HudButton, { action: "undo", compact: true, label: hudLabel(t("nexus.back")), style: { color: "white" }, onClick: () => nav("/dashboard") })] }), _jsxs("div", { style: { flex: 1, overflowY: "auto", padding: "0 24px 24px 24px" }, children: [_jsx("nav", { "aria-label": tr("NEXUS tools", "Outils NEXUS"), role: "tablist", style: { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }, children: NEXUS_TABS.map((x) => {
+                            const active = tab === x.id;
+                            return (_jsx("button", { type: "button", role: "tab", "aria-selected": active, onClick: () => pickTab(x.id), style: {
+                                    padding: "10px 16px",
                                     borderRadius: 12,
-                                    border: "1px solid rgba(255,255,255,0.14)",
-                                    background: "rgba(255,255,255,0.05)",
+                                    border: active ? "1px solid rgba(168,85,247,0.9)" : "1px solid rgba(255,255,255,0.14)",
+                                    background: active ? "rgba(168,85,247,0.18)" : "rgba(255,255,255,0.04)",
                                     color: "white",
-                                    fontSize: 15,
-                                    outline: "none",
-                                } }), _jsx("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" }, children: REGION_FILTERS.map((r) => {
-                                    const active = region === r.id;
-                                    return (_jsx("button", { type: "button", onClick: () => setRegion(r.id), style: {
-                                            padding: "10px 14px",
+                                    cursor: "pointer",
+                                    fontSize: 14,
+                                    fontWeight: 600,
+                                }, children: tr(x.en, x.fr) }, x.id));
+                        }) }), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 10,
+                                    padding: "8px 14px",
+                                    borderRadius: 999,
+                                    border: "1px solid rgba(61,220,132,0.5)",
+                                    background: "rgba(61,220,132,0.08)",
+                                    marginBottom: 20,
+                                }, children: [_jsx("span", { style: { fontSize: 18 }, children: currentLanguage.flag }), _jsxs("span", { style: { fontWeight: 600 }, children: [t("language.selector.current"), ": ", currentLanguage.label] }), _jsxs("span", { style: { opacity: 0.7 }, children: ["(", currentLanguage.nativeLabel, ")"] }), currentLanguage.indigenous && (_jsx("span", { style: {
+                                            fontSize: 11,
+                                            padding: "2px 8px",
                                             borderRadius: 999,
-                                            border: active
-                                                ? "1px solid rgba(61,220,132,0.9)"
-                                                : "1px solid rgba(255,255,255,0.14)",
-                                            background: active
-                                                ? "rgba(61,220,132,0.14)"
-                                                : "rgba(255,255,255,0.04)",
+                                            background: "rgba(112,42,165,0.22)",
+                                            border: "1px solid rgba(112,42,165,0.55)",
+                                        }, children: t("nexus.indigenousBadge", undefined, "Indigenous") }))] }), _jsxs("div", { style: {
+                                    display: "flex",
+                                    flexWrap: "wrap",
+                                    gap: 12,
+                                    marginBottom: 20,
+                                    alignItems: "center",
+                                }, children: [_jsx("input", { type: "text", value: query, onChange: (e) => setQuery(e.target.value), placeholder: t("nexus.search.placeholder"), style: {
+                                            flex: "1 1 260px",
+                                            minWidth: 200,
+                                            padding: "12px 16px",
+                                            borderRadius: 12,
+                                            border: "1px solid rgba(255,255,255,0.14)",
+                                            background: "rgba(255,255,255,0.05)",
                                             color: "white",
-                                            cursor: "pointer",
-                                            fontSize: 13,
-                                            fontWeight: 600,
-                                        }, children: t(r.labelKey, undefined, r.fallback) }, r.id));
-                                }) })] }), _jsxs("div", { style: {
-                            display: "grid",
-                            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.2fr)",
-                            gap: 16,
-                            marginBottom: 24,
-                        }, children: [_jsxs("div", { ref: listRef, style: {
+                                            fontSize: 15,
+                                            outline: "none",
+                                        } }), _jsx("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" }, children: REGION_FILTERS.map((r) => {
+                                            const active = region === r.id;
+                                            return (_jsx("button", { type: "button", onClick: () => setRegion(r.id), style: {
+                                                    padding: "10px 14px",
+                                                    borderRadius: 999,
+                                                    border: active
+                                                        ? "1px solid rgba(61,220,132,0.9)"
+                                                        : "1px solid rgba(255,255,255,0.14)",
+                                                    background: active
+                                                        ? "rgba(61,220,132,0.14)"
+                                                        : "rgba(255,255,255,0.04)",
+                                                    color: "white",
+                                                    cursor: "pointer",
+                                                    fontSize: 13,
+                                                    fontWeight: 600,
+                                                }, children: t(r.labelKey, undefined, r.fallback) }, r.id));
+                                        }) })] }), _jsxs("div", { style: {
+                                    display: "grid",
+                                    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.2fr)",
+                                    gap: 16,
+                                    marginBottom: 24,
+                                }, children: [_jsxs("div", { ref: listRef, style: {
+                                            borderRadius: 20,
+                                            border: "1px solid rgba(255,255,255,0.1)",
+                                            background: "rgba(255,255,255,0.03)",
+                                            padding: 8,
+                                            maxHeight: 560,
+                                            overflowY: "auto",
+                                        }, children: [_jsxs("div", { style: {
+                                                    padding: "8px 12px",
+                                                    fontSize: 12,
+                                                    opacity: 0.7,
+                                                    textTransform: "uppercase",
+                                                    letterSpacing: "0.1em",
+                                                }, children: [t("nexus.list.heading"), " (", filteredCountries.length, ")"] }), filteredCountries.length === 0 && (_jsx("div", { style: { padding: 16, opacity: 0.6, fontSize: 14 }, children: t("nexus.list.empty") })), filteredCountries.map((c) => {
+                                                const active = c.iso2.toUpperCase() === selectedIso.toUpperCase();
+                                                const hasIndigenous = (INDIGENOUS_BY_ISO2[c.iso2.toUpperCase()] || []).length > 0;
+                                                return (_jsxs("button", { type: "button", "data-iso": c.iso2.toUpperCase(), onClick: () => setSelectedIso(c.iso2.toUpperCase()), style: {
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        gap: 12,
+                                                        width: "100%",
+                                                        textAlign: "start",
+                                                        padding: "10px 12px",
+                                                        borderRadius: 10,
+                                                        border: "none",
+                                                        background: active ? "rgba(61,220,132,0.14)" : "transparent",
+                                                        color: "white",
+                                                        cursor: "pointer",
+                                                    }, onMouseEnter: (e) => {
+                                                        if (!active)
+                                                            e.currentTarget.style.background = "rgba(255,255,255,0.05)";
+                                                    }, onMouseLeave: (e) => {
+                                                        if (!active)
+                                                            e.currentTarget.style.background = "transparent";
+                                                    }, children: [c.flag && (_jsx("img", { src: c.flag, alt: "", loading: "lazy", style: {
+                                                                width: 28,
+                                                                height: 20,
+                                                                objectFit: "cover",
+                                                                borderRadius: 3,
+                                                                border: "1px solid rgba(255,255,255,0.1)",
+                                                                flex: "0 0 auto",
+                                                            } })), _jsxs("div", { style: { flex: 1, minWidth: 0 }, children: [_jsx("div", { style: {
+                                                                        fontWeight: 600,
+                                                                        fontSize: 14,
+                                                                        whiteSpace: "nowrap",
+                                                                        overflow: "hidden",
+                                                                        textOverflow: "ellipsis",
+                                                                    }, children: c.name }), _jsxs("div", { style: {
+                                                                        fontSize: 11,
+                                                                        opacity: 0.65,
+                                                                        whiteSpace: "nowrap",
+                                                                        overflow: "hidden",
+                                                                        textOverflow: "ellipsis",
+                                                                    }, children: [c.iso2, " \u00B7 ", c.region || "—"] })] }), hasIndigenous && (_jsx("span", { title: t("nexus.indigenousLanguagesAvailable", undefined, "Indigenous languages available"), style: {
+                                                                fontSize: 10,
+                                                                padding: "2px 6px",
+                                                                borderRadius: 999,
+                                                                background: "rgba(112,42,165,0.22)",
+                                                                border: "1px solid rgba(112,42,165,0.55)",
+                                                                flex: "0 0 auto",
+                                                            }, children: "\u2605" })), active && (_jsx("span", { style: {
+                                                                color: "rgb(61,220,132)",
+                                                                fontWeight: 700,
+                                                                fontSize: 16,
+                                                            }, children: "\u2713" }))] }, c.iso2));
+                                            })] }), _jsx("div", { style: {
+                                            borderRadius: 20,
+                                            border: "1px solid rgba(255,255,255,0.1)",
+                                            background: "rgba(255,255,255,0.04)",
+                                            padding: 20,
+                                            maxHeight: 560,
+                                            overflowY: "auto",
+                                        }, children: !selectedCountry ? (_jsx("div", { style: { opacity: 0.6 }, children: t("language.selector.selectCountry") })) : (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        gap: 16,
+                                                        marginBottom: 16,
+                                                    }, children: [selectedCountry.flag && (_jsx("img", { src: selectedCountry.flag, alt: selectedCountry.name, style: {
+                                                                width: 72,
+                                                                height: 48,
+                                                                objectFit: "cover",
+                                                                borderRadius: 8,
+                                                                border: "1px solid rgba(255,255,255,0.12)",
+                                                            } })), _jsxs("div", { style: { minWidth: 0 }, children: [_jsx("h2", { style: { margin: 0, fontSize: 24 }, children: selectedCountry.name }), _jsxs("div", { style: { opacity: 0.7, fontSize: 13 }, children: [selectedCountry.iso2, " \u00B7 ", selectedCountry.iso3 || "—", " \u00B7", " ", selectedCountry.region || "—"] })] })] }), _jsxs("div", { style: {
+                                                        display: "grid",
+                                                        gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+                                                        gap: 8,
+                                                        fontSize: 13,
+                                                        marginBottom: 18,
+                                                    }, children: [_jsx(InfoRow, { label: t("language.selector.capital"), value: selectedCountry.capital }), _jsx(InfoRow, { label: t("language.selector.subregion"), value: selectedCountry.subregion }), _jsx(InfoRow, { label: t("language.selector.domain"), value: selectedCountry.domain }), _jsx(InfoRow, { label: t("language.selector.currency"), value: selectedCountry.currencyCode
+                                                                ? `${selectedCountry.currencySymbol || ""} ${selectedCountry.currencyCode}`.trim()
+                                                                : undefined })] }), _jsx(LanguageSection, { title: t("language.selector.officialLanguages"), emptyLabel: "\u2014", choices: officialChoices, activeCode: language, onPick: setLanguage, accentColor: "rgba(61,220,132,0.9)", accentBg: "rgba(61,220,132,0.14)" }), indigenousChoices.length > 0 && (_jsx("div", { style: { marginTop: 18 }, children: _jsx(LanguageSection, { title: t("language.selector.indigenousLanguages"), subtitle: t("nexus.indigenousRespect", undefined, "Languages of First Peoples and ancestral communities. Click any to set it as your interface language."), emptyLabel: "\u2014", choices: indigenousChoices, activeCode: language, onPick: setLanguage, accentColor: "rgba(112,42,165,0.9)", accentBg: "rgba(112,42,165,0.18)", showNation: true }) }))] })) })] }), _jsxs("div", { style: {
                                     borderRadius: 20,
                                     border: "1px solid rgba(255,255,255,0.1)",
                                     background: "rgba(255,255,255,0.03)",
-                                    padding: 8,
-                                    maxHeight: 560,
-                                    overflowY: "auto",
-                                }, children: [_jsxs("div", { style: {
-                                            padding: "8px 12px",
+                                    padding: 16,
+                                }, children: [_jsx("div", { style: {
                                             fontSize: 12,
                                             opacity: 0.7,
                                             textTransform: "uppercase",
                                             letterSpacing: "0.1em",
-                                        }, children: [t("nexus.list.heading"), " (", filteredCountries.length, ")"] }), filteredCountries.length === 0 && (_jsx("div", { style: { padding: 16, opacity: 0.6, fontSize: 14 }, children: t("nexus.list.empty") })), filteredCountries.map((c) => {
-                                        const active = c.iso2.toUpperCase() === selectedIso.toUpperCase();
-                                        const hasIndigenous = (INDIGENOUS_BY_ISO2[c.iso2.toUpperCase()] || []).length > 0;
-                                        return (_jsxs("button", { type: "button", "data-iso": c.iso2.toUpperCase(), onClick: () => setSelectedIso(c.iso2.toUpperCase()), style: {
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 12,
-                                                width: "100%",
-                                                textAlign: "start",
-                                                padding: "10px 12px",
-                                                borderRadius: 10,
-                                                border: "none",
-                                                background: active ? "rgba(61,220,132,0.14)" : "transparent",
-                                                color: "white",
-                                                cursor: "pointer",
-                                            }, onMouseEnter: (e) => {
-                                                if (!active)
-                                                    e.currentTarget.style.background = "rgba(255,255,255,0.05)";
-                                            }, onMouseLeave: (e) => {
-                                                if (!active)
-                                                    e.currentTarget.style.background = "transparent";
-                                            }, children: [c.flag && (_jsx("img", { src: c.flag, alt: "", loading: "lazy", style: {
-                                                        width: 28,
-                                                        height: 20,
-                                                        objectFit: "cover",
-                                                        borderRadius: 3,
-                                                        border: "1px solid rgba(255,255,255,0.1)",
-                                                        flex: "0 0 auto",
-                                                    } })), _jsxs("div", { style: { flex: 1, minWidth: 0 }, children: [_jsx("div", { style: {
-                                                                fontWeight: 600,
-                                                                fontSize: 14,
-                                                                whiteSpace: "nowrap",
-                                                                overflow: "hidden",
-                                                                textOverflow: "ellipsis",
-                                                            }, children: c.name }), _jsxs("div", { style: {
-                                                                fontSize: 11,
-                                                                opacity: 0.65,
-                                                                whiteSpace: "nowrap",
-                                                                overflow: "hidden",
-                                                                textOverflow: "ellipsis",
-                                                            }, children: [c.iso2, " \u00B7 ", c.region || "—"] })] }), hasIndigenous && (_jsx("span", { title: t("nexus.indigenousLanguagesAvailable", undefined, "Indigenous languages available"), style: {
-                                                        fontSize: 10,
-                                                        padding: "2px 6px",
-                                                        borderRadius: 999,
-                                                        background: "rgba(112,42,165,0.22)",
-                                                        border: "1px solid rgba(112,42,165,0.55)",
-                                                        flex: "0 0 auto",
-                                                    }, children: "\u2605" })), active && (_jsx("span", { style: {
-                                                        color: "rgb(61,220,132)",
-                                                        fontWeight: 700,
-                                                        fontSize: 16,
-                                                    }, children: "\u2713" }))] }, c.iso2));
-                                    })] }), _jsx("div", { style: {
-                                    borderRadius: 20,
-                                    border: "1px solid rgba(255,255,255,0.1)",
-                                    background: "rgba(255,255,255,0.04)",
-                                    padding: 20,
-                                    maxHeight: 560,
-                                    overflowY: "auto",
-                                }, children: !selectedCountry ? (_jsx("div", { style: { opacity: 0.6 }, children: t("language.selector.selectCountry") })) : (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 16,
-                                                marginBottom: 16,
-                                            }, children: [selectedCountry.flag && (_jsx("img", { src: selectedCountry.flag, alt: selectedCountry.name, style: {
-                                                        width: 72,
-                                                        height: 48,
-                                                        objectFit: "cover",
-                                                        borderRadius: 8,
-                                                        border: "1px solid rgba(255,255,255,0.12)",
-                                                    } })), _jsxs("div", { style: { minWidth: 0 }, children: [_jsx("h2", { style: { margin: 0, fontSize: 24 }, children: selectedCountry.name }), _jsxs("div", { style: { opacity: 0.7, fontSize: 13 }, children: [selectedCountry.iso2, " \u00B7 ", selectedCountry.iso3 || "—", " \u00B7", " ", selectedCountry.region || "—"] })] })] }), _jsxs("div", { style: {
-                                                display: "grid",
-                                                gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-                                                gap: 8,
-                                                fontSize: 13,
-                                                marginBottom: 18,
-                                            }, children: [_jsx(InfoRow, { label: t("language.selector.capital"), value: selectedCountry.capital }), _jsx(InfoRow, { label: t("language.selector.subregion"), value: selectedCountry.subregion }), _jsx(InfoRow, { label: t("language.selector.domain"), value: selectedCountry.domain }), _jsx(InfoRow, { label: t("language.selector.currency"), value: selectedCountry.currencyCode
-                                                        ? `${selectedCountry.currencySymbol || ""} ${selectedCountry.currencyCode}`.trim()
-                                                        : undefined })] }), _jsx(LanguageSection, { title: t("language.selector.officialLanguages"), emptyLabel: "\u2014", choices: officialChoices, activeCode: language, onPick: setLanguage, accentColor: "rgba(61,220,132,0.9)", accentBg: "rgba(61,220,132,0.14)" }), indigenousChoices.length > 0 && (_jsx("div", { style: { marginTop: 18 }, children: _jsx(LanguageSection, { title: t("language.selector.indigenousLanguages"), subtitle: t("nexus.indigenousRespect", undefined, "Languages of First Peoples and ancestral communities. Click any to set it as your interface language."), emptyLabel: "\u2014", choices: indigenousChoices, activeCode: language, onPick: setLanguage, accentColor: "rgba(112,42,165,0.9)", accentBg: "rgba(112,42,165,0.18)", showNation: true }) }))] })) })] }), _jsxs("div", { style: {
-                            borderRadius: 20,
-                            border: "1px solid rgba(255,255,255,0.1)",
-                            background: "rgba(255,255,255,0.03)",
-                            padding: 16,
-                        }, children: [_jsx("div", { style: {
-                                    fontSize: 12,
-                                    opacity: 0.7,
-                                    textTransform: "uppercase",
-                                    letterSpacing: "0.1em",
-                                    marginBottom: 10,
-                                }, children: t("nexus.map.heading") }), _jsx(NexusLanguageMap, { currentLanguage: language, onSelectLanguage: handleMapSelectLanguage, selectedIso: selectedIso, onSelectCountry: handleMapSelectCountry })] })] })] }));
+                                            marginBottom: 10,
+                                        }, children: t("nexus.map.heading") }), _jsx(NexusLanguageMap, { currentLanguage: language, onSelectLanguage: handleMapSelectLanguage, selectedIso: selectedIso, onSelectCountry: handleMapSelectCountry })] })] }))] })] }));
 }
 function InfoRow({ label, value }) {
     return (_jsxs("div", { style: {
