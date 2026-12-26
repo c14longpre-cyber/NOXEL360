@@ -15,6 +15,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
  */
 import { useMemo, useState } from "react";
 import { Card, GREEN, Pill, Row, inputStyle, isFrench, tr } from "./ui";
+import VersionsMap from "./VersionsMap";
 import { SHARE_DAYS, downloadJson, shareLink } from "./reportShare";
 const API_BASE = import.meta.env.VITE_API_URL || "https://api.noxel360.com";
 const LEVELS = ["critical", "important", "improvement", "info"];
@@ -120,8 +121,11 @@ function pageFlags(p) {
         f.push(tr("blocked by robots.txt", "bloquée par robots.txt"));
     if (p.englishOnFrench)
         f.push(tr(`${p.englishOnFrench} English texts`, `${p.englishOnFrench} textes anglais`));
+    if (p.sectionsInOtherLanguage?.length)
+        f.push(tr(`other language in: ${p.sectionsInOtherLanguage.join(", ")}`, `autre langue dans : ${p.sectionsInOtherLanguage.map((s) => SECTION_FR[s] ?? s).join(", ")}`));
     return f.join(" · ");
 }
+const SECTION_FR = { nav: "menu", header: "en-tête", footer: "pied de page", form: "formulaire", main: "texte principal" };
 const th = { textAlign: "start", padding: "4px 8px" };
 const td = { padding: "6px 8px" };
 export default function NexusBilingualPanel() {
@@ -206,5 +210,5 @@ export default function NexusBilingualPanel() {
                                         report.hreflangSources.sitemap && "sitemap",
                                     ]
                                         .filter(Boolean)
-                                        .join(", ") || tr("nowhere", "nulle part"), ". ", pick(report.disclaimer)] })] })] }))] }));
+                                        .join(", ") || tr("nowhere", "nulle part"), ". ", pick(report.disclaimer)] })] }), _jsx(VersionsMap, { pages: report.pages })] }))] }));
 }

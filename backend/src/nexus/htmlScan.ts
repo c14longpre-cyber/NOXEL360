@@ -21,7 +21,37 @@ export type ScannedPage = {
   links: string[];
   /** Contenu de <meta name="robots"> (ou googlebot), en minuscules. */
   robotsMeta: string | null;
+  /** Attribut dir de <html> (ltr, rtl), en minuscules. */
+  dir: string | null;
+  /** Texte de chaque zone de la page, pour la langue par section (v3). */
+  sections: Partial<Record<SectionName, string>>;
+  /** Liens qui ressemblent à un sélecteur de langue (v3). */
+  switcher: SwitcherLink[];
+  /** Un script change la page selon la langue du navigateur (v3). */
+  autoLangScript: boolean;
+  /** Numéros des liens tel: (v3). */
+  telLinks: string[];
 };
+
+export type SectionName = "nav" | "header" | "footer" | "form" | "main";
+
+export type SwitcherLink = {
+  text: string;
+  href: string;
+  /** Attribut hreflang ou lang sur le lien (aide les lecteurs d'écran). */
+  hasLangAttr: boolean;
+  /** Drapeau (emoji ou image) dans le lien. */
+  flag: boolean;
+  /** Le texte n'est qu'un code (FR, EN). */
+  codeOnly: boolean;
+  /** Langue active marquée (aria-current, classe active ou current). */
+  current: boolean;
+};
+
+/** Noms et codes de langue qu'on voit dans les sélecteurs. */
+const LANG_LABEL = /^(fr|en|es|de|it|nl|pt|ar|zh|ja|ko|fr-ca|en-ca|en-us|fr-fr|français|francais|english|anglais|español|espanol|deutsch|italiano|nederlands|português|portugues|العربية|中文|日本語|한국어)$/i;
+const LANG_CODE = /^[a-z]{2}(-[a-z]{2})?$/i;
+const FLAG_EMOJI = /[\u{1F1E6}-\u{1F1FF}]{2}/u;
 
 const ENTITIES: Record<string, string> = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", hellip: "…",
@@ -51,6 +81,17 @@ export function scanHtml(html: string, baseUrl: string): ScannedPage {
   const head = html.slice(0, 200_000);
   const htmlTag = head.match(/<html\b[^>]*>/i)?.[0] ?? "";
   const htmlLang = attr(htmlTag, "lang");
+  const dir = attr(htmlTag, "dir");
+
+  // Script qui change la langue tout seul : lit la langue du navigateur et change d'adresse.
+  let autoLangScript = false;
+  for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const code = m[1];
+    if (/navigator\.(languages?|userLanguage)/.test(code) && /(location\.(href|replace|assign)\s*[=(]|window\.location\s*=)/.test(code)) {
+      autoLangScript = true;
+      break;
+    }
+  }
 
   const hreflang: Hreflang[] = [];
   let canonical: string | null = null;
@@ -130,5 +171,55 @@ export function scanHtml(html: string, baseUrl: string): ScannedPage {
     }
   }
 
-  return { htmlLang: htmlLang ? htmlLang.toLowerCase() : null, hreflang, canonical, title, description, blocks, links, robotsMeta };
+  const sections: Partial<Record<SectionName, string>> = {};
+  for (const name of ["nav", "header", "footer", "form", "main"] as SectionName[]) {
+    const parts: string[] = [];
+    for (const m of body.matchAll(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}>`, "gi"))) parts.push(clean(m[1]));
+    const text = parts.join(" ").trim().slice(0, 3000);
+    if (text.length >= 3) sections[name] = text;
+  }
+
+  const switcher: SwitcherLink[] = [];
+  const telLinks: string[] = [];
+  for (const m of body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const tag = `<a${m[1]}>`;
+    const href = attr(tag, "href") || "";
+    if (/^tel:/i.test(href)) {
+      telLinks.push(href.slice(4).replace(/[^\d+]/g, ""));
+      continue;
+    }
+    const inner = m[2];
+    const text = clean(inner);
+    const imgFlag = /<img\b[^>]*(flag|drapeau)[^>]*>/i.test(inner) || /\bflag\b|\bfi-[a-z]{2}\b/i.test(attr(tag, "class") || "");
+    const emojiFlag = FLAG_EMOJI.test(text);
+    const label = text.replace(FLAG_EMOJI, "").trim();
+    const hasLangAttr = Boolean(attr(tag, "hreflang") || attr(tag, "lang"));
+    if (!(LANG_LABEL.test(label) || (hasLangAttr && label.length <= 20) || ((imgFlag || emojiFlag) && label.length <= 20))) continue;
+    const cls = (attr(tag, "class") || "").toLowerCase();
+    switcher.push({
+      text: label || text,
+      href,
+      hasLangAttr,
+      flag: imgFlag || emojiFlag,
+      codeOnly: LANG_CODE.test(label),
+      current: attr(tag, "aria-current") !== null || /\b(active|current|selected)\b/.test(cls),
+    });
+    if (switcher.length >= 20) break;
+  }
+
+  return {
+    htmlLang: htmlLang ? htmlLang.toLowerCase() : null,
+    hreflang,
+    canonical,
+    title,
+    description,
+    blocks,
+    links,
+    robotsMeta,
+    dir: dir ? dir.toLowerCase() : null,
+    sections,
+    switcher,
+    autoLangScript,
+    telLinks,
+  };
 }

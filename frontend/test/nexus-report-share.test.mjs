@@ -74,3 +74,16 @@ test("viewer page is noindex, sends no referrer and loads nothing from outside",
   assert.doesNotMatch(viewer, /<script[^>]+src=/);
   assert.doesNotMatch(viewer, /innerHTML/);
 });
+
+test("versions map: which page has which language", async () => {
+  const { versionsMap } = await import("../src/pages/nexus/versionsData.js");
+  const m = versionsMap([
+    { url: "https://ex.ca/", contentLang: "fr", htmlLang: "fr-CA", hreflang: [{ lang: "en-CA", href: "https://ex.ca/en/" }, { lang: "x-default", href: "https://ex.ca/" }] },
+    { url: "https://ex.ca/services", contentLang: "fr", htmlLang: "fr-CA", hreflang: [] },
+    { url: "https://ex.ca/nl/", contentLang: "other", htmlLang: "nl-BE", hreflang: [] },
+  ]);
+  assert.deepEqual(m.langs, ["en", "fr", "nl"]);
+  assert.deepEqual(m.rows[0].has, { en: true, fr: true, nl: false });
+  assert.deepEqual(m.rows[1].has, { en: false, fr: true, nl: false });
+  assert.deepEqual(m.rows[2].has, { en: false, fr: false, nl: true });
+});
