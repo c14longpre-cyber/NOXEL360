@@ -2,6 +2,7 @@ import express from "express";
 import { authRouter } from "./auth/auth.routes";
 import { nexusRouter } from "./nexus/nexus.routes";
 import { nexusPublicRouter, NEXUS_PUBLIC_ORIGINS } from "./nexus/public.routes";
+import { nexusProRouter } from "./nexus/pro.routes";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { HttpError, errorHandler } from "./utils/http";
@@ -86,6 +87,11 @@ app.get("/api/health", (_req, res) => {
 // PATCH /api/auth/preferences (langue et région NOXEL NEXUS)
 // POST /api/auth/resolve-existing-email
 app.use("/api/auth", authRouter);
+
+// NOXEL NEXUS pro (v3) : contenu régionalisé par IA, projets clients, historique
+// avant/après et visibilité IA. Compte obligatoire (témoin de session), donc
+// APRÈS le CORS général. Voir src/nexus/pro.routes.ts.
+app.use("/api/nexus-pro", nexusProRouter);
 
 // NOXEL SEO est un produit externe : l'ancien moteur SEO de NOXEL360 est
 // retiré et tout /api/seo/* renvoie de façon permanente vers noxelseo.com.

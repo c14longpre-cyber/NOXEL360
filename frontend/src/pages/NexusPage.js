@@ -18,8 +18,12 @@ import NexusMarketsPanel from "./nexus/NexusMarketsPanel";
 import NexusSitePanel from "./nexus/NexusSitePanel";
 import NexusSimulatorPanel from "./nexus/NexusSimulatorPanel";
 import NexusProfilePanel from "./nexus/NexusProfilePanel";
+import NexusRegionalPanel from "./nexus/NexusRegionalPanel";
+import NexusProjectsPanel from "./nexus/NexusProjectsPanel";
 const NEXUS_TABS = [
     { id: "bilingual", en: "International check", fr: "Diagnostic international" },
+    { id: "projects", en: "Client projects", fr: "Projets clients" },
+    { id: "regional", en: "Regional content", fr: "Contenu régionalisé" },
     { id: "simulator", en: "Visitor simulator", fr: "Simulateur de visiteur" },
     { id: "profile", en: "International profile", fr: "Profil international" },
     { id: "markets", en: "Markets", fr: "Marchés" },
@@ -249,7 +253,7 @@ export default function NexusPage() {
                                     fontSize: 14,
                                     fontWeight: 600,
                                 }, children: tr(x.en, x.fr) }, x.id));
-                        }) }), tab === "bilingual" && _jsx(NexusBilingualPanel, {}), tab === "simulator" && _jsx(NexusSimulatorPanel, {}), tab === "profile" && _jsx(NexusProfilePanel, {}), tab === "markets" && _jsx(NexusMarketsPanel, {}), tab === "holidays" && _jsx(NexusHolidaysPanel, {}), tab === "site" && _jsx(NexusSitePanel, {}), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
+                        }) }), tab === "bilingual" && _jsx(NexusBilingualPanel, {}), tab === "projects" && _jsx(NexusProjectsPanel, {}), tab === "regional" && _jsx(NexusRegionalPanel, {}), tab === "simulator" && _jsx(NexusSimulatorPanel, {}), tab === "profile" && _jsx(NexusProfilePanel, {}), tab === "markets" && _jsx(NexusMarketsPanel, {}), tab === "holidays" && _jsx(NexusHolidaysPanel, {}), tab === "site" && _jsx(NexusSitePanel, {}), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
                                     display: "inline-flex",
                                     alignItems: "center",
                                     gap: 10,

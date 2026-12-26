@@ -73,3 +73,42 @@ export function isBlocked(robots: Robots, url: string): boolean {
   }
   return best ? !best.allow : false;
 }
+
+/**
+ * true si robots.txt bloque ce robot (par son nom, ex. GPTBot) pour ce chemin.
+ * Le groupe qui nomme le robot l'emporte ; sinon le groupe « * » (v3, visibilité IA).
+ */
+export function isBlockedFor(text: string, agent: string, path = "/"): boolean {
+  const groups: { agents: string[]; rules: Rule[] }[] = [];
+  let current: { agents: string[]; rules: Rule[] } | null = null;
+  let lastWasAgent = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/#.*$/, "").trim();
+    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const value = m[2].trim();
+    if (key === "user-agent") {
+      if (!current || !lastWasAgent) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+      }
+      current.agents.push(value.toLowerCase());
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    if (!current || (key !== "allow" && key !== "disallow")) continue;
+    if (key === "disallow" && value === "") continue;
+    current.rules.push({ allow: key === "allow", path: value });
+  }
+  const name = agent.toLowerCase();
+  const named = groups.filter((g) => g.agents.includes(name));
+  const chosen = named.length ? named : groups.filter((g) => g.agents.includes("*"));
+  let best: Rule | null = null;
+  for (const rule of chosen.flatMap((g) => g.rules)) {
+    if (!rule.path || !matches(rule.path, path)) continue;
+    if (!best || rule.path.length > best.path.length || (rule.path.length === best.path.length && rule.allow)) best = rule;
+  }
+  return best ? !best.allow : false;
+}
