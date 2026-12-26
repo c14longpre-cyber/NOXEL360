@@ -47,7 +47,7 @@ test("English left on a French page, wrong lang and non reciprocal hreflang are 
   assert.equal(english.level, "critical", "buttons and links in English are critical");
   assert.ok(english.why.fr && english.fix.fr, "each issue says why and how to fix");
   assert.ok(report.score < 100);
-  assert.equal(report.version, 2);
+  assert.equal(report.version, 3);
 });
 
 test("an English-only site gets the no French page warning", () => {
@@ -122,4 +122,60 @@ test("robots.txt, sitemap, Link header and hreflang codes", () => {
   assert.equal(checkHreflangCode("x-default").valid, true);
   assert.deepEqual(checkHreflangCode("en-UK"), { valid: false, suggestion: "en-GB" });
   assert.equal(checkHreflangCode("french").valid, false);
+});
+
+const { localizationFindings, pageMarket, sectionsInOtherLanguage, switcherFindings } = require("../dist/nexus/localize.js");
+
+test("v3: content not adapted to the market", () => {
+  assert.equal(pageMarket("fr-ca", "https://ex.com/"), "CA");
+  assert.equal(pageMarket("fr", "https://ex.fr/"), "FR");
+  assert.equal(pageMarket(null, "https://ex.com/"), null);
+  const blocks = [
+    { kind: "paragraph", text: "Livraison gratuite dès $50 partout au Québec, prix en USD." },
+    { kind: "paragraph", text: "Promo valide jusqu'au 03/04/2027. Colis de 5 lbs maximum." },
+    { kind: "paragraph", text: "Abonnez-vous à notre newsletter et recevez un e-mail chaque week-end." },
+    { kind: "paragraph", text: "Offre du 12/12/2026 : même jour, même mois." },
+  ];
+  const codes = localizationFindings(blocks, "fr", "CA", ["+33123456789", "+18195551234"]).map((f) => f.code);
+  assert.deepEqual(codes.sort(), ["ambiguous_date", "english_price_format", "european_terms_quebec", "foreign_phone", "imperial_units", "usd_on_canadian_page"]);
+  const euro = localizationFindings(blocks, "fr", "CA").find((f) => f.code === "european_terms_quebec");
+  assert.equal(euro.ctx.words, "newsletter, e-mail, week-end");
+  // En France, « e-mail » et « week-end » sont normaux, les livres ne passent pas
+  const fr = localizationFindings(blocks, "fr", "FR").map((f) => f.code);
+  assert.ok(!fr.includes("european_terms_quebec") && !fr.includes("usd_on_canadian_page"));
+  assert.ok(fr.includes("imperial_units"));
+  // Une page anglaise des États-Unis : rien à redire sur $50 ni sur les lbs
+  const us = localizationFindings([{ kind: "paragraph", text: "Free shipping over $50, up to 5 lbs." }], "en", "US").map((f) => f.code);
+  assert.deepEqual(us, []);
+});
+
+test("v3: sections in the other language, switcher, auto-redirect script and RTL", () => {
+  const html = `<html lang="fr-CA"><head><title>Accueil</title><script>if (navigator.language.startsWith("en")) window.location = "/en/";</script>
+    <link rel="alternate" hreflang="fr-CA" href="https://ex.ca/"><link rel="alternate" hreflang="en-CA" href="https://ex.ca/en/"></head>
+    <body><nav><a href="/">Home</a> <a href="/about">About us</a> <a href="/contact">Contact us</a> <a href="/en/"><img src="/flags/gb.png" alt="flag"> EN</a></nav>
+    <main><h1>Bienvenue chez nous</h1><p>Nous offrons des services de rénovation pour les maisons de la région depuis vingt ans.</p></main>
+    <footer>Tous droits réservés. Politique de confidentialité et conditions d'utilisation.</footer></body></html>`;
+  const scan = scanHtml(html, "https://ex.ca/");
+  assert.equal(scan.autoLangScript, true);
+  assert.deepEqual(sectionsInOtherLanguage(scan, "fr"), ["nav"]);
+  assert.equal(scan.switcher.length, 1);
+  assert.deepEqual(switcherFindings(scan).map((f) => f.code), ["switcher_flags", "switcher_codes_only", "switcher_no_lang_attr"]);
+  const good = scanHtml(`<html lang="fr"><body><header><a href="/en/" hreflang="en" lang="en">English</a></header></body></html>`, "https://ex.ca/");
+  assert.deepEqual(switcherFindings(good), []);
+  const none = scanHtml(`<html lang="fr"><body><p>Rien</p></body></html>`, "https://ex.ca/");
+  assert.deepEqual(switcherFindings(none).map((f) => f.code), ["switcher_missing"]);
+
+  const en = `<html lang="en-CA"><head><title>Home</title><link rel="alternate" hreflang="fr-CA" href="https://ex.ca/"><link rel="alternate" hreflang="en-CA" href="https://ex.ca/en/"></head>
+    <body><h1>Welcome to our company</h1><p>We offer renovation services for homes in the area for twenty years.</p></body></html>`;
+  const ar = `<html lang="ar"><head><title>الرئيسية</title></head><body><p>مرحبا</p></body></html>`;
+  const report = analyse("https://ex.ca/", [load("https://ex.ca/", html), load("https://ex.ca/en/", en), load("https://ex.ca/ar/", ar)], {
+    robots: null,
+    sitemap: null,
+    langRedirect: { fr: "https://ex.ca/", en: "https://ex.ca/en/" },
+  });
+  const codes = report.issues.map((i) => i.code);
+  for (const c of ["auto_language_script", "section_in_other_language", "switcher_flags", "accept_language_redirect", "rtl_missing_dir"]) assert.ok(codes.includes(c), c);
+  assert.equal(report.issues.find((i) => i.code === "section_in_other_language").level, "critical"); // the menu
+  assert.deepEqual(report.pages[0].sectionsInOtherLanguage, ["nav"]);
+  assert.equal(codes.filter((c) => c === "auto_language_script").length, 1);
 });

@@ -14,7 +14,10 @@
  */
 import { useMemo, useState } from "react";
 import { Card, GREEN, Pill, Row, inputStyle, isFrench, tr } from "./ui";
+import VersionsMap from "./VersionsMap";
 import { SHARE_DAYS, downloadJson, shareLink } from "./reportShare";
+import MarketMatrix from "./MarketMatrix";
+import { LAST_REPORT_KEY } from "./international";
 
 type Text2 = { fr: string; en: string };
 type Level = "critical" | "important" | "improvement" | "info";
@@ -40,6 +43,7 @@ type PageReport = {
   noindex: boolean;
   robotsBlocked: boolean;
   englishOnFrench: number;
+  sectionsInOtherLanguage?: string[];
 };
 export type BilingualReport = {
   version: number;
@@ -178,8 +182,11 @@ function pageFlags(p: PageReport): string {
   if (p.noindex) f.push("noindex");
   if (p.robotsBlocked) f.push(tr("blocked by robots.txt", "bloquée par robots.txt"));
   if (p.englishOnFrench) f.push(tr(`${p.englishOnFrench} English texts`, `${p.englishOnFrench} textes anglais`));
+  if (p.sectionsInOtherLanguage?.length) f.push(tr(`other language in: ${p.sectionsInOtherLanguage.join(", ")}`, `autre langue dans : ${p.sectionsInOtherLanguage.map((s) => SECTION_FR[s] ?? s).join(", ")}`));
   return f.join(" · ");
 }
+
+const SECTION_FR: Record<string, string> = { nav: "menu", header: "en-tête", footer: "pied de page", form: "formulaire", main: "texte principal" };
 
 const th = { textAlign: "start" as const, padding: "4px 8px" };
 const td = { padding: "6px 8px" };
@@ -216,6 +223,12 @@ export default function NexusBilingualPanel() {
         return;
       }
       setReport(json.report as BilingualReport);
+      try {
+        // Pour le simulateur : gardé dans l'onglet en cours seulement, jamais envoyé
+        window.sessionStorage.setItem(LAST_REPORT_KEY, JSON.stringify(json.report));
+      } catch {
+        /* stockage indisponible */
+      }
     } catch {
       setError(tr("The check could not run. Try again later.", "L'analyse n'a pas pu se faire. Réessayez plus tard."));
     } finally {
@@ -337,6 +350,8 @@ export default function NexusBilingualPanel() {
             </Card>
           </div>
 
+          <MarketMatrix report={report} />
+
           <Card title={tr("Fixes, most urgent first", "Correctifs, du plus urgent au moins urgent")}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>
               <Pill active={filter === "all"} onClick={() => setFilter("all")}>
@@ -430,6 +445,7 @@ export default function NexusBilingualPanel() {
               . {pick(report.disclaimer)}
             </p>
           </Card>
+          <VersionsMap pages={report.pages} />
         </>
       )}
     </div>

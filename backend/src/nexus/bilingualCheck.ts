@@ -21,10 +21,11 @@ import { detectLang, type Lang } from "./langDetect";
 import { parseRobots, isBlocked, type Robots } from "./robots";
 import { parseSitemap, hreflangFromLinkHeader } from "./sitemap";
 import { checkHreflangCode } from "./hreflangCodes";
+import { localizationFindings, pageMarket, RTL_LANGS, SECTION_NAMES, sectionsInOtherLanguage, switcherFindings } from "./localize";
 import { issue, LEVEL_ORDER, LEVEL_WEIGHT, type Issue, type Level, type T2 } from "./issues";
 
 export const MAX_PAGES = 12;
-export const REPORT_VERSION = 2;
+export const REPORT_VERSION = 3;
 export type { Issue, Level };
 
 export type Loaded = {
@@ -47,9 +48,13 @@ export type PageReport = {
   noindex: boolean;
   robotsBlocked: boolean;
   englishOnFrench: number;
+  /** Zones de la page dans l'autre langue (v3) : nav, header, footer, form, main. */
+  sectionsInOtherLanguage?: string[];
 };
 
 export type SiteExtras = {
+  /** Adresse finale de l'accueil avec un navigateur français, puis anglais (v3). */
+  langRedirect?: { fr: string; en: string } | null;
   robots: Robots | null;
   sitemap: { found: boolean; urls: { loc: string; alternates: { lang: string; href: string }[] }[] } | null;
 };
@@ -187,6 +192,7 @@ export function analyse(start: string, loaded: Loaded[], extras: SiteExtras = { 
     const noindex = noindexSource(p);
     const blocked = extras.robots ? isBlocked(extras.robots, p.fetched.url) : false;
     let englishOnFrench = 0;
+    let sectionsOther: string[] = [];
 
     if (p.fetched.redirects.length > 1) {
       issues.push(issue("redirect_chain", { hops: p.fetched.redirects.length }, { page: normalize(p.requested) }));
@@ -237,6 +243,32 @@ export function analyse(start: string, loaded: Loaded[], extras: SiteExtras = { 
         }
       }
 
+      // Écriture de droite à gauche sans dir="rtl".
+      if (RTL_LANGS.has(declared) && p.scan.dir !== "rtl") issues.push(issue("rtl_missing_dir", { lang: declared }, { page: url }));
+      // Script qui change la langue tout seul (une fois pour le site).
+      if (p.scan.autoLangScript && !issues.some((i) => i.code === "auto_language_script")) {
+        issues.push(issue("auto_language_script", {}, { page: url }));
+      }
+      // Contenu non adapté au marché (prix, dates, unités, mots, téléphone).
+      const market = pageMarket(p.scan.htmlLang, p.fetched.url);
+      for (const f of localizationFindings(p.scan.blocks, p.contentLang, market, p.scan.telLinks)) {
+        issues.push(issue(f.code, f.ctx ?? {}, { page: url, examples: f.examples }));
+      }
+      // Zones dans l'autre langue (menu, en-tête, pied de page, formulaire, texte).
+      if (p.contentLang === "fr" || p.contentLang === "en") {
+        const other = sectionsInOtherLanguage(p.scan, p.contentLang);
+        if (other.length) {
+          sectionsOther = other;
+          issues.push(
+            issue(
+              "section_in_other_language",
+              { sections: { fr: other.map((n) => SECTION_NAMES[n].fr).join(", "), en: other.map((n) => SECTION_NAMES[n].en).join(", ") } },
+              { page: url, level: other.includes("form") || other.includes("nav") ? "critical" : "important" }
+            )
+          );
+        }
+      }
+
       // Texte anglais sur une page française.
       if (p.contentLang === "fr") {
         const foreign = foreignBlocks(p.scan, "fr");
@@ -275,6 +307,7 @@ export function analyse(start: string, loaded: Loaded[], extras: SiteExtras = { 
       noindex: Boolean(noindex),
       robotsBlocked: blocked,
       englishOnFrench,
+      ...(sectionsOther.length ? { sectionsInOtherLanguage: sectionsOther } : {}),
     });
   }
 
@@ -287,6 +320,17 @@ export function analyse(start: string, loaded: Loaded[], extras: SiteExtras = { 
   const bilingual = fr.length > 0 && en.length > 0;
   const withHreflang = ok.filter((p) => (hreflangByPage.get(p) ?? []).length > 0);
   if (bilingual && !withHreflang.length) issues.push(issue("no_hreflang"));
+
+  // Sélecteur de langue de l'accueil (site bilingue ou avec hreflang).
+  const home = ok[0];
+  if (home?.scan && (bilingual || withHreflang.length)) {
+    const homeUrl = normalize(home.fetched!.url);
+    for (const f of switcherFindings(home.scan)) issues.push(issue(f.code, {}, { page: homeUrl, ...(f.examples.length ? { examples: f.examples } : {}) }));
+  }
+  // Redirection selon la langue du navigateur.
+  if (extras.langRedirect && normalize(extras.langRedirect.fr) !== normalize(extras.langRedirect.en)) {
+    issues.push(issue("accept_language_redirect", { fr: extras.langRedirect.fr, en: extras.langRedirect.en }, { page: normalize(start) }));
+  }
 
   for (const p of withHreflang) {
     const url = normalize(p.fetched!.url);
@@ -451,6 +495,16 @@ export async function runBilingualCheck(rawUrl: string): Promise<BilingualReport
   const firstScan = scanHtml(first.body, first.url);
   const loaded: Loaded[] = [{ requested: startUrl, fetched: first, scan: firstScan, contentLang: pageLanguage(firstScan) }];
   const extras = await loadExtras(new URL(first.url).origin);
+  // Même accueil avec un navigateur français puis anglais : la redirection change-t-elle ?
+  try {
+    const [frHome, enHome] = await Promise.all([
+      safeFetch(startUrl, { acceptLanguage: "fr-CA,fr;q=0.9" }),
+      safeFetch(startUrl, { acceptLanguage: "en-US,en;q=0.9" }),
+    ]);
+    extras.langRedirect = { fr: frHome.url, en: enHome.url };
+  } catch {
+    extras.langRedirect = null;
+  }
 
   const headerHreflang = hreflangFromLinkHeader(first.headers.link, first.url).map((h) => h.href);
   const mapEntry = extras.sitemap?.urls.find((u) => normalize(u.loc) === normalize(first.url));
