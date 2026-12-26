@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../language/LanguageStore";
 import { useI18n } from "../useI18n";
@@ -82,6 +82,7 @@ export default function NexusPage() {
     const [query, setQuery] = useState("");
     const [region, setRegion] = useState("all");
     const [selectedIso, setSelectedIso] = useState("CA");
+    const listRef = useRef(null);
     const filteredCountries = useMemo(() => {
         const q = query.trim().toLowerCase();
         return ALL_COUNTRIES.filter((c) => {
@@ -159,6 +160,34 @@ export default function NexusPage() {
     function handleMapSelectLanguage(code) {
         setLanguage(code);
     }
+    /**
+     * Carte → liste : un clic sur la carte choisit le pays dans la liste et la fiche.
+     * Si la recherche ou le filtre de continent le cachait, on les remet à zéro
+     * pour qu'il apparaisse dans la liste.
+     */
+    function handleMapSelectCountry(iso2) {
+        const iso = iso2.toUpperCase();
+        if (!ALL_COUNTRIES.some((c) => c.iso2.toUpperCase() === iso))
+            return;
+        if (!filteredCountries.some((c) => c.iso2.toUpperCase() === iso)) {
+            setQuery("");
+            setRegion("all");
+        }
+        setSelectedIso(iso);
+    }
+    // Le pays choisi reste visible dans la liste (défilement de la liste seulement, pas de la page)
+    useEffect(() => {
+        const list = listRef.current;
+        if (!list)
+            return;
+        const item = list.querySelector(`[data-iso="${selectedIso.toUpperCase()}"]`);
+        if (!item)
+            return;
+        const top = item.offsetTop - list.offsetTop;
+        if (top < list.scrollTop || top + item.offsetHeight > list.scrollTop + list.clientHeight) {
+            list.scrollTop = Math.max(0, top - list.clientHeight / 2 + item.offsetHeight / 2);
+        }
+    }, [selectedIso, filteredCountries]);
     const pageDir = currentLanguage.direction === "rtl" ? "rtl" : "ltr";
     return (_jsxs("div", { dir: pageDir, style: {
             height: "100vh",
@@ -233,7 +262,7 @@ export default function NexusPage() {
                             gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.2fr)",
                             gap: 16,
                             marginBottom: 24,
-                        }, children: [_jsxs("div", { style: {
+                        }, children: [_jsxs("div", { ref: listRef, style: {
                                     borderRadius: 20,
                                     border: "1px solid rgba(255,255,255,0.1)",
                                     background: "rgba(255,255,255,0.03)",
@@ -249,7 +278,7 @@ export default function NexusPage() {
                                         }, children: [t("nexus.list.heading"), " (", filteredCountries.length, ")"] }), filteredCountries.length === 0 && (_jsx("div", { style: { padding: 16, opacity: 0.6, fontSize: 14 }, children: t("nexus.list.empty") })), filteredCountries.map((c) => {
                                         const active = c.iso2.toUpperCase() === selectedIso.toUpperCase();
                                         const hasIndigenous = (INDIGENOUS_BY_ISO2[c.iso2.toUpperCase()] || []).length > 0;
-                                        return (_jsxs("button", { type: "button", onClick: () => setSelectedIso(c.iso2.toUpperCase()), style: {
+                                        return (_jsxs("button", { type: "button", "data-iso": c.iso2.toUpperCase(), onClick: () => setSelectedIso(c.iso2.toUpperCase()), style: {
                                                 display: "flex",
                                                 alignItems: "center",
                                                 gap: 12,
@@ -335,7 +364,7 @@ export default function NexusPage() {
                                     textTransform: "uppercase",
                                     letterSpacing: "0.1em",
                                     marginBottom: 10,
-                                }, children: t("nexus.map.heading") }), _jsx(NexusLanguageMap, { currentLanguage: language, onSelectLanguage: handleMapSelectLanguage })] })] })] }));
+                                }, children: t("nexus.map.heading") }), _jsx(NexusLanguageMap, { currentLanguage: language, onSelectLanguage: handleMapSelectLanguage, selectedIso: selectedIso, onSelectCountry: handleMapSelectCountry })] })] })] }));
 }
 function InfoRow({ label, value }) {
     return (_jsxs("div", { style: {

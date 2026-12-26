@@ -31,6 +31,13 @@ type TooltipState = {
 type Props = {
   currentLanguage: AppLanguage;
   onSelectLanguage: (code: AppLanguage) => void;
+  /**
+   * Pays choisi, contrôlé par la page (NexusPage) pour que la carte et la liste
+   * restent liées. Sans ces deux props (fenêtre de langue), la carte garde son
+   * propre choix.
+   */
+  selectedIso?: string;
+  onSelectCountry?: (iso2: string) => void;
 };
 
 const LANGUAGE_BY_ISO2: Partial<Record<string, AppLanguage>> = {
@@ -185,10 +192,13 @@ function findIsoFromElement(el: Element | null): string | null {
 export default function NexusLanguageMap({
   currentLanguage,
   onSelectLanguage,
+  selectedIso: controlledIso,
+  onSelectCountry,
 }: Props) {
   const { t } = useI18n();
 
-  const [selectedIso, setSelectedIso] = useState<string>("CA");
+  const [ownIso, setOwnIso] = useState<string>("CA");
+  const selectedIso = (controlledIso || ownIso).toUpperCase();
   const [hoveredIso, setHoveredIso] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState>({
     visible: false,
@@ -310,7 +320,8 @@ export default function NexusLanguageMap({
     const iso = findIsoFromElement(target);
     if (!iso) return;
 
-    setSelectedIso(iso);
+    setOwnIso(iso);
+    onSelectCountry?.(iso);
   }
 
   function handleSvgMouseMove(event: React.MouseEvent<HTMLDivElement>) {

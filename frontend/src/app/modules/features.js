@@ -4,7 +4,8 @@
  * NOXEL NEXUS est caché tant qu'il n'est pas terminé (décision de Christian, 26 déc. 2026) :
  * il n'affichait qu'une carte et un choix de langue. Son code reste en place.
  *
- * Pour le rallumer : mettre NEXUS_ENABLED à true (ici et dans features.js), puis pousser.
+ * Pour le rallumer : mettre NEXUS_ENABLED à true (ici et dans features.js), lancer
+ * `npm run seo:pages` dans frontend/ (remet /nexus dans sitemap-core.xml), puis pousser.
  * Il revient alors dans le menu latéral, les cartes du tableau de bord, la barre du haut,
  * la page d'accueil, et la route /nexus s'ouvre de nouveau.
  *
