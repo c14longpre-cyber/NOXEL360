@@ -109,3 +109,18 @@ test("elements and useful pages for the radar, sector comparator and trust file"
   assert.match(r.found.reviews, /g\.page/);
   assert.equal(run(BAD_HOME).elements.returns, false);
 });
+
+test("real-site fixes: negated or legal-text matches are not proof, map directions are not reviews", () => {
+  const html = `<html><body><p>Aucune certification n'est requise pour essayer le tir.</p>
+<p>We grant you a license to use the service.</p>
+<a href="https://www.google.ca/maps/dir//Champ+de+tir">Itinéraire</a><h2>Avis</h2><p>« Super » Julie</p></body></html>`;
+  const r = run(html);
+  assert.equal(by(r, "expertise").status, "warn");
+  assert.equal(r.elements.certification, false);
+  assert.equal(by(r, "reviews").status, "warn"); // témoignage sans source vérifiable
+  assert.equal(r.found.reviews, undefined);
+  const ok = run(`<html><body><p>Entrepreneur certifié, licence RBQ 1234-5678-90, membre de l'APCHQ.</p></body></html>`);
+  assert.equal(by(ok, "expertise").status, "ok");
+  assert.equal(ok.elements.certification, true);
+  assert.deepEqual(t.negFree("pas de garantie, mais une garantie de 5 ans", /garantie/i), ["garantie"]);
+});
