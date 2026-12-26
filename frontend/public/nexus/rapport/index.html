@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>Rapport NOXEL NEXUS — diagnostic international</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #1a1a1a; color: #f5f5f5; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  .muted { color: rgba(245,245,245,.62); }
+  .score { font-size: 48px; font-weight: 800; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 12px; }
+  .cell { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 12px; }
+  .cell b { display: block; font-size: 22px; }
+  .issue { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px; margin: 10px 0; break-inside: avoid; }
+  .lvl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .critical { color: #ff6b6b; } .important { color: #ffc83c; } .improvement { color: #3ddc84; } .info { color: rgba(245,245,245,.62); }
+  .label { font-weight: 700; }
+  pre { background: #0b0b0b; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; word-break: break-all; }
+  button { background: #3ddc84; color: #0b0b0b; font-weight: 700; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .error { border: 1px solid #ff6b6b; border-radius: 12px; padding: 16px; }
+  footer { margin-top: 32px; font-size: 12px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .muted, .info { color: #555; }
+    .cell, .issue, pre, th, td { border-color: #ccc; }
+    pre { background: #f5f5f5; color: #111; }
+    .critical { color: #b00020; } .important { color: #8a5a00; } .improvement { color: #0a7a3e; }
+    .bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Chargement du rapport…</p></main>
+<script>
+/*
+ * Lecteur de rapport NOXEL NEXUS (lien de partage temporaire).
+ * Le rapport est dans l'ancre de l'adresse (#r=…), compressé : il n'est
+ * jamais envoyé à un serveur, ni gardé par NOXEL. Le lien expire à la date
+ * qu'il contient. Tout le texte est inséré avec textContent (jamais en HTML).
+ */
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var fr = !/^en\b/i.test((new URLSearchParams(location.search).get("lang")) || "");
+  function t(f, e) { return fr ? f : e; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function pick(v) { return v && typeof v === "object" ? (fr ? v.fr : v.en) : String(v == null ? "" : v); }
+  function fail(msg) {
+    app.textContent = "";
+    var box = el("div", "error");
+    box.appendChild(el("h1", null, t("Rapport introuvable", "Report not found")));
+    box.appendChild(el("p", null, msg));
+    app.appendChild(box);
+  }
+  function b64urlToBytes(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function decode(token) {
+    var stream = new Blob([b64urlToBytes(token)]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return JSON.parse(await new Response(stream).text());
+  }
+  var LEVELS = {
+    critical: [t("Critique", "Critical")],
+    important: [t("Important", "Important")],
+    improvement: [t("Amélioration", "Improvement")],
+    info: [t("Information", "Information")],
+  };
+  function render(payload) {
+    var r = payload.report;
+    if (!r || !Array.isArray(r.issues)) return fail(t("Ce lien est incomplet.", "This link is incomplete."));
+    app.textContent = "";
+    var date = new Date(r.checkedAt);
+    app.appendChild(el("div", "muted", "NOXEL NEXUS · " + t("diagnostic international", "international check")));
+    var title = payload.client && payload.client.name ? payload.client.name + " — " + r.site : r.site;
+    app.appendChild(el("h1", null, title));
+    app.appendChild(el("div", "muted", t("Analyse du ", "Checked on ") + (isNaN(date) ? "—" : date.toLocaleString(fr ? "fr-CA" : "en-CA"))));
+    var grid = el("div", "grid");
+    var s = el("div", "cell"); s.appendChild(el("span", "muted", t("Note", "Score"))); s.appendChild(el("b", "score", r.score + "/100")); grid.appendChild(s);
+    Object.keys(LEVELS).forEach(function (k) {
+      var c = el("div", "cell");
+      c.appendChild(el("span", "lvl " + k, LEVELS[k][0]));
+      c.appendChild(el("b", null, (r.summary && r.summary.byLevel && r.summary.byLevel[k]) || 0));
+      grid.appendChild(c);
+    });
+    app.appendChild(grid);
+    var bar = el("div", "bar");
+    var print = el("button", null, t("Imprimer ou enregistrer en PDF", "Print or save as PDF"));
+    print.type = "button";
+    print.addEventListener("click", function () { window.print(); });
+    bar.appendChild(print);
+    app.appendChild(bar);
+
+    app.appendChild(el("h2", null, t("Correctifs, par priorité", "Fixes, by priority")));
+    r.issues.forEach(function (i) {
+      var box = el("div", "issue");
+      box.appendChild(el("div", "lvl " + i.level, (LEVELS[i.level] || [i.level])[0]));
+      box.appendChild(el("div", "label", pick(i.problem)));
+      if (i.page) box.appendChild(el("div", "muted", i.page));
+      var why = el("p"); why.appendChild(el("span", "label", t("Pourquoi : ", "Why: "))); why.appendChild(document.createTextNode(pick(i.why))); box.appendChild(why);
+      var fix = el("p"); fix.appendChild(el("span", "label", t("Correction : ", "Fix: "))); fix.appendChild(document.createTextNode(pick(i.fix))); box.appendChild(fix);
+      if (i.example) box.appendChild(el("pre", null, i.example));
+      if (Array.isArray(i.examples) && i.examples.length) {
+        var ul = el("ul");
+        i.examples.slice(0, 30).forEach(function (x) { ul.appendChild(el("li", null, "« " + x.text + " »")); });
+        box.appendChild(ul);
+      }
+      app.appendChild(box);
+    });
+
+    if (Array.isArray(r.pages) && r.pages.length) {
+      app.appendChild(el("h2", null, t("Pages analysées", "Pages checked")));
+      var table = el("table"), head = el("tr");
+      [t("Adresse", "Address"), "HTTP", t("Langue", "Language"), "hreflang", t("Remarques", "Notes")].forEach(function (h) { head.appendChild(el("th", null, h)); });
+      table.appendChild(head);
+      r.pages.forEach(function (p) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, p.url));
+        tr.appendChild(el("td", null, p.status + (p.redirects ? " (" + p.redirects + "↪)" : "")));
+        tr.appendChild(el("td", null, (p.htmlLang || "—") + " / " + p.contentLang));
+        tr.appendChild(el("td", null, (p.hreflang || []).length));
+        var notes = [];
+        if (p.noindex) notes.push("noindex");
+        if (p.robotsBlocked) notes.push("robots.txt");
+        if (p.englishOnFrench) notes.push(p.englishOnFrench + t(" texte(s) EN", " EN text(s)"));
+        tr.appendChild(el("td", null, notes.join(", ") || "—"));
+        table.appendChild(tr);
+      });
+      app.appendChild(table);
+    }
+    app.appendChild(el("footer", "muted", pick(r.disclaimer) + " " + t("Lien valide jusqu'au ", "Link valid until ") + new Date(payload.exp).toLocaleDateString(fr ? "fr-CA" : "en-CA") + "."));
+    if (/[?&]print=1\b/.test(location.search)) setTimeout(function () { window.print(); }, 300);
+  }
+  var m = location.hash.match(/[#&]r=([A-Za-z0-9_-]+)/);
+  if (!m) return fail(t("Il manque le rapport dans le lien.", "The report is missing from the link."));
+  if (typeof DecompressionStream === "undefined") return fail(t("Ce navigateur est trop ancien pour lire ce rapport.", "This browser is too old to read this report."));
+  decode(m[1]).then(function (payload) {
+    if (!payload || payload.v !== 1) return fail(t("Format de rapport inconnu.", "Unknown report format."));
+    if (Date.parse(payload.exp) < Date.now()) return fail(t("Ce lien a expiré. Demandez une nouvelle analyse.", "This link has expired. Ask for a new check."));
+    render(payload);
+  }).catch(function () { fail(t("Le lien est abîmé ou incomplet.", "The link is damaged or incomplete.")); });
+})();
+</script>
+</body>
+</html>

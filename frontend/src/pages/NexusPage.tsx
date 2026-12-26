@@ -26,7 +26,7 @@ import NexusSitePanel from "./nexus/NexusSitePanel";
 type NexusTab = "bilingual" | "markets" | "holidays" | "site" | "languages" | "formats";
 
 const NEXUS_TABS: { id: NexusTab; en: string; fr: string }[] = [
-  { id: "bilingual", en: "Bilingual site", fr: "Site bilingue" },
+  { id: "bilingual", en: "International check", fr: "Diagnostic international" },
   { id: "markets", en: "Markets", fr: "Marchés" },
   { id: "holidays", en: "Holidays", fr: "Fêtes et congés" },
   { id: "site", en: "For your website", fr: "Pour votre site" },

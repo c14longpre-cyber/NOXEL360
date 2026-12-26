@@ -19,6 +19,8 @@ export type ScannedPage = {
   description: string;
   blocks: TextBlock[];
   links: string[];
+  /** Contenu de <meta name="robots"> (ou googlebot), en minuscules. */
+  robotsMeta: string | null;
 };
 
 const ENTITIES: Record<string, string> = {
@@ -71,8 +73,13 @@ export function scanHtml(html: string, baseUrl: string): ScannedPage {
 
   const title = clean(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
   let description = "";
+  let robotsMeta: string | null = null;
   for (const tag of html.match(/<meta\b[^>]*>/gi) ?? []) {
-    if ((attr(tag, "name") || "").toLowerCase() === "description") description = attr(tag, "content") || "";
+    const name = (attr(tag, "name") || "").toLowerCase();
+    if (name === "description") description = attr(tag, "content") || "";
+    if (name === "robots" || name === "googlebot") {
+      robotsMeta = [robotsMeta, (attr(tag, "content") || "").toLowerCase()].filter(Boolean).join(", ");
+    }
   }
 
   // Corps sans scripts, styles, gabarits ni SVG.
@@ -123,5 +130,5 @@ export function scanHtml(html: string, baseUrl: string): ScannedPage {
     }
   }
 
-  return { htmlLang: htmlLang ? htmlLang.toLowerCase() : null, hreflang, canonical, title, description, blocks, links };
+  return { htmlLang: htmlLang ? htmlLang.toLowerCase() : null, hreflang, canonical, title, description, blocks, links, robotsMeta };
 }
