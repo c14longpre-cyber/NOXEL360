@@ -1,6 +1,7 @@
 import express from "express";
 import { authRouter } from "./auth/auth.routes";
 import { nexusRouter } from "./nexus/nexus.routes";
+import { nexusPublicRouter, NEXUS_PUBLIC_ORIGINS } from "./nexus/public.routes";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { HttpError, errorHandler } from "./utils/http";
@@ -20,6 +21,16 @@ const allowedOrigins = [
 ];
 
 app.set("trust proxy", 1);
+
+// Service NEXUS commun (lecture seule, sans témoin) : monté AVANT le CORS
+// général pour être lisible par tous les sites NOXEL, jamais avec les
+// témoins de session (credentials: false).
+// GET /api/nexus/v1/{resolve, countries/:iso2, holidays, holidays.ics, markets}
+app.use(
+  "/api/nexus/v1",
+  cors({ origin: NEXUS_PUBLIC_ORIGINS, credentials: false, methods: ["GET"] }),
+  nexusPublicRouter
+);
 
 app.use(
   cors({

@@ -15,10 +15,12 @@ import NexusFormatsPanel from "./nexus/NexusFormatsPanel";
 import NexusBilingualPanel from "./nexus/NexusBilingualPanel";
 import NexusHolidaysPanel from "./nexus/NexusHolidaysPanel";
 import NexusMarketsPanel from "./nexus/NexusMarketsPanel";
+import NexusSitePanel from "./nexus/NexusSitePanel";
 const NEXUS_TABS = [
     { id: "bilingual", en: "Bilingual site", fr: "Site bilingue" },
     { id: "markets", en: "Markets", fr: "Marchés" },
     { id: "holidays", en: "Holidays", fr: "Fêtes et congés" },
+    { id: "site", en: "For your website", fr: "Pour votre site" },
     { id: "languages", en: "Languages & countries", fr: "Langues et pays" },
     { id: "formats", en: "Formats", fr: "Formats" },
 ];
@@ -243,7 +245,7 @@ export default function NexusPage() {
                                     fontSize: 14,
                                     fontWeight: 600,
                                 }, children: tr(x.en, x.fr) }, x.id));
-                        }) }), tab === "bilingual" && _jsx(NexusBilingualPanel, {}), tab === "markets" && _jsx(NexusMarketsPanel, {}), tab === "holidays" && _jsx(NexusHolidaysPanel, {}), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
+                        }) }), tab === "bilingual" && _jsx(NexusBilingualPanel, {}), tab === "markets" && _jsx(NexusMarketsPanel, {}), tab === "holidays" && _jsx(NexusHolidaysPanel, {}), tab === "site" && _jsx(NexusSitePanel, {}), tab === "formats" && _jsx(NexusFormatsPanel, {}), tab === "languages" && (_jsxs(_Fragment, { children: [_jsxs("div", { style: {
                                     display: "inline-flex",
                                     alignItems: "center",
                                     gap: 10,

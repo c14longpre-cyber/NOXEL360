@@ -55,3 +55,20 @@ test("private and local addresses are refused", () => {
   assert.throws(() => checkUrl("ftp://exemple.ca/"));
   assert.doesNotThrow(() => checkUrl("https://exemple.ca/fr/"));
 });
+
+test("NEXUS core copies in the backend match frontend/src/nexus-core (node scripts/sync-nexus-core.mjs)", async () => {
+  const fs = await import("node:fs");
+  const { expectedFiles } = await import("../scripts/sync-nexus-core.mjs");
+  for (const [file, content] of Object.entries(expectedFiles())) {
+    assert.equal(fs.readFileSync(file, "utf8"), content, file);
+  }
+});
+
+test("NEXUS common service: resolve gives French in Quebec and follows the browser elsewhere", () => {
+  const { resolveLanguage } = require("../dist/nexus/core/resolve.js");
+  assert.equal(resolveLanguage({ countryLanguages: ["en", "fr"], subdivision: "CA-QC", userLanguages: ["en-US"] }), "fr");
+  assert.equal(resolveLanguage({ countryLanguages: ["en", "fr"], userLanguages: ["fr-CA", "en"] }), "fr");
+  assert.equal(resolveLanguage({ countryLanguages: ["en", "fr"], userLanguages: ["de"] }), "en");
+  assert.equal(resolveLanguage({ countryLanguages: ["nl", "fr", "de"], userLanguages: ["de"], available: ["fr", "nl"] }), "nl");
+  assert.equal(resolveLanguage({ userLanguages: ["es-MX"], available: ["fr", "en"] }), "fr");
+});
