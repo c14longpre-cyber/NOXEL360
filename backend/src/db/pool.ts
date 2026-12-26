@@ -77,6 +77,38 @@ CREATE TABLE IF NOT EXISTS auth_tickets (
   created_at       TIMESTAMPTZ NOT NULL,
   expires_at       TIMESTAMPTZ NOT NULL
 );
+
+-- NOXEL NEXUS pro (v3, 26 déc. 2026, choix de Christian : sur le serveur).
+-- Contenu régionalisé par IA : nombre de textes par compte et par jour (heure de Toronto).
+CREATE TABLE IF NOT EXISTS nexus_ai_usage (
+  user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  day     DATE NOT NULL,
+  count   INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day)
+);
+-- Projets clients (mode agence) : un site client par projet.
+CREATE TABLE IF NOT EXISTS nexus_projects (
+  id         TEXT PRIMARY KEY,
+  user_id    TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  name       TEXT NOT NULL,
+  site_url   TEXT NOT NULL,
+  markets    TEXT[] NOT NULL DEFAULT '{}',
+  notes      TEXT,
+  created_at TIMESTAMPTZ NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS nexus_projects_user_idx ON nexus_projects (user_id);
+-- Historique avant/après : un résumé par analyse (jamais le rapport complet ni le texte des pages).
+CREATE TABLE IF NOT EXISTS nexus_snapshots (
+  id          TEXT PRIMARY KEY,
+  project_id  TEXT NOT NULL REFERENCES nexus_projects (id) ON DELETE CASCADE,
+  user_id     TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  checked_at  TIMESTAMPTZ NOT NULL,
+  score       INTEGER NOT NULL,
+  ai_score    INTEGER,
+  summary     JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS nexus_snapshots_project_idx ON nexus_snapshots (project_id, checked_at DESC);
 `;
 
 /** Crée les tables si besoin. À appeler une fois avant d'accepter des requêtes. */
