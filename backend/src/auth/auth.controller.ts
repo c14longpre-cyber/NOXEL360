@@ -21,7 +21,12 @@ import {
   readSessionIdFromRequest,
   touchSession,
 } from "./auth.session";
-import { findUserById } from "./repos/user.repo";
+import {
+  findUserById,
+  normalizePreferredLanguage,
+  normalizePreferredRegion,
+  setUserPreferences,
+} from "./repos/user.repo";
 import { getFrontendUrl } from "./auth.frontend-url";
 import { HttpError } from "../utils/http";
 
@@ -300,6 +305,52 @@ export async function getSession(req: Request, res: Response) {
     });
   } catch (error) {
     return sendError(res, error, "Session");
+  }
+}
+
+/**
+ * PATCH /api/auth/preferences — NOXEL NEXUS : garde la langue et la région
+ * choisies avec le compte, pour les retrouver sur un autre appareil.
+ * Corps JSON { language?: "fr" | null, region?: "CA" | null }.
+ * JSON obligatoire : avec la liste blanche CORS, un autre site ne peut pas
+ * envoyer cette requête au nom du visiteur (le pré-contrôle est refusé).
+ */
+export async function patchPreferences(req: Request, res: Response) {
+  try {
+    if (!req.is("application/json")) {
+      return res.status(400).json({ ok: false, error: "JSON body required" });
+    }
+
+    const current = await getCurrentUser(req);
+    if (!current?.user) {
+      return res.status(401).json({ ok: false, error: "You must be signed in first" });
+    }
+
+    const body = req.body ?? {};
+    const language = normalizePreferredLanguage(body.language);
+    const region = normalizePreferredRegion(body.region);
+
+    if (body.language !== undefined && language === undefined) {
+      return res.status(400).json({ ok: false, error: "Invalid language code" });
+    }
+    if (body.region !== undefined && region === undefined) {
+      return res.status(400).json({ ok: false, error: "Invalid region code" });
+    }
+    if (language === undefined && region === undefined) {
+      return res.status(400).json({ ok: false, error: "Nothing to update" });
+    }
+
+    const user = await setUserPreferences(current.user.id, { language, region });
+    if (!user) {
+      return res.status(401).json({ ok: false, error: "You must be signed in first" });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      preferences: { language: user.preferredLanguage, region: user.preferredRegion },
+    });
+  } catch (error) {
+    return sendError(res, error, "Preferences");
   }
 }
 

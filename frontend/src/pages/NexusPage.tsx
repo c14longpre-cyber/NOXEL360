@@ -16,6 +16,15 @@ import type { LanguageOption } from "../i18n/types";
 import TranslationStatusBanner from "../components/TranslationStatusBanner";
 
 import NoxelTopbar from "../components/NoxelTopbar";
+import NexusFormatsPanel from "./nexus/NexusFormatsPanel";
+
+/** Onglets de NOXEL NEXUS. « languages » = l'ancien sélecteur pays/langues. */
+type NexusTab = "languages" | "formats";
+
+const NEXUS_TABS: { id: NexusTab; en: string; fr: string }[] = [
+  { id: "languages", en: "Languages & countries", fr: "Langues et pays" },
+  { id: "formats", en: "Formats", fr: "Formats" },
+];
 // Textes français : la langue de la page est celle de l'interface (document.documentElement.lang, fixée par LanguageStore)
 const tr = (en: string, f: string) => (typeof document !== "undefined" && document.documentElement.lang === "fr" ? f : en);
 /**
@@ -90,6 +99,17 @@ export default function NexusPage() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<string>("all");
   const [selectedIso, setSelectedIso] = useState<string>("CA");
+  const [tab, setTab] = useState<NexusTab>(() => {
+    const fromHash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    return (NEXUS_TABS.some((x) => x.id === fromHash) ? fromHash : "languages") as NexusTab;
+  });
+
+  function pickTab(next: NexusTab) {
+    setTab(next);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", next === "languages" ? window.location.pathname : `#${next}`);
+    }
+  }
   const listRef = useRef<HTMLDivElement | null>(null);
 
   const filteredCountries = useMemo<CountryInfo[]>(() => {
@@ -259,6 +279,41 @@ export default function NexusPage() {
 
       <div style={{ flex: 1, overflowY: "auto", padding: "0 24px 24px 24px" }}>
 
+      {/* Onglets NEXUS */}
+      <nav
+        aria-label={tr("NEXUS tools", "Outils NEXUS")}
+        role="tablist"
+        style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}
+      >
+        {NEXUS_TABS.map((x) => {
+          const active = tab === x.id;
+          return (
+            <button
+              key={x.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => pickTab(x.id)}
+              style={{
+                padding: "10px 16px",
+                borderRadius: 12,
+                border: active ? "1px solid rgba(168,85,247,0.9)" : "1px solid rgba(255,255,255,0.14)",
+                background: active ? "rgba(168,85,247,0.18)" : "rgba(255,255,255,0.04)",
+                color: "white",
+                cursor: "pointer",
+                fontSize: 14,
+                fontWeight: 600,
+              }}
+            >
+              {tr(x.en, x.fr)}
+            </button>
+          );
+        })}
+      </nav>
+
+      {tab === "formats" && <NexusFormatsPanel />}
+
+      {tab === "languages" && (<>
       {/* Current language badge */}
       <div
         style={{
@@ -623,6 +678,7 @@ export default function NexusPage() {
           onSelectCountry={handleMapSelectCountry}
         />
       </div>
+      </>)}
       </div>
     </div>
   );

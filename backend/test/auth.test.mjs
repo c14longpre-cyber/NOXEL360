@@ -65,3 +65,29 @@ test("sessions expire after 7 days on the server, like the cookie", async () => 
   assert.equal(isSessionExpired(old), true);
   assert.equal(isSessionExpired({ ...s, createdAt: "not a date" }), true);
 });
+
+test("NEXUS: language and region are kept with the account, and only valid codes are accepted", async () => {
+  const { setUserPreferences, findUserById, normalizePreferredLanguage, normalizePreferredRegion } =
+    require("../dist/auth/repos/user.repo.js");
+  const r = await authenticateWithOAuthIdentity({ intent: "signin", currentUserId: null, identity: identity("google", "nexus@exemple.ca", true) });
+  assert.equal(r.user.preferredLanguage, null);
+  assert.equal(r.user.preferredRegion, null);
+
+  await setUserPreferences(r.user.id, { language: "fr", region: "CA" });
+  let stored = await findUserById(r.user.id);
+  assert.equal(stored.preferredLanguage, "fr");
+  assert.equal(stored.preferredRegion, "CA");
+
+  // Changer la langue seule garde la région.
+  await setUserPreferences(r.user.id, { language: "iu" });
+  stored = await findUserById(r.user.id);
+  assert.equal(stored.preferredLanguage, "iu");
+  assert.equal(stored.preferredRegion, "CA");
+
+  assert.equal(normalizePreferredLanguage("FR"), "fr");
+  assert.equal(normalizePreferredLanguage("pt-BR"), "pt-br");
+  assert.equal(normalizePreferredLanguage("<script>"), undefined);
+  assert.equal(normalizePreferredLanguage(null), null);
+  assert.equal(normalizePreferredRegion("ca"), "CA");
+  assert.equal(normalizePreferredRegion("CAN"), undefined);
+});

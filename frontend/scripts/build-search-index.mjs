@@ -23,6 +23,22 @@ const APP = [
   { t: { fr: "Conditions", en: "Terms" }, u: "/terms" },
 ].map((e) => ({ k: "app", ...e }));
 
+/**
+ * Pages derrière un interrupteur (src/app/modules/features.ts) : hors de la
+ * recherche tant qu'il vaut false. NOXEL NEXUS est caché depuis le 26 déc. 2026 ;
+ * un clic sur /nexus menait au tableau de bord.
+ */
+const ROUTE_FLAGS = { "/nexus": "NEXUS_ENABLED" };
+
+function flagOn(flag) {
+  const src = readFileSync(join(ROOT, "src/app/modules/features.ts"), "utf8");
+  const m = src.match(new RegExp(`export const ${flag}\\b[^=]*=\\s*(true|false)`));
+  if (!m) throw new Error(`build-search-index : ${flag} introuvable dans src/app/modules/features.ts`);
+  return m[1] === "true";
+}
+
+const appEntries = () => APP.filter((e) => !ROUTE_FLAGS[e.u] || flagOn(ROUTE_FLAGS[e.u]));
+
 function meta(file) {
   const html = readFileSync(file, "utf8");
   if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) return null;
@@ -44,7 +60,7 @@ export function buildIndex() {
     if (fr) guides.push({ k: "guide", l: "en", ...en }, { k: "guide", l: "fr", ...fr });
     else guides.push({ k: "guide", ...en });
   }
-  return JSON.stringify([...APP, ...guides]) + "\n";
+  return JSON.stringify([...appEntries(), ...guides]) + "\n";
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

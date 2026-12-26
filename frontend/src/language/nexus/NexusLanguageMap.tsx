@@ -3,6 +3,7 @@ import worldSvgRaw from "./world-combined-clean.svg?raw";
 import { COUNTRY_DATA, type CountryInfo } from "./countryData";
 import { getCountryMetaByISO2 } from "./getCountryMeta";
 import { resolveBestLanguage } from "./resolveLanguage";
+import { detectSubdivision } from "../../region/subdivision";
 import { useI18n } from "../../useI18n";
 import type { AppLanguage } from "../../language/LanguageStore";
 
@@ -40,6 +41,13 @@ type Props = {
   onSelectCountry?: (iso2: string) => void;
 };
 
+/**
+ * Langue de repli quand la fiche du pays n'en donne pas : la langue nationale,
+ * même si l'interface n'est pas encore traduite (elle s'affiche alors en
+ * anglais avec la pastille ⟳). Corrigé le 26 déc. 2026 : Bulgarie, Islande,
+ * Slovaquie, Serbie, Croatie et voisins pointaient vers une autre langue.
+ * Le Canada passe par la province (detectSubdivision) : Québec → français.
+ */
 const LANGUAGE_BY_ISO2: Partial<Record<string, AppLanguage>> = {
   US: "en",
   CA: "en",
@@ -51,24 +59,24 @@ const LANGUAGE_BY_ISO2: Partial<Record<string, AppLanguage>> = {
   NO: "no",
   DK: "da",
   FI: "fi",
-  IS: "sv",
+  IS: "is",
   PL: "pl",
   CZ: "cs",
-  SK: "cs",
+  SK: "sk",
   HU: "hu",
   RO: "ro",
-  BG: "ro",
+  BG: "bg",
   GR: "el",
   UA: "uk",
-  RS: "en",
-  HR: "en",
-  SI: "en",
-  BA: "en",
-  MK: "en",
-  AL: "en",
-  LT: "en",
-  LV: "en",
-  EE: "en",
+  RS: "sr",
+  HR: "hr",
+  SI: "sl",
+  BA: "bs",
+  MK: "mk",
+  AL: "sq",
+  LT: "lt",
+  LV: "lv",
+  EE: "et",
   IN: "hi",
   PK: "en",
   BD: "bn",
@@ -303,7 +311,7 @@ export default function NexusLanguageMap({
   function resolveAndApplyLanguage(countryIso: string) {
     const resolved = resolveBestLanguage(
       countryIso,
-      undefined,
+      detectSubdivision(countryIso) || undefined,
       navigator.languages,
       LANGUAGE_BY_ISO2[countryIso] || "en"
     );

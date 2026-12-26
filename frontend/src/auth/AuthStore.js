@@ -21,6 +21,8 @@ function mapBackendUser(user) {
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
         lastLoginAt: user.lastLoginAt,
+        preferredLanguage: user.preferredLanguage ?? null,
+        preferredRegion: user.preferredRegion ?? null,
     };
 }
 function readStoredOAuthUser() {
@@ -204,6 +206,41 @@ export function AuthProvider({ children }) {
             setLoading(false);
         }
     }
+    async function savePreferences(prefs) {
+        if (!user || !API_BASE || !ENABLE_REMOTE_AUTH)
+            return false;
+        try {
+            const res = await fetch(`${API_BASE}/api/auth/preferences`, {
+                method: "PATCH",
+                credentials: "include",
+                headers: {
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(prefs),
+            });
+            const json = await parseJsonResponse(res);
+            if (!res.ok || !json?.ok || !json.preferences)
+                return false;
+            const saved = json.preferences;
+            setUser((prev) => {
+                if (!prev)
+                    return prev;
+                const next = {
+                    ...prev,
+                    preferredLanguage: saved.language,
+                    preferredRegion: saved.region,
+                };
+                writeStoredOAuthUser(next);
+                return next;
+            });
+            return true;
+        }
+        catch (error) {
+            devWarn("savePreferences failed.", error);
+            return false;
+        }
+    }
     useEffect(() => {
         void refreshAuth();
     }, []);
@@ -215,6 +252,7 @@ export function AuthProvider({ children }) {
         loginWithProvider,
         logout,
         refreshAuth,
+        savePreferences,
     }), [user, providers, loading]);
     return _jsx(AuthContext.Provider, { value: value, children: children });
 }
