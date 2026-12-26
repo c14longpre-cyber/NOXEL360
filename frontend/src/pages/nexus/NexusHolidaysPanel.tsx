@@ -4,7 +4,8 @@
  * une année, avec export .ics pour l'agenda. Calcul local (nexus-core/holidays.ts).
  */
 import { useMemo, useState } from "react";
-import { HOLIDAY_REGIONS, holidaysFor, holidaysToIcs, type HolidayKind } from "../../nexus-core/holidays";
+import { HOLIDAY_NOTICE, HOLIDAY_REGIONS, HOLIDAY_SOURCES, holidaysFor, holidaysToIcs, type HolidayKind } from "../../nexus-core/holidays";
+import NexusMarketingCalendar from "./NexusMarketingCalendar";
 import { detectSubdivision } from "../../region/subdivision";
 import { useRegion } from "../../region/RegionStore";
 import { useRegionFormat } from "../../region/useRegionFormat";
@@ -78,6 +79,17 @@ export default function NexusHolidaysPanel() {
           ))}
           <Pill onClick={downloadIcs}>{tr("Download for my calendar (.ics)", "Télécharger pour mon agenda (.ics)")}</Pill>
         </div>
+        <p style={{ margin: "12px 0 0", fontSize: 12, opacity: 0.7, maxWidth: 780 }}>{HOLIDAY_NOTICE[lang]}</p>
+        {HOLIDAY_SOURCES[code] && (
+          <p style={{ margin: "6px 0 0", fontSize: 12, opacity: 0.7 }}>
+            {tr("Official source: ", "Source officielle : ")}
+            <a href={HOLIDAY_SOURCES[code].url} target="_blank" rel="noopener noreferrer" style={{ color: GREEN }}>
+              {HOLIDAY_SOURCES[code].name[lang]}
+            </a>
+            {tr(" · checked on ", " · vérifiée le ")}
+            {HOLIDAY_SOURCES[code].verified}
+          </p>
+        )}
       </Card>
 
       <Card>
@@ -113,6 +125,8 @@ export default function NexusHolidaysPanel() {
           })}
         </ul>
       </Card>
+
+      <NexusMarketingCalendar region={code} />
     </div>
   );
 }

@@ -6,8 +6,10 @@
  * navigateur (noxel.nexus.markets).
  */
 import { useEffect, useState } from "react";
-import { MARKETS, exportMarketProfile } from "../../nexus-core/markets";
-import { Card, Pill, Row, isFrench, tr } from "./ui";
+import { MARKETS, MARKET_COMPLIANCE, exportMarketProfile } from "../../nexus-core/markets";
+import { Card, GREEN, Pill, Row, isFrench, tr } from "./ui";
+
+const RISK = { high: { color: "#ff6b6b", fr: "Risque élevé", en: "High risk" }, medium: { color: "#ffc83c", fr: "Risque moyen", en: "Medium risk" }, low: { color: "rgba(255,255,255,0.6)", fr: "Risque faible", en: "Low risk" } };
 
 const STORAGE_KEY = "noxel.nexus.markets";
 
@@ -101,6 +103,37 @@ export default function NexusMarketsPanel() {
                 <li key={i}>{v[lang]}</li>
               ))}
             </ul>
+            {(MARKET_COMPLIANCE[m.code] ?? []).length > 0 && (
+              <>
+                <h3 style={{ fontSize: 13, margin: "14px 0 6px", opacity: 0.8 }}>{tr("Compliance, with sources", "Conformité, avec sources")}</h3>
+                <div style={{ display: "grid", gap: 8 }}>
+                  {MARKET_COMPLIANCE[m.code].map((c) => (
+                    <div key={c.topic.en} style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.08)", fontSize: 13 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                        <strong>{c.topic[lang]}</strong>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: RISK[c.risk].color, textTransform: "uppercase" }}>{RISK[c.risk][lang]}</span>
+                      </div>
+                      <div style={{ opacity: 0.85, marginTop: 4 }}>
+                        <b>{tr("Technical check: ", "Vérification technique : ")}</b>
+                        {c.technical[lang]}
+                      </div>
+                      <div style={{ opacity: 0.85, marginTop: 2 }}>
+                        <b>{tr("A person must check: ", "À faire vérifier par une personne : ")}</b>
+                        {c.human[lang]}
+                      </div>
+                      <div style={{ fontSize: 12, opacity: 0.65, marginTop: 4 }}>
+                        <a href={c.source.url} target="_blank" rel="noopener noreferrer" style={{ color: GREEN }}>{c.source.name}</a>
+                        {tr(" · source viewed on ", " · source consultée le ")}
+                        {c.checked}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p style={{ margin: "8px 0 0", fontSize: 12, opacity: 0.6 }}>
+                  {tr("Technical check, not legal advice.", "Vérification technique, pas un conseil juridique.")}
+                </p>
+              </>
+            )}
           </Card>
         ))}
       </div>
