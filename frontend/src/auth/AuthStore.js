@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import React, { createContext, useContext, useEffect, useMemo, useState, } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, } from "react";
 const AuthContext = createContext(undefined);
 const API_BASE = import.meta.env.VITE_API_URL;
 const ENABLE_REMOTE_AUTH = import.meta.env.VITE_ENABLE_REMOTE_AUTH === "true";
