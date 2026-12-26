@@ -111,7 +111,7 @@ export class RedirectLoop extends FetchRefused {
   }
 }
 
-function requestOnce(url: URL): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }> {
+function requestOnce(url: URL, acceptLanguage?: string): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }> {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === "https:" ? https : http;
     const req = lib.request(
@@ -124,6 +124,7 @@ function requestOnce(url: URL): Promise<{ status: number; headers: http.Incoming
           "User-Agent": NEXUS_USER_AGENT,
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5",
           "Accept-Encoding": "gzip, deflate, br",
+          ...(acceptLanguage ? { "Accept-Language": acceptLanguage } : {}),
         },
       },
       (res) => {
@@ -161,13 +162,13 @@ function requestOnce(url: URL): Promise<{ status: number; headers: http.Incoming
 }
 
 /** Lit une page publique en suivant au plus 5 redirections, chacune revérifiée. */
-export async function safeFetch(raw: string): Promise<FetchedPage> {
+export async function safeFetch(raw: string, opts: { acceptLanguage?: string } = {}): Promise<FetchedPage> {
   let url = checkUrl(raw);
   const redirects: { url: string; status: number }[] = [];
   const seen = new Set<string>();
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     seen.add(url.toString());
-    const res = await requestOnce(url);
+    const res = await requestOnce(url, opts.acceptLanguage);
     if (res.status >= 300 && res.status < 400 && res.headers.location) {
       redirects.push({ url: url.toString(), status: res.status });
       url = checkUrl(new URL(String(res.headers.location), url).toString());
