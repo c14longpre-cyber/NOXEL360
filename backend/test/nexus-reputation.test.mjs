@@ -47,3 +47,21 @@ test("phone and postal code parsing", () => {
   assert.deepEqual(r.phonesOf('<a href="tel:+1-819-555-0101">', "819.555.0101 et (819) 555-0101"), ["8195550101"]);
   assert.deepEqual(r.postalsOf("J1H 1P1, j1h1p1, H2X-1Y4"), ["J1H1P1", "H2X1Y4"]);
 });
+
+test("GET trust-check and reputation-check refuse a missing or private address", async () => {
+  const express = require("express");
+  const { nexusRouter } = require("../dist/nexus/nexus.routes.js");
+  const app = express();
+  app.use("/n", nexusRouter);
+  const s = app.listen(0);
+  await new Promise((ok) => s.once("listening", ok));
+  const base = `http://127.0.0.1:${s.address().port}/n`;
+  try {
+    assert.equal((await fetch(`${base}/trust-check`)).status, 400);
+    assert.equal((await fetch(`${base}/reputation-check?url=`)).status, 400);
+    const priv = await fetch(`${base}/reputation-check?url=${encodeURIComponent("http://127.0.0.1:1/")}`);
+    assert.equal(priv.status, 400);
+  } finally {
+    s.close();
+  }
+});

@@ -97,3 +97,40 @@ nexusRouter.post("/reputation-check", checkLimiter, async (req: Request, res: Re
     return res.status(500).json({ ok: false, error: "Check failed" });
   }
 });
+
+/**
+ * GET /api/nexus/trust-check?url=&adRegions=CA-QC,CA et GET /api/nexus/reputation-check?url=
+ * Mêmes vérifications que les POST, lisibles d'un simple lien (essais, autres outils NOXEL).
+ * Même limite (bilingual-check, trust-check et reputation-check partagent 10 analyses / 15 min).
+ */
+nexusRouter.get("/trust-check", checkLimiter, async (req: Request, res: Response) => {
+  const url = typeof req.query.url === "string" ? req.query.url.trim() : "";
+  if (!url || url.length > 2048) return res.status(400).json({ ok: false, error: "Missing or invalid url" });
+  const adText = typeof req.query.adText === "string" ? req.query.adText.slice(0, MAX_AD_TEXT) : undefined;
+  try {
+    return res.status(200).json({ ok: true, report: await runTrustCheck(url, adText, cleanAdRegions(req.query.adRegions)) });
+  } catch (error) {
+    return sendCheckError(res, error, "trust-check");
+  }
+});
+
+nexusRouter.get("/reputation-check", checkLimiter, async (req: Request, res: Response) => {
+  const url = typeof req.query.url === "string" ? req.query.url.trim() : "";
+  if (!url || url.length > 2048) return res.status(400).json({ ok: false, error: "Missing or invalid url" });
+  try {
+    return res.status(200).json({ ok: true, report: await runReputationCheck(url) });
+  } catch (error) {
+    return sendCheckError(res, error, "reputation-check");
+  }
+});
+
+function sendCheckError(res: Response, error: unknown, name: string) {
+  if (error instanceof FetchRefused) return res.status(400).json({ ok: false, error: error.message });
+  const code = (error as NodeJS.ErrnoException)?.code;
+  if (code === "EBLOCKED") return res.status(400).json({ ok: false, error: "Address not allowed" });
+  if (code === "ENOTFOUND" || code === "ECONNREFUSED" || code === "ECONNRESET" || code === "ETIMEDOUT") {
+    return res.status(400).json({ ok: false, error: "The site could not be reached" });
+  }
+  console.error(`[nexus] ${name} :`, error);
+  return res.status(500).json({ ok: false, error: "Check failed" });
+}
