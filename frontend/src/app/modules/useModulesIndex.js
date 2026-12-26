@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { NEXUS_ENABLED } from "./features";
 /**
  * NOXEL360 — Module Index
  *
@@ -59,5 +60,6 @@ const MODULE_ITEMS = [
     },
 ];
 export function useModulesIndex() {
-    return useMemo(() => MODULE_ITEMS, []);
+    // NOXEL NEXUS est caché tant que NEXUS_ENABLED est false (voir features.ts).
+    return useMemo(() => MODULE_ITEMS.filter((m) => m.key !== "nexus" || NEXUS_ENABLED), []);
 }

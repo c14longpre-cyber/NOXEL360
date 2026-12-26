@@ -5,6 +5,7 @@ import { useI18n } from "../useI18n";
 import { HudLink } from "../components/hud/HudButton";
 import { HudRouteLink } from "../components/hud/HudRouteLink";
 import "./LandingPage.css";
+import { NEXUS_ENABLED } from "../app/modules/features";
 
 // Textes : clés `landing.*` des dictionnaires (frontend/src/i18n/locales).
 // Les noms de produits (NOXEL SEO, NOXEL FORGE, NOXEL NEXUS, NOXEL SPECTRA) ne se traduisent pas.
@@ -86,7 +87,7 @@ export default function LandingPage() {
             <h2 className="section-title">{t("landing.modules.title")}</h2>
             <p className="section-lead">{t("landing.modules.lead")}</p>
 
-            <div className="modules-grid">
+            <div className={NEXUS_ENABLED ? "modules-grid" : "modules-grid modules-grid--2"}>
               <div className="module-card">
                 <span className="icon">🔍</span>
                 <div className="module-top">
@@ -117,20 +118,23 @@ export default function LandingPage() {
                 <HudLink href="https://noxelforge.com" action="open-project" compact className="module-hud" label={t("landing.forge.cta")} />
               </div>
 
-              <div className="module-card">
-                <span className="icon">🌐</span>
-                <div className="module-top">
-                  <h3>NOXEL NEXUS</h3>
-                  <span className="badge core">{t("landing.badge.core")}</span>
+              {/* NOXEL NEXUS caché tant qu'il n'est pas terminé (app/modules/features.ts) */}
+              {NEXUS_ENABLED && (
+                <div className="module-card">
+                  <span className="icon">🌐</span>
+                  <div className="module-top">
+                    <h3>NOXEL NEXUS</h3>
+                    <span className="badge core">{t("landing.badge.core")}</span>
+                  </div>
+                  <p>{t("landing.nexus.desc")}</p>
+                  <ul>
+                    <li>{t("landing.nexus.b1")}</li>
+                    <li>{t("landing.nexus.b2")}</li>
+                    <li>{t("landing.nexus.b3")}</li>
+                  </ul>
+                  <HudRouteLink to="/nexus" action="open-project" compact className="module-hud" label={t("landing.nexus.cta")} />
                 </div>
-                <p>{t("landing.nexus.desc")}</p>
-                <ul>
-                  <li>{t("landing.nexus.b1")}</li>
-                  <li>{t("landing.nexus.b2")}</li>
-                  <li>{t("landing.nexus.b3")}</li>
-                </ul>
-                <HudRouteLink to="/nexus" action="open-project" compact className="module-hud" label={t("landing.nexus.cta")} />
-              </div>
+              )}
             </div>
           </div>
         </section>
@@ -280,7 +284,7 @@ export default function LandingPage() {
                   style={{ width: 120, marginBottom: 16, opacity: 0.95 }}
                 />
                 <div className="stat-row"><span className="label">{t("landing.stats.live")}</span><span className="val">4 (SEO, Forge, Spectra, Marketing)</span></div>
-                <div className="stat-row"><span className="label">{t("landing.stats.core")}</span><span className="val">Nexus</span></div>
+                {NEXUS_ENABLED && <div className="stat-row"><span className="label">{t("landing.stats.core")}</span><span className="val">Nexus</span></div>}
                 <div className="stat-row"><span className="label">{t("landing.stats.languages")}</span><span className="val">115</span></div>
                 <div className="stat-row"><span className="label">{t("landing.stats.builtFor")}</span><span className="val">{t("landing.stats.builtForValue")}</span></div>
               </div>
@@ -321,7 +325,7 @@ export default function LandingPage() {
           links={[
             { label: "NOXEL SEO", href: "https://noxelseo.com", external: true },
             { label: "NOXEL FORGE", href: "https://noxelforge.com", external: true },
-            { label: "NOXEL NEXUS", href: "/nexus" },
+            ...(NEXUS_ENABLED ? [{ label: "NOXEL NEXUS", href: "/nexus" }] : []),
             { label: "NOXEL SPECTRA", href: "https://noxelspectra.com", external: true },
             { label: t("landing.nav.pricing"), href: language === "fr" ? "/pricing/fr/" : "/pricing/" },
             { label: t("landing.nav.learn"), href: "/learn/" },

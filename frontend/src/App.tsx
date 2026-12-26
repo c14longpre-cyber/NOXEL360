@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy, useEffect } from "react";
 import { useAuthStore } from "./auth/AuthStore";
 import SiteNivo from "./components/SiteNivo";
+import { NEXUS_ENABLED } from "./app/modules/features";
 
 // Route-level code splitting: each page's JS is only downloaded and executed
 // when that route is actually visited, instead of all bundled into the main
@@ -61,7 +62,8 @@ export default function App() {
         <Route path="/" element={<RootRoute />} />
 
         <Route path="/dashboard" element={<DashboardHome />} />
-        <Route path="/nexus" element={<NexusPage />} />
+        {/* NOXEL NEXUS caché tant qu'il n'est pas terminé : /nexus renvoie au tableau de bord (voir app/modules/features.ts). */}
+        <Route path="/nexus" element={NEXUS_ENABLED ? <NexusPage /> : <Navigate to="/dashboard" replace />} />
 
         <Route path="/app" element={<AppShell />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
