@@ -83,3 +83,12 @@ test("pages picked after the home page: same site only, useful pages first", () 
     "https://exemple.ca/livraison",
   ]);
 });
+
+test("advertising standards on the home page text, when regions are given", () => {
+  const r = run(`<html><body><h1>The best eco-friendly toys for kids</h1><a href="/shop">Shop now</a></body></html>`, { adRegions: ["CA-QC", "CN"] });
+  assert.ok(r.adFindings.some((f) => f.region === "CA-QC" && f.code === "children"));
+  assert.ok(r.adFindings.some((f) => f.region === "CN" && f.code === "superlative"));
+  assert.equal(run("<html><body>x</body></html>").adFindings, undefined);
+  assert.deepEqual(t.cleanAdRegions(["CA-QC", "ZZ", "CA-QC", "EU"]), ["CA-QC", "EU"]);
+  assert.deepEqual(t.cleanAdRegions("US,xx"), ["US"]);
+});
