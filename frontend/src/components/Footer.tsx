@@ -39,6 +39,8 @@ export interface FooterProps {
   siteUrl: string;
   /** Contact email shown as a mailto link */
   contactEmail: string;
+  /** Optional phone number shown next to Contact as a tel: link, and added to the JSON-LD. e164 like "+18193008479". */
+  contactPhone?: { display: string; e164: string };
   /** Current UI locale (e.g. "fr", "es"). Only the 6 translated pages (index, about, privacy, terms, seo-mistakes.html, seo-tips.html) get locale-prefixed; other links stay in English. */
   locale?: string;
   /** Footer nav links — keep this short. One hub link (e.g. "Glossary") instead of listing every individual page. */
@@ -104,6 +106,7 @@ export default function Footer({
   brand,
   siteUrl,
   contactEmail,
+  contactPhone,
   links,
   copyrightText,
   accentColor = "#3ddc84",
@@ -123,6 +126,7 @@ export default function Footer({
     name: brand,
     url: siteUrl,
     sameAs,
+    ...(contactPhone ? { telephone: contactPhone.e164 } : {}),
   };
 
   const navLinkStyle: React.CSSProperties = {
@@ -182,6 +186,15 @@ export default function Footer({
           </a>
         ))}
         <a href={`mailto:${contactEmail}`} style={navLinkStyle}>Contact</a>
+        {contactPhone && (
+          <a
+            href={`tel:${contactPhone.e164}`}
+            aria-label={fr ? `Appeler NOXEL au ${contactPhone.display} (assistant virtuel)` : `Call NOXEL at ${contactPhone.display} (virtual assistant)`}
+            style={navLinkStyle}
+          >
+            {contactPhone.display}
+          </a>
+        )}
         <button type="button" data-noxel-consent-settings style={{ ...navLinkStyle, background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }}>{fr ? "Préférences de confidentialité" : "Privacy preferences"}</button>
         {showForgePartnerBadges && (
           <a

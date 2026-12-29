@@ -46,7 +46,7 @@ const SOCIAL_LINKS = [
         path: "M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z",
     },
 ];
-export default function Footer({ brand, siteUrl, contactEmail, links, copyrightText, accentColor = "#3ddc84", showForgePartnerBadges = false, locale = 'en', }) {
+export default function Footer({ brand, siteUrl, contactEmail, contactPhone, links, copyrightText, accentColor = "#3ddc84", showForgePartnerBadges = false, locale = 'en', }) {
     // Liens vers les autres sites NOXEL : pas de noreferrer (le choix de consentement voyage dans le lien)
     const isNoxel = (href) => /^https:\/\/(www\.)?(noxel360|noxelseo|noxelforge|noxelspectra|noxelmarketing)\.com/.test(href);
     const localizeHref = (href) => href;
@@ -59,6 +59,7 @@ export default function Footer({ brand, siteUrl, contactEmail, links, copyrightT
         name: brand,
         url: siteUrl,
         sameAs,
+        ...(contactPhone ? { telephone: contactPhone.e164 } : {}),
     };
     const navLinkStyle = {
         fontSize: 14,
@@ -88,7 +89,7 @@ export default function Footer({ brand, siteUrl, contactEmail, links, copyrightT
                     justifyContent: "center",
                     flexWrap: "wrap",
                     alignItems: "center",
-                }, children: [links.map((link) => (_jsx("a", { href: localizeHref(link.href), target: link.external ? "_blank" : undefined, rel: link.external ? (isNoxel(link.href) ? "noopener" : "noopener noreferrer") : undefined, "aria-label": link.external ? `${link.label} (${fr ? 'nouvel onglet' : 'opens in new tab'})` : link.label, style: navLinkStyle, children: link.label }, link.label))), _jsx("a", { href: `mailto:${contactEmail}`, style: navLinkStyle, children: "Contact" }), _jsx("button", { type: "button", "data-noxel-consent-settings": true, style: { ...navLinkStyle, background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }, children: fr ? "Préférences de confidentialité" : "Privacy preferences" }), showForgePartnerBadges && (_jsx("a", { href: "https://noxelforge.com", target: "_blank", rel: "noopener", "aria-label": fr ? `${brand} est partenaire de NOXEL FORGE (nouvel onglet)` : `${brand} partners with NOXEL FORGE (opens in new tab)`, style: {
+                }, children: [links.map((link) => (_jsx("a", { href: localizeHref(link.href), target: link.external ? "_blank" : undefined, rel: link.external ? (isNoxel(link.href) ? "noopener" : "noopener noreferrer") : undefined, "aria-label": link.external ? `${link.label} (${fr ? 'nouvel onglet' : 'opens in new tab'})` : link.label, style: navLinkStyle, children: link.label }, link.label))), _jsx("a", { href: `mailto:${contactEmail}`, style: navLinkStyle, children: "Contact" }), contactPhone && (_jsx("a", { href: `tel:${contactPhone.e164}`, "aria-label": fr ? `Appeler NOXEL au ${contactPhone.display} (assistant virtuel)` : `Call NOXEL at ${contactPhone.display} (virtual assistant)`, style: navLinkStyle, children: contactPhone.display })), _jsx("button", { type: "button", "data-noxel-consent-settings": true, style: { ...navLinkStyle, background: "none", border: 0, padding: 0, font: "inherit", cursor: "pointer" }, children: fr ? "Préférences de confidentialité" : "Privacy preferences" }), showForgePartnerBadges && (_jsx("a", { href: "https://noxelforge.com", target: "_blank", rel: "noopener", "aria-label": fr ? `${brand} est partenaire de NOXEL FORGE (nouvel onglet)` : `${brand} partners with NOXEL FORGE (opens in new tab)`, style: {
                             display: "inline-flex",
                             alignItems: "center",
                             gap: 6,

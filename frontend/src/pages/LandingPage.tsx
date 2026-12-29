@@ -322,6 +322,7 @@ export default function LandingPage() {
           brand="NOXEL360"
           siteUrl="https://noxel360.com"
           contactEmail="founder@noxel360.com"
+          contactPhone={{ display: "819 300-8479", e164: "+18193008479" }}
           links={[
             { label: "NOXEL SEO", href: "https://noxelseo.com", external: true },
             { label: "NOXEL FORGE", href: "https://noxelforge.com", external: true },
