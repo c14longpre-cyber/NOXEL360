@@ -72,6 +72,9 @@ export default function PrivacyPage() {
           <h2 style={{ marginTop: 28 }}>{t("privacy.section4.title")}</h2>
           <p>{t("privacy.section4.body")}</p>
 
+          <h2 style={{ marginTop: 28 }}>{t("privacy.calls.title")}</h2>
+          <p>{t("privacy.calls.body")}</p>
+
           <h2 style={{ marginTop: 28 }}>{t("privacy.section5.title")}</h2>
           <p>
             {t("privacy.section5.body")}

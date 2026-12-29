@@ -143,6 +143,8 @@ export const fr = {
     "privacy.section3.title": "3. OAuth et comptes connectés",
     "privacy.section4.body": "Nous ne vendons pas vos informations personnelles. Nous pouvons partager des données limitées avec des prestataires de services, uniquement lorsque cela est nécessaire pour faire fonctionner et sécuriser la plateforme.",
     "privacy.section4.title": "4. Partage des données",
+    "privacy.calls.title": "Appels téléphoniques et assistant vocal Nivo",
+    "privacy.calls.body": "Lorsque vous appelez le numéro de téléphone de NOXEL ou parlez à Nivo sur une page d'essai, vous parlez à un assistant virtuel, et non à une personne. La conversation est enregistrée et transcrite pour prendre votre message. La voix et la conversation sont traitées par ElevenLabs, et la ligne téléphonique est fournie par Twilio, deux fournisseurs situés aux États-Unis. L'enregistrement et la transcription sont conservés 90 jours chez ElevenLabs, puis supprimés. Un résumé du message (votre nom, le numéro de rappel, le numéro d'où vous appelez et la raison de l'appel) est transmis par courriel à NOXEL pour qu'on puisse vous rappeler. Ne donnez aucun renseignement de santé, numéro de carte ou numéro d'assurance sociale. Si vous ne souhaitez pas être enregistré, écrivez plutôt à contact@noxel360.com.",
     "privacy.section5.body": "Pour toute question relative à la confidentialité, contactez :",
     "privacy.section5.title": "5. Contact",
     "privacy.title": "Politique de confidentialité",
