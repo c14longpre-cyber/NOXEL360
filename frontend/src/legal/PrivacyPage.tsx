@@ -79,7 +79,7 @@ export default function PrivacyPage() {
           <p>
             {t("privacy.section5.body")}
             <br />
-            <strong>c.14longpre@gmail.com</strong>
+            <strong><a href="mailto:contact@noxel360.com" style={{ color: "#3ddc84" }}>contact@noxel360.com</a></strong>
           </p>
         </section>
       </div>
