@@ -283,8 +283,8 @@ export default function LandingPage() {
                   alt="NX360"
                   style={{ width: 120, marginBottom: 16, opacity: 0.95 }}
                 />
-                <div className="stat-row"><span className="label">{t("landing.stats.live")}</span><span className="val">4 (SEO, Forge, Spectra, Marketing)</span></div>
-                {NEXUS_ENABLED && <div className="stat-row"><span className="label">{t("landing.stats.core")}</span><span className="val">Nexus</span></div>}
+                <div className="stat-row"><span className="label">{t("landing.stats.live")}</span><span className="val">4 (SEO, FORGE, SPECTRA, MARKETING)</span></div>
+                {NEXUS_ENABLED && <div className="stat-row"><span className="label">{t("landing.stats.core")}</span><span className="val">NEXUS</span></div>}
                 <div className="stat-row"><span className="label">{t("landing.stats.languages")}</span><span className="val">115</span></div>
                 <div className="stat-row"><span className="label">{t("landing.stats.builtFor")}</span><span className="val">{t("landing.stats.builtForValue")}</span></div>
               </div>
