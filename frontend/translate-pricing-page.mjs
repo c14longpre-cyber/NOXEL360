@@ -156,7 +156,7 @@ CRITICAL RULES:
 2. DO NOT translate: URLs, href values, src values, CSS classes, IDs (like id="plans", id="faq" — leave anchors untouched so in-page links keep working)
 3. DO NOT change the HTML structure, tags, or attributes other than lang/dir
 4. For the <html lang="en"> tag, change it to <html lang="${langCode}"${isRtl ? ' dir="rtl"' : ""}>
-5. Keep brand names unchanged: "NOXEL360", "NOXEL SEO", "NOXEL Forge", "NOXEL Nexus"
+5. Keep brand names unchanged: "NOXEL360", "NOXEL SEO", "NOXEL FORGE", "NOXEL NEXUS"
 6. Update <title> and meta description to be in ${targetLang}
 7. Return ONLY the complete translated HTML, nothing else — no preamble, no code fences
 

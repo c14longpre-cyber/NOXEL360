@@ -219,7 +219,7 @@ CRITICAL RULES:
 2. DO NOT translate: URLs, href values, src values, CSS classes, IDs, schema.org JSON-LD @type/@context values (except "name", "description", "headline", "text" fields inside JSON-LD, which SHOULD be translated)
 3. DO NOT change the HTML structure, tags, or attributes other than lang/dir
 4. For the <html lang="en"> tag, change it to <html lang="${langCode}"${isRtl ? ' dir="rtl"' : ""}>
-5. Keep brand names unchanged: "NOXEL360", "NOXEL SEO", "NOXEL Forge", "NOXEL Nexus", "Claude", "Claude AI", "Anthropic", "Google", "Google Search Console", "ChatGPT", "Perplexity", "Gemini", "GitHub", "WordPress", "Shopify", "WooCommerce"
+5. Keep brand names unchanged: "NOXEL360", "NOXEL SEO", "NOXEL FORGE", "NOXEL NEXUS", "Claude", "Claude AI", "Anthropic", "Google", "Google Search Console", "ChatGPT", "Perplexity", "Gemini", "GitHub", "WordPress", "Shopify", "WooCommerce"
 6. Keep technical acronyms in their standard form or use the ${targetLang} equivalent if one is standard: "SEO", "API", "URL", "HTML", "CSS", "JSON", "JSON-LD", "AEO", "GEO", "SXO", "Core Web Vitals", "LCP", "CLS", "INP", "TBT", "CDN", "DNS", "SSL", "HTTPS", "CRM", "ERP", "CMS", "SaaS", "REST", "GraphQL", "SQL", "NoSQL"
 7. Update <title> and meta description/og/twitter tags to be in ${targetLang}
 8. Return ONLY the complete translated HTML, nothing else — no preamble, no code fences

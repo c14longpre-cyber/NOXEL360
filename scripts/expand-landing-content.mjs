@@ -43,9 +43,9 @@ const CONNECT_SECTION = `
             </p>
             <p style={{ color: "var(--nl-muted)", fontSize: 16, lineHeight: 1.7, marginBottom: 16 }}>
               A NOXEL SEO audit surfaces a site's visibility gaps — thin content, missing schema,
-              slow Core Web Vitals. NOXEL Forge helps close the authority gap those audits often
+              slow Core Web Vitals. NOXEL FORGE helps close the authority gap those audits often
               reveal, connecting a site with verified backlink partners instead of leaving link
-              building as a manual, cold-outreach grind. NOXEL Nexus sits underneath both, detecting
+              building as a manual, cold-outreach grind. NOXEL NEXUS sits underneath both, detecting
               a visitor's language and region so the same underlying content and tooling adapt
               automatically — no separate localization project required.
             </p>
@@ -58,7 +58,7 @@ const CONNECT_SECTION = `
         </section>
 `;
 
-const HOW_IT_WORKS_END_ANCHOR = `Nexus quietly adapts language and region across every module, so the experience stays consistent no matter which tool you're in.
+const HOW_IT_WORKS_END_ANCHOR = `NEXUS quietly adapts language and region across every module, so the experience stays consistent no matter which tool you're in.
                 </p>
               </div>
             </div>
@@ -82,7 +82,7 @@ const FAQ_SECTION = `
             <h2 className="section-title">Common questions</h2>
             <dl style={{ fontSize: 16, lineHeight: 1.7, color: "var(--nl-muted)" }}>
               <dt style={{ fontWeight: 700, color: "var(--nl-text, #eef1f0)", marginBottom: 6 }}>
-                Do I need separate accounts for NOXEL SEO, NOXEL Forge, and Nexus?
+                Do I need separate accounts for NOXEL SEO, NOXEL FORGE, and NEXUS?
               </dt>
               <dd style={{ margin: "0 0 20px" }}>
                 No. All three connect to one shared NOXEL360 account, so you sign in once and move
@@ -98,19 +98,19 @@ const FAQ_SECTION = `
               </dd>
 
               <dt style={{ fontWeight: 700, color: "var(--nl-text, #eef1f0)", marginBottom: 6 }}>
-                What does NOXEL Forge actually do?
+                What does NOXEL FORGE actually do?
               </dt>
               <dd style={{ margin: "0 0 20px" }}>
-                NOXEL Forge is a verified backlink exchange network. Members submit real sites in
+                NOXEL FORGE is a verified backlink exchange network. Members submit real sites in
                 exchange for reviewed backlinks, and every submission is screened by an AI reviewer
                 against spam and thin content before approval.
               </dd>
 
               <dt style={{ fontWeight: 700, color: "var(--nl-text, #eef1f0)", marginBottom: 6 }}>
-                What is NOXEL Nexus?
+                What is NOXEL NEXUS?
               </dt>
               <dd style={{ margin: "0 0 20px" }}>
-                NOXEL Nexus is the language, region, and cultural intelligence engine underneath the
+                NOXEL NEXUS is the language, region, and cultural intelligence engine underneath the
                 ecosystem. It detects a visitor's language and region to adapt content automatically
                 across NOXEL360's products.
               </dd>
@@ -128,7 +128,7 @@ const FAQ_SECTION = `
               </dt>
               <dd style={{ margin: "0 0 20px" }}>
                 NOXEL SEO's free audit returns results in seconds — you'll see your visibility score
-                and top issues immediately. NOXEL Forge backlink placements and ranking improvements
+                and top issues immediately. NOXEL FORGE backlink placements and ranking improvements
                 from fixed technical issues typically show measurable movement within 4–8 weeks,
                 consistent with normal search engine re-crawling and re-indexing timelines.
               </dd>
@@ -138,7 +138,7 @@ const FAQ_SECTION = `
               </dt>
               <dd style={{ margin: 0 }}>
                 Only what's needed to make the modules useful together — for example, a site you've
-                added to NOXEL SEO is available to reference in NOXEL Forge without re-entering it.
+                added to NOXEL SEO is available to reference in NOXEL FORGE without re-entering it.
                 NOXEL360 doesn't sell or share account data with third parties.
               </dd>
             </dl>

@@ -35,9 +35,9 @@ const CONNECT_HTML = `        <h2 style="font-size:22px;font-weight:800;margin:4
         <p style="font-size:16px;line-height:1.7;color:rgba(255,255,255,0.75);margin-bottom:16px;">
           Each module solves a distinct problem, but they're designed to inform each other instead
           of operating in isolation. A NOXEL SEO audit surfaces a site's visibility gaps — thin
-          content, missing schema, slow Core Web Vitals. NOXEL Forge helps close the authority gap
+          content, missing schema, slow Core Web Vitals. NOXEL FORGE helps close the authority gap
           those audits often reveal, connecting a site with verified backlink partners instead of
-          leaving link building as a manual, cold-outreach grind. NOXEL Nexus sits underneath both,
+          leaving link building as a manual, cold-outreach grind. NOXEL NEXUS sits underneath both,
           detecting a visitor's language and region so the same underlying content and tooling
           adapt automatically — no separate localization project required.
         </p>
@@ -63,10 +63,10 @@ if (content.includes(FAQ_H2_ANCHOR)) {
 // ---------------------------------------------------------------------------
 const NEW_FAQ_ITEMS = `
           <dt style="font-weight:700;color:#eef1f0;margin-bottom:6px;">How long does it take to see results?</dt>
-          <dd style="margin:0 0 20px;">NOXEL SEO's free audit returns results in seconds — you'll see your visibility score and top issues immediately. NOXEL Forge backlink placements and ranking improvements from fixed technical issues typically show measurable movement within 4–8 weeks, consistent with normal search engine re-crawling and re-indexing timelines.</dd>
+          <dd style="margin:0 0 20px;">NOXEL SEO's free audit returns results in seconds — you'll see your visibility score and top issues immediately. NOXEL FORGE backlink placements and ranking improvements from fixed technical issues typically show measurable movement within 4–8 weeks, consistent with normal search engine re-crawling and re-indexing timelines.</dd>
 
           <dt style="font-weight:700;color:#eef1f0;margin-bottom:6px;">Is my data shared between modules?</dt>
-          <dd style="margin:0;">Only what's needed to make the modules useful together — for example, a site you've added to NOXEL SEO is available to reference in NOXEL Forge without re-entering it. NOXEL360 doesn't sell or share account data with third parties.</dd>
+          <dd style="margin:0;">Only what's needed to make the modules useful together — for example, a site you've added to NOXEL SEO is available to reference in NOXEL FORGE without re-entering it. NOXEL360 doesn't sell or share account data with third parties.</dd>
 `;
 
 // La dernière <dd> existante se termine par margin:0 (dernier élément de la
