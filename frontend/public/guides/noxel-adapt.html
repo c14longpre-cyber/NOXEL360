@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOXEL ADAPT : comment ça fonctionne — Guide</title>
+<meta name="description" content="NOXEL ADAPT vérifie les couleurs et le contraste de votre site selon WCAG 2.2, puis propose des corrections qui restent proches de votre couleur de marque.">
+<link rel="canonical" href="https://noxeladapt.com/comment-ca-fonctionne/" />
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="NOXEL ADAPT : comment ça fonctionne — Guide" />
+<meta property="og:description" content="NOXEL ADAPT vérifie les couleurs et le contraste de votre site selon WCAG 2.2, puis propose des corrections qui restent proches de votre couleur de marque." />
+<meta property="og:url" content="https://noxeladapt.com/comment-ca-fonctionne/" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fr_CA" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NOXEL ADAPT : comment ça fonctionne — Guide", "description": "NOXEL ADAPT vérifie les couleurs et le contraste de votre site selon WCAG 2.2, puis propose des corrections qui restent proches de votre couleur de marque.", "inLanguage": "fr-CA", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "NOXEL360", "url": "https://noxel360.com"}, "publisher": {"@type": "Organization", "name": "NOXEL360", "url": "https://noxel360.com"}, "mainEntityOfPage": "https://noxeladapt.com/comment-ca-fonctionne/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://noxel360.com/guides/"}, {"@type": "ListItem", "position": 2, "name": "NOXEL ADAPT", "item": "https://noxeladapt.com/comment-ca-fonctionne/"}]}</script>
+<style>
+  :root{--bg:#07090f;--surface:#0d1017;--border:rgba(255,255,255,0.07);--text:#e8eaf0;--muted:rgba(255,255,255,0.6);--g:#3ddc84;--p:#a855f7}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--g);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--g);color:#07090f;padding:10px 14px;border-radius:8px;font-weight:800;z-index:300}
+  .skip:focus{left:12px}
+  nav.site{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 40px;background:rgba(7,9,15,0.90);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav.site .links{display:flex;gap:28px;align-items:center;font-size:14px}
+  nav.site .links a{color:var(--muted)}
+  nav.site .links a[aria-current]{color:var(--text);font-weight:700}
+  nav.site .links a.dash{background:var(--g);color:#07090f;padding:9px 20px;border-radius:8px;font-weight:800}
+  footer{text-align:center;padding:40px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;margin-top:44px}
+  footer a{color:var(--muted);margin:0 12px;display:inline-block}
+  @media(max-width:600px){nav.site{padding:12px 16px}nav.site .links{gap:14px}nav.site .links a.dash{padding:8px 12px}nav.site .brand-name{display:none}.container{padding:36px 18px!important}}
+  .container{max-width:820px;margin:0 auto;padding:60px 40px}
+  .hero{display:flex;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-bottom:24px}
+  .hero img{width:96px;height:auto;flex:none;border-radius:12px}
+  .tag{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#c9a5f7;text-transform:uppercase;margin-bottom:8px}
+  h1{font-size:clamp(28px,4.5vw,42px);font-weight:900;line-height:1.15;margin-bottom:6px;color:var(--g)}
+  .sub{color:#fff;font-weight:700;font-size:18px}
+  h2{font-size:22px;font-weight:800;margin:36px 0 12px;color:var(--g);scroll-margin-top:90px}
+  h3{font-size:18px;font-weight:800;margin:22px 0 8px;color:#fff}
+  p{color:rgba(255,255,255,0.8);font-size:17px;line-height:1.75;margin-bottom:14px}
+  ul,ol{color:rgba(255,255,255,0.8);font-size:17px;line-height:1.75;margin:0 0 18px 22px}
+  li{margin-bottom:8px}
+  strong{color:#fff}
+  .meta-row{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);margin-bottom:22px}
+  .download{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:rgba(61,220,132,0.07);border:1px solid rgba(61,220,132,0.25);border-radius:12px;padding:16px 18px;margin:0 0 28px}
+  .download a.btn{background:var(--g);color:#07090f;padding:10px 18px;border-radius:8px;font-weight:800}
+  .download span{color:var(--muted);font-size:14px}
+  .note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--p);border-radius:12px;padding:18px 20px;margin:22px 0}
+  .note .label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#c9a5f7;text-transform:uppercase;margin-bottom:6px}
+  .note p{margin:0}
+  .table-wrap{overflow-x:auto;margin:8px 0 22px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+  th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border);color:rgba(255,255,255,0.82);vertical-align:top}
+  th{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.3px}
+  td:first-child{font-weight:800;color:#fff}
+  .small{font-size:14px;color:var(--muted);margin-top:26px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+  .card{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--text)}
+  .card img{width:52px;height:auto;border-radius:8px;flex:none}
+  .card strong{display:block;color:var(--g)}
+  .card span{font-size:14px;color:var(--muted)}
+  @media(max-width:600px){.hero{flex-direction:column;align-items:flex-start}.hero img{width:80px}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <nav class="site" aria-label="Navigation principale">
+    <a href="/" style="display:flex;align-items:center;gap:10px;color:var(--text)"><img src="/favicon-192x192.avif" alt="NOXEL360" width="36" height="36" style="border-radius:8px"><span class="brand-name" style="font-weight:800">NOXEL360</span></a>
+    <div class="links">
+      <a href="/guides/" aria-current="page">Guides</a><a href="/blog/">Blogue</a><a href="/learn">Apprendre</a>
+      <a href="/guides/en/noxel-adapt.html" hreflang="en" lang="en">English</a>
+      <a class="dash" href="/dashboard">Tableau de bord</a>
+    </div>
+  </nav>
+  <main id="contenu" class="container">
+    <article>
+    <div class="hero">
+      <img src="/team/iris.webp" alt="IRIS" width="96" height="144">
+      <div>
+        <p class="tag">GUIDE · COMMENT ÇA FONCTIONNE</p>
+        <h1>NOXEL ADAPT</h1>
+        <p class="sub">Tout ce qu&#x27;il faut savoir pour commencer</p>
+      </div>
+    </div>
+    <div class="meta-row"><span>Vérifié le <time datetime="2027-01-02">2 janvier 2027</time></span><span><a href="/guides/en/noxel-adapt.html" hreflang="en" lang="en">Read in English</a></span></div>
+    <div class="download"><a class="btn" href="/guides/pdf/guide-noxel-adapt-fr.pdf" download>Télécharger le PDF</a><span>Même contenu, prêt à garder ou à imprimer.</span></div>
+    <h2>À quoi sert NOXEL ADAPT</h2>
+    <p>NOXEL ADAPT vérifie les couleurs et le contraste de votre site selon <strong>WCAG 2.2</strong>, puis propose des corrections qui restent proches de votre couleur de marque. L'objectif : des couleurs lisibles par le plus de gens possible.</p>
+    <div class="note"><div class="label">Où en est NOXEL ADAPT</div><p>Le module complet n'est pas encore ouvert : le site affiche « Lancement bientôt ». Deux outils sont déjà offerts gratuitement : le vérificateur de contraste et le guide WCAG 2.2 en PDF.</p></div>
+    <h2>Ce qui est offert aujourd'hui</h2>
+    <h3>1. Le vérificateur de contraste</h3>
+    <ol><li>Sur <a href="https://noxeladapt.com/" rel="noopener">noxeladapt.com</a>, cliquez sur <strong>Tester mes couleurs</strong>.</li><li>Choisissez une couleur de texte et une couleur de fond. Un bouton permet de les inverser.</li><li>L'aperçu montre un titre, un texte courant et un bouton avec vos couleurs, et le ratio de contraste s'affiche.</li></ol>
+    <p>Le calcul se fait entièrement dans votre navigateur : les couleurs que vous entrez ne sont pas transmises.</p>
+    <h3>2. Le guide gratuit : la liste de vérification WCAG 2.2</h3>
+    <p>Un PDF de 17 pages, conçu pour être accessible (titres, tableaux et texte de remplacement balisés), offert en français et en anglais. C'est un outil d'information, pas un avis juridique :</p>
+    <ul><li>les 31 critères A et les 24 critères AA, avec ce qu'il faut vérifier pour chacun et une case à cocher ;</li><li>les nouveautés de WCAG 2.2 ;</li><li>le standard SGQRI 008 3.0, la Loi canadienne sur l'accessibilité, la LAPHO et l'Acte européen sur l'accessibilité ;</li><li>un test de 15 minutes à faire sur votre site ;</li><li>les 31 critères AAA en annexe.</li></ul>
+    <p>Pour le recevoir, entrez votre nom et votre courriel (l'entreprise est facultative). La case de l'infolettre est facultative et décochée : le guide vous est remis même si vous ne la cochez pas.</p>
+    <h3>3. La liste d'attente</h3>
+    <p>Laissez votre courriel pour recevoir un seul avis quand NOXEL ADAPT ouvrira, puis seulement si vous le voulez.</p>
+    <h2>Ce que le module complet fera</h2>
+    <p>Voici ce que le site annonce pour le lancement :</p>
+    <ul><li><strong>Audit par adresse</strong> : ADAPT repère les textes, boutons et icônes qui manquent de contraste, avec la preuve et la mesure.</li><li><strong>Corrections qui gardent votre marque</strong> : des couleurs proposées et recalculées avant d'être affichées, au plus près de vos couleurs actuelles.</li><li><strong>Les bons référentiels</strong> : WCAG 2.2 (A, AA, AAA), EN 301 549 (Europe), SGQRI 008 (Québec) et Section 508 (États-Unis).</li><li><strong>Expliqué simplement</strong> : chaque résultat dit ce qui bloque, pour qui, et comment le corriger.</li></ul>
+    <h2>Ce qu'ADAPT ne fait pas</h2>
+    <ul><li>Un bon contraste ne rend pas un site conforme à lui seul : l'accessibilité couvre aussi le clavier, les formulaires, les textes alternatifs et plus encore.</li><li>Un résultat porte sur les pages testées, pas sur tout votre domaine.</li><li>Certaines vérifications demandent un œil humain, par exemple l'information transmise seulement par la couleur.</li><li>ADAPT ne modifie jamais votre site à votre place : vous gardez le contrôle des corrections.</li></ul>
+    <h2>Prix</h2>
+    <p>Aucun forfait n'est encore en vente. Le vérificateur de contraste et le guide WCAG 2.2 sont gratuits.</p>
+    <h2>Confidentialité</h2>
+    <ul><li><strong>Vérificateur</strong> : aucun renseignement recueilli ; le calcul reste dans votre navigateur.</li><li><strong>Liste d'attente</strong> : courriel, texte du consentement et date, gardés jusqu'à 12 mois après le lancement ou jusqu'à votre désabonnement.</li><li><strong>Guide</strong> : nom, courriel, entreprise (facultatif), langue et date, gardés 24 mois. NOXEL ne vous écrit pas à cette adresse, sauf si vous cochez la case de l'infolettre.</li><li>Pas de témoins publicitaires ni d'outil de mesure d'audience. Selon la politique, les renseignements ne sont pas vendus.</li><li>Les fournisseurs du site (Supabase pour les formulaires, Vercel pour l'hébergement, Google Fonts pour les polices, qui reçoit alors votre adresse IP) peuvent traiter des renseignements hors du Québec.</li><li>Pour consulter, corriger ou supprimer vos renseignements : privacy@noxel360.com. Réponse dans un délai de 30 jours.</li></ul>
+    <h2>Avec les autres modules NOXEL</h2>
+    <p>NOXEL ADAPT fait partie de l'écosystème NOXEL360. IRIS, la spécialiste de l'accessibilité, en est le visage sur la page Équipe de noxel360.com. Pour un contrôle plus large en attendant le lancement, la vérification de conformité de NOXEL SEO regarde aussi la Loi 25, la Loi 96 et les témoins.</p>
+    <p class="small">Ce guide décrit le site tel qu'il fonctionnait le 2 janvier 2027. Ce qui est annoncé pour le lancement peut encore changer. Un bon contraste aide l'accessibilité, mais ne garantit pas la conformité d'un site.</p>
+    <h2>Les autres guides</h2>
+    <div class="cards"><a class="card" href="/guides/noxel-seo.html"><img src="https://noxel360.com/team/noxel.webp" alt="" width="52" height="78" loading="lazy"><div><strong>NOXEL SEO</strong><span>Lire le guide</span></div></a><a class="card" href="/guides/noxel-forge.html"><img src="https://noxel360.com/team/alfred.webp" alt="" width="52" height="78" loading="lazy"><div><strong>NOXEL FORGE</strong><span>Lire le guide</span></div></a><a class="card" href="/guides/noxel-spectra.html"><img src="https://noxel360.com/team/chroma.webp" alt="" width="52" height="78" loading="lazy"><div><strong>NOXEL SPECTRA</strong><span>Lire le guide</span></div></a><a class="card" href="/guides/noxel-marketing.html"><img src="https://noxel360.com/team/echo.webp" alt="" width="52" height="78" loading="lazy"><div><strong>NOXEL MARKETING</strong><span>Lire le guide</span></div></a><a class="card" href="/guides/noxel360.html"><img src="https://noxel360.com/team/nx360.webp" alt="" width="52" height="78" loading="lazy"><div><strong>NOXEL360</strong><span>Lire le guide</span></div></a></div>
+    <p class="small"><a href="/guides/">← Tous les guides</a></p>
+    </article>
+  </main>
+  <footer>
+    <a href="/">Accueil</a><a href="/guides/">Guides</a><a href="/blog/">Blogue</a><a href="/learn">Apprendre</a><a href="/privacy">Confidentialité</a><a href="/terms">Conditions</a>
+    <a href="https://www.noxelseo.com/fr/" rel="noopener">NOXEL SEO</a><a href="https://noxelforge.com/fr/forge" rel="noopener">NOXEL FORGE</a><a href="https://www.noxelspectra.com/" rel="noopener">NOXEL SPECTRA</a><a href="https://noxelmarketing.com/fr" rel="noopener">NOXEL MARKETING</a><a href="https://noxeladapt.com/" rel="noopener">NOXEL ADAPT</a>
+    <div style="margin-top:16px">© 2027 NOXEL360. Tous droits réservés.</div>
+  </footer>
+</body>
+</html>

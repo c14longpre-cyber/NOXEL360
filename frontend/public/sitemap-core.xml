@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://noxel360.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/dashboard</loc>
@@ -47,6 +47,22 @@
   <url>
     <loc>https://noxel360.com/blog/seo-a-quoi-s-attendre.html</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/guides/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/guides/en/noxel360.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://noxel360.com/guides/noxel360.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://noxel360.com/learn/</loc>
