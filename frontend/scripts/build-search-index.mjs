@@ -16,6 +16,7 @@ const APP = [
   { t: { fr: "Forfaits", en: "Pricing" }, d: { fr: "Les modules et leurs sites", en: "The modules and their sites" }, u: "/pricing/" },
   { t: { fr: "Guides NOXEL", en: "NOXEL guides" }, d: { fr: "Comment fonctionne chaque site NOXEL", en: "How each NOXEL site works" }, u: "/guides/" },
   { t: { fr: "L'équipe NOXEL", en: "The NOXEL team" }, d: { fr: "Alfred, Noxel, Jordan, NX360, Chroma, IRIS, Echo et Nivo", en: "Alfred, Noxel, Jordan, NX360, Chroma, IRIS, Echo and Nivo" }, u: "/team/" },
+  { t: { fr: "Nivo, réceptionniste IA", en: "Nivo, AI receptionist" }, d: { fr: "Nivo répond au téléphone de votre entreprise", en: "Nivo answers your business phone" }, u: "/nivo/" },
   { t: { fr: "Compte", en: "Account" }, u: "/app/account" },
   { t: "NOXEL SEO", d: { fr: "Audit SEO, AEO et GEO", en: "SEO, AEO and GEO audit" }, u: "https://www.noxelseo.com/" },
   { t: "NOXEL FORGE", d: { fr: "Échanges de liens vérifiés", en: "Verified link exchanges" }, u: "https://noxelforge.com/forge" },
