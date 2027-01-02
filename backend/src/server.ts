@@ -1,3 +1,4 @@
+import { Sentry } from "./instrument";
 import express from "express";
 import { authRouter } from "./auth/auth.routes";
 import { nexusRouter } from "./nexus/nexus.routes";
@@ -108,6 +109,9 @@ app.use((req, res) => {
     path: req.originalUrl,
   });
 });
+
+// Sentry note l'erreur (réglage sans renseignement personnel, src/instrument.ts) avant notre propre réponse.
+Sentry.setupExpressErrorHandler(app);
 
 app.use(errorHandler);
 
